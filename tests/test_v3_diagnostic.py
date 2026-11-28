@@ -66,12 +66,56 @@ def test_reset_spine_diagnostic_separates_capacity_conservation_and_plausibility
     assert public["r3_weekly_evidence"] == report["r3_weekly_evidence"]
     assert public["r6_results"] == report["r6_results"]
     assert public["dated_context"] == report["dated_context"]
+    constraints = public["dated_training_constraints"]
+    assert constraints["version"] == "r9h0-dated-constraints-v2"
+    assert constraints["diagnostic_only"] is True and constraints["live_planner_unchanged"] is True
+    assert constraints["private_readiness_used"] is False
     ledger = public["training_exposure_ledger"]
     assert ledger["diagnostic_only"] is True
     assert ledger["prescription_behavior"] == "unchanged"
     assert ledger["reported_training_baseline"]["dated_exposures_created"] == 0
     assert ledger["sequence_policy_inventory"]
     assert json.loads(json.dumps(jsonable_encoder(public)))["conservation"]["pass"] is True
+
+
+def test_operational_dated_fixed_rest_is_consumed_by_controlled_calendar_without_live_planner_routing():
+    profile = synthetic_profile()
+    profile["season"] = {"start_date": "2026-11-16", "end_date": "2026-11-22"}
+    profile["weekly_availability"] = [
+        {"weekday": day, "available": True, "max_training_minutes": 90, "rowing_modes": ["erg"]}
+        for day in ("monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday")
+    ]
+    profile["athlete"].update({"current_weekly_training_minutes": 240, "current_approx_weekly_rowing_minutes": 180, "current_rowing_sessions_per_week": 3})
+    profile["training_context"] = {"current_strength_sessions_per_week": 1, "typical_strength_duration_minutes": 45}
+    profile["dated_training_constraints"] = [{"date": "2026-11-17", "fixed_rest": True, "authority": "athlete"}]
+    report = generate_v3_diagnostic_report(profile, planning_date=date(2026, 11, 16))
+    tuesday = next(item for item in report["calendar"] if item["date"] == "2026-11-17")
+    assert tuesday["components"] == []
+    assert "2026-11-17" in report["dated_training_constraints"]["controlled_consumption"]["date_wide_capacity_constraints_applied"]
+    assert report["dated_training_constraints"]["live_planner_unchanged"] is True
+
+
+def test_controlled_r4_uses_category_and_modality_prohibitions_before_materialization():
+    profile = synthetic_profile()
+    profile["season"] = {"start_date": "2026-11-16", "end_date": "2026-11-22"}
+    profile["weekly_availability"] = [
+        {"weekday": day, "available": True, "max_training_minutes": 90, "rowing_modes": ["erg", "on_water"]}
+        for day in ("monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday")
+    ]
+    profile["athlete"].update({"current_weekly_training_minutes": 240, "current_approx_weekly_rowing_minutes": 180, "current_rowing_sessions_per_week": 3})
+    profile["training_context"] = {"current_strength_sessions_per_week": 1, "typical_strength_duration_minutes": 45}
+    profile["dated_training_constraints"] = [{
+        "date": "2026-11-16", "category_permissions": {"strength": False},
+        "modality_permissions": {"on_water": False}, "authority": "athlete",
+    }]
+    report = generate_v3_diagnostic_report(profile, planning_date=date(2026, 11, 16))
+    monday = next(item for item in report["calendar"] if item["date"] == "2026-11-16")
+    assert all(component["category"] != "strength" for component in monday["components"])
+    assert all(component["modality"] != "on_water" for component in monday["components"])
+    assert all("on_water" not in component["permitted_modalities"] for component in monday["components"] if component["category"] == "rowing_specific")
+    consumed = report["dated_training_constraints"]["controlled_consumption"]
+    assert consumed["category_prohibitions_applied_to_r4_eligibility"] == ["2026-11-16"]
+    assert consumed["modality_prohibitions_applied_to_r4_eligibility"] == ["2026-11-16"]
 
 
 def test_persisted_diagnostic_adapter_uses_only_read_methods():

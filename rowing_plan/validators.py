@@ -3,6 +3,9 @@ from __future__ import annotations
 from datetime import date
 from .recurring_activities import validate_recurring_activities
 
+_DATED_CATEGORIES={"rowing_specific","strength","general_aerobic","other"}
+_DATED_MODALITIES={"erg","on_water","bike","elliptical","stair_climber","running","strength"}
+
 _ASSESSMENT_FIELDS={
     "seven_stroke_peak":{"peak_watts","average_watts"},
     "twenty_second_optional":{"average_watts"},
@@ -107,6 +110,8 @@ def validate_profile(profile: dict, preserved_assessment_ids: set[str] | None = 
                 if not isinstance(value.get("enabled"), bool): errors.append(f"Cross-training {mode} enabled must be true or false.")
                 if value.get("familiarity") not in (None,"new","some_experience","regular"): errors.append(f"Cross-training {mode} familiarity is invalid.")
                 if value.get("preference", "neutral") not in ("prefer","neutral","avoid"): errors.append(f"Cross-training {mode} preference is invalid.")
+                for key in ("routine_standalone_authorized", "supplemental_aerobic_authorized", "weather_substitution_authorized"):
+                    if value.get(key) is not None and not isinstance(value.get(key), bool): errors.append(f"Cross-training {mode} {key.replace('_',' ')} must be true or false.")
     current=profile.get("current_training_state")
     if current is not None:
         if not isinstance(current, dict):
@@ -137,6 +142,44 @@ def validate_profile(profile: dict, preserved_assessment_ids: set[str] | None = 
             maximum=preferences.get("maximum_combined_days_per_week")
             if maximum is not None and (not isinstance(maximum, int) or not 0 <= maximum <= 7):
                 errors.append("Maximum combined days per week must be a whole number from 0 to 7.")
+            opt_outs=preferences.get("category_opt_outs")
+            if opt_outs is not None and (not isinstance(opt_outs, list) or any(item not in _DATED_CATEGORIES for item in opt_outs)):
+                errors.append("Category opt-outs must be a list of supported training categories.")
+    for index, item in enumerate(profile.get("weekly_availability", [])):
+        if not isinstance(item, dict):
+            continue
+        permissions=item.get("category_permissions")
+        if permissions is not None and (not isinstance(permissions, dict) or any(key not in _DATED_CATEGORIES or not isinstance(value, bool) for key, value in permissions.items())):
+            errors.append(f"Weekly availability category permissions at row {index + 1} are invalid.")
+    constraints=profile.get("dated_training_constraints")
+    if constraints is not None:
+        if not isinstance(constraints, list):
+            errors.append("Dated training constraints must be a list.")
+        else:
+            for index, item in enumerate(constraints):
+                label=f"Dated training constraint {index + 1}"
+                if not isinstance(item, dict):
+                    errors.append(f"{label} must be an object."); continue
+                start=item.get("start_date") or item.get("date")
+                end=item.get("end_date") or item.get("date")
+                try:
+                    if not isinstance(start, str) or not isinstance(end, str) or date.fromisoformat(end) < date.fromisoformat(start):
+                        errors.append(f"{label} needs an inclusive valid date range.")
+                except ValueError:
+                    errors.append(f"{label} needs an inclusive valid date range.")
+                if item.get("available") is not None and not isinstance(item.get("available"), bool):
+                    errors.append(f"{label} availability must be true or false.")
+                limit=item.get("max_training_minutes")
+                if limit is not None and (not isinstance(limit, int) or isinstance(limit, bool) or limit < 0):
+                    errors.append(f"{label} maximum training minutes must be a non-negative whole number.")
+                if item.get("fixed_rest") is not None and not isinstance(item.get("fixed_rest"), bool):
+                    errors.append(f"{label} fixed rest must be true or false.")
+                for field, allowed in (("category_permissions", _DATED_CATEGORIES), ("modality_permissions", _DATED_MODALITIES)):
+                    values=item.get(field)
+                    if values is not None and (not isinstance(values, dict) or any(key not in allowed or not isinstance(value, bool) for key, value in values.items())):
+                        errors.append(f"{label} {field.replace('_',' ')} are invalid.")
+    if isinstance(context, dict) and context.get("demanding_double_authorized") is not None and not isinstance(context.get("demanding_double_authorized"), bool):
+        errors.append("Demanding double authorization must be true or false.")
     dose_override=profile.get("planning_dose_override")
     if dose_override is not None:
         keys=("preferred_physical_minutes", "minimum_physical_minutes", "maximum_physical_minutes", "fixed_physical_minutes")

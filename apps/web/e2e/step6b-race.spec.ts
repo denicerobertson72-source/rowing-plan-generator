@@ -1,5 +1,19 @@
 import { test, expect, Page, Route } from "@playwright/test";
 
+async function traceGeneration(page:Page, trigger:()=>Promise<void>, label:string) {
+  const started=Date.now(); let requestAt:number|undefined; const consoleErrors:string[]=[];
+  const onConsole=(message:any)=>{if(message.type()==="error")consoleErrors.push(message.text().slice(0,300));};
+  const onPageError=(error:Error)=>consoleErrors.push(error.message.slice(0,300));
+  page.on("console",onConsole); page.on("pageerror",onPageError);
+  const request=page.waitForRequest(value=>value.method()==="POST"&&/\/athletes\/[^/]+\/plans\/generate$/.test(new URL(value.url()).pathname),{timeout:5000}).then(value=>{requestAt=Date.now();return value;}).catch(()=>null);
+  const response=page.waitForResponse(value=>value.request().method()==="POST"&&/\/athletes\/[^/]+\/plans\/generate$/.test(new URL(value.url()).pathname),{timeout:15000}).catch(()=>null);
+  await trigger(); const [sent,received]=await Promise.all([request,response]);
+  let result:Record<string,unknown>={label,request_sent:Boolean(sent),request_ms:requestAt?requestAt-started:null,response_received:Boolean(received),duration_ms:Date.now()-started,console_errors:consoleErrors};
+  if(received){const body=await received.text(); let json:any={};try{json=JSON.parse(body)}catch{}; const plan=json.plan;
+    result={...result,status:received.status(),error_code:json.detail?.error_code??null,error_id:json.detail?.error_id??null,reason:json.detail?.planning_conflicts?.[0]??json.detail?.constraint_errors?.[0]??null,plan_id:json.plan_id??null,plan_start:Array.isArray(plan?.sessions)&&plan.sessions.length?plan.sessions.map((item:any)=>item.date).sort()[0]:null,plan_end:Array.isArray(plan?.sessions)&&plan.sessions.length?plan.sessions.map((item:any)=>item.date).sort().at(-1):null};}
+  page.off("console",onConsole);page.off("pageerror",onPageError); return result;
+}
+
 const developerDiagnostic={
   planning_date:"2026-11-18",planning_end:"2026-12-25",
   r2:{recommended_physical_minutes:2714},
@@ -156,7 +170,7 @@ test("Developer Diagnostics discards an in-flight response after the selected at
   await expect(page.getByText("2714")).toHaveCount(0);
 });
 
-test("Profile accepts an empty preferred long-session day through save and generation", async ({page}) => {
+test("Profile accepts an empty preferred long-session day through save and generation", async ({page},testInfo) => {
   await page.goto("/profile"); await expect(page.getByText("Synthetic Step 6B Rower")).toBeVisible();
   const days=page.locator('input[name^="preferred-long-"]');
   for (let index=0;index<await days.count();index++) if (await days.nth(index).isChecked()) await days.nth(index).uncheck();
@@ -165,7 +179,13 @@ test("Profile accepts an empty preferred long-session day through save and gener
   await page.getByRole("button",{name:"Save scheduling preferences"}).click();
   await expect(page.getByRole("status")).toContainText("Scheduling preferences saved");
   expect(savedPreference).toEqual([]);
-  await page.getByRole("button",{name:"Update plan with these choices"}).click();
+  // The success toast is set before React's finally block releases `saving`.
+  // Wait for the actual generation control rather than racing that state edge.
+  await expect(page.getByRole("button",{name:"Update plan with these choices"})).toBeEnabled();
+  const generation=await traceGeneration(page,()=>page.getByRole("button",{name:"Update plan with these choices"}).click(),"empty-preferred-long-day");
+  await testInfo.attach("generation-trace.json",{body:JSON.stringify(generation,null,2),contentType:"application/json"});
+  expect(generation.request_sent,"generation request was not initiated").toBeTruthy();
+  expect(generation.status,"generation response was not successful").toBe(200);
   await expect(page.getByRole("status")).toContainText("Plan updated");
   expect(await days.evaluateAll(items=>items.every(item=>!(item as HTMLInputElement).checked))).toBeTruthy();
 });
@@ -240,14 +260,47 @@ test("Profile saves optional cross-training capability without scheduling it", a
   let saved:any;
   page.on("request",request=>{if(request.method()==="PUT"&&request.url().includes("/athletes/"))saved=JSON.parse(request.postData()||"{}");});
   await page.getByRole("button",{name:"Save profile details"}).click();
-  await expect.poll(()=>saved?.athlete_profile?.cross_training?.modalities?.bike).toEqual({enabled:true,familiarity:"regular",preference:"prefer"});
+  await expect.poll(()=>saved?.athlete_profile?.cross_training?.modalities?.bike).toEqual({enabled:true,familiarity:"regular",preference:"prefer",routine_standalone_authorized:false,supplemental_aerobic_authorized:false,weather_substitution_authorized:false});
+});
+
+test("ordinary Profile edits preserve persisted dated-constraint fields without generating a plan", async ({page}) => {
+  await page.addInitScript(()=>localStorage.removeItem("rowing-plan-session-v1"));
+  const accountResponse=page.waitForResponse(response=>response.request().method()==="GET"&&new URL(response.url()).pathname.endsWith("/api/v1/account/athlete"));
+  await page.goto("/profile");
+  const account=await (await accountResponse).json();
+  expect(typeof account.athlete_id).toBe("string");
+  expect(account.athlete_profile).toMatchObject({dated_training_constraints:[{max_training_minutes:0,category_permissions:{strength:false},modality_permissions:{on_water:false}}],training_preferences:{category_opt_outs:["general_aerobic"]},training_context:{demanding_double_authorized:false},cross_training:{modalities:{bike:{routine_standalone_authorized:false,supplemental_aerobic_authorized:false,weather_substitution_authorized:false}}}});
+  expect(account.athlete_profile.weekly_availability.find((item:any)=>item.weekday==="monday").category_permissions).toEqual({strength:false});
+  let generationRequests=0;
+  page.on("request",request=>{if(request.method()==="POST"&&request.url().includes("/plans/generate"))generationRequests++;});
+  await page.getByRole("textbox",{name:"Name",exact:true}).fill("Synthetic Step 6B Rower preserved");
+  const saved=page.waitForResponse(response=>response.request().method()==="PUT"&&/\/api\/v1\/athletes\/[^/]+$/.test(new URL(response.url()).pathname));
+  await page.getByRole("button",{name:"Save profile details"}).click();
+  const savedResponse=await saved;
+  expect(new URL(savedResponse.url()).pathname.endsWith(`/athletes/${account.athlete_id}`),"Profile save used the authenticated selected athlete identity").toBeTruthy();
+  const payload=await savedResponse.json();
+  expect(payload.athlete_profile.dated_training_constraints).toEqual([{date:"2026-09-16",available:true,max_training_minutes:0,category_permissions:{strength:false},modality_permissions:{on_water:false}}]);
+  expect(payload.athlete_profile.weekly_availability.find((item:any)=>item.weekday==="monday").category_permissions).toEqual({strength:false});
+  expect(payload.athlete_profile.training_preferences.category_opt_outs).toEqual(["general_aerobic"]);
+  expect(payload.athlete_profile.training_context.demanding_double_authorized).toBe(false);
+  expect(payload.athlete_profile.cross_training.modalities.bike).toMatchObject({routine_standalone_authorized:false,supplemental_aerobic_authorized:false,weather_substitution_authorized:false});
+  const reloaded=page.waitForResponse(response=>response.request().method()==="GET"&&new URL(response.url()).pathname.endsWith("/api/v1/account/athlete"));
+  await page.reload();
+  const persisted=await (await reloaded).json();
+  expect(persisted.athlete_id).toBe(account.athlete_id);
+  expect(persisted.plan_id).toBe(account.plan_id);
+  expect(persisted.athlete_profile).toMatchObject({dated_training_constraints:[{max_training_minutes:0,category_permissions:{strength:false},modality_permissions:{on_water:false}}],training_preferences:{category_opt_outs:["general_aerobic"]},training_context:{demanding_double_authorized:false},cross_training:{modalities:{bike:{routine_standalone_authorized:false,supplemental_aerobic_authorized:false,weather_substitution_authorized:false}}}});
+  expect(persisted.athlete_profile.weekly_availability.find((item:any)=>item.weekday==="monday").category_permissions).toEqual({strength:false});
+  await expect(page.getByRole("textbox",{name:"Name",exact:true})).toHaveValue("Synthetic Step 6B Rower preserved");
+  expect(generationRequests).toBe(0);
+  expect(await page.evaluate(()=>JSON.parse(localStorage.getItem("rowing-plan-session-v1")||"{}").planId)).toBe(account.plan_id);
 });
 
 test("Profile maps server capacity validation errors to the field", async ({page}) => {
   await page.setViewportSize({width:390,height:844}); await page.goto("/profile");
   await page.route("**/api/v1/athletes/**",route=>route.fulfill({status:422,contentType:"application/json",body:JSON.stringify({detail:{validation_errors:["Current rowing sessions per week must be a non-negative whole number."]}})}));
   await page.getByRole("button",{name:"Save profile details"}).click();
-  const field=page.getByLabel("Current rowing sessions/week");
+  const field=page.getByLabel("About how many rowing/erg sessions do you currently do in a typical week?");
   await expect(field).toHaveAttribute("aria-invalid","true");
   const described=await field.getAttribute("aria-describedby"); expect(described).toBeTruthy();
   await expect(page.locator(`#${described}`)).toContainText("must be a non-negative whole number");
@@ -336,11 +389,15 @@ test("Step 6B race draft create, failure guard, duplicate guard, and plan invali
   await page.unroute("**/api/v1/athletes/**");
 });
 
-test("Week presents semantic cards without internal role labels or narrow-screen overflow", async ({page}) => {
+test("Week presents semantic cards without internal role labels or narrow-screen overflow", async ({page},testInfo) => {
   await page.setViewportSize({width:375,height:812});
   await page.goto("/profile");
   await expect(page.getByText("Synthetic Step 6B Rower")).toBeVisible();
-  await page.getByRole("button",{name:"Update plan with these choices"}).click();
+  await expect(page.getByRole("button",{name:"Update plan with these choices"})).toBeEnabled();
+  const generation=await traceGeneration(page,()=>page.getByRole("button",{name:"Update plan with these choices"}).click(),"semantic-cards");
+  await testInfo.attach("generation-trace.json",{body:JSON.stringify(generation,null,2),contentType:"application/json"});
+  expect(generation.request_sent,"generation request was not initiated").toBeTruthy();
+  expect(generation.status,"generation response was not successful").toBe(200);
   await expect(page.getByRole("status")).toContainText("Plan updated");
   await page.goto("/week");
   await expect(page.getByRole("heading",{name:"Week"})).toBeVisible();
@@ -398,9 +455,15 @@ test("Week keeps completion and logging actions compact without changing their s
   await expect(page.locator(".session-card .week-actions")).toHaveCount(0);
 });
 
-test("independent rowing sessions expose the shared detailed actual log without coach-only labels", async ({page}) => {
+test("independent rowing sessions expose the shared detailed actual log without coach-only labels", async ({page},testInfo) => {
   await page.setViewportSize({width:390,height:844});
-  await page.goto("/week?week=2026-09-14");
+  const weekResponse=page.waitForResponse(value=>value.request().method()==="GET"&&/\/plans\/[^/]+\/week\?/.test(value.url()),{timeout:10000}).catch(()=>null);
+  await page.goto("/week?week=2026-09-14"); // stable in-plan fixture week
+  const response=await weekResponse;
+  let inventory:Record<string,unknown>={requested_week:"2026-09-14",week_response_received:Boolean(response)};
+  if(response){const body=await response.json();const sessions=(body.days??[]).flatMap((day:any)=>day.sessions??[]);
+    inventory={...inventory,status:response.status(),returned_week:body.week_start??null,plan_version:body.plan_version??null,session_count:sessions.length,dates:[...new Set(sessions.map((item:any)=>item.date))],roles:sessions.map((item:any)=>item.session_role??null),independent_rowing_count:sessions.filter((item:any)=>item.rowing_minutes>0&&!item.coached&&item.session_id!=="RACE").length};}
+  await testInfo.attach("week-inventory.json",{body:JSON.stringify(inventory,null,2),contentType:"application/json"});
   const independent=page.locator(".week-card:not(.coaching):not(.strength):not(.race)").first();
   await expect(independent).toBeVisible();
   await independent.getByRole("button",{name:"Log session"}).click();
@@ -422,7 +485,7 @@ test("independent rowing sessions expose the shared detailed actual log without 
 });
 
 test("Week navigation advances within the saved PlanVersion and preserves its URL week", async ({page}) => {
-  await page.goto("/week");
+  await page.goto("/week?week=2026-09-14");
   await expect(page.locator(".week-nav b")).not.toHaveText("Plan week");
   await expect(page.getByText("Previous week")).toBeEnabled();
   const first=await page.locator(".week-nav b").innerText();

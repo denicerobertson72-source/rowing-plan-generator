@@ -311,7 +311,12 @@ def _canonical_json(value) -> str:
 
 def current_planning_date() -> date:
     """Single clock boundary for generation-input validity semantics."""
-
+    # Disposable browser acceptance uses a stable historical fixture.  This
+    # test-only clock is absent in normal deployments, which continue to use
+    # the local calendar date.
+    testing_date = os.environ.get("ROWING_PLAN_TEST_PLANNING_DATE") if os.environ.get("ROWING_PLAN_DISPOSABLE_E2E") == "1" else None
+    if testing_date:
+        return date.fromisoformat(testing_date)
     return date.today()
 
 

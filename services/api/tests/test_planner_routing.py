@@ -13,6 +13,10 @@ from services.api.app import main
 from services.api.app.repositories import REPOSITORIES, SQLiteRepositories
 from services.api.app.schemas import PlanGenerationRequest
 from services.api.tests.disposable_browser_fixture import synthetic_profile
+from rowing_plan.intensity import build_intensity_profile
+from rowing_plan.power_profile import build_power_profile
+from rowing_plan.scheduler import generate_plan
+from rowing_plan.planner_v2 import validate_v2_plan_contract_details
 
 
 def _client_for_database(path: Path):
@@ -39,6 +43,71 @@ def _v3_rest_conflict_profile():
         "priority": "B", "race_type": "head_5k",
     }]
     return profile
+
+
+def test_v2_accepts_preserved_v1_quality_history_but_rejects_unfinalized_new_quality():
+    """V2 finalization is required for new work, not exact V1 history."""
+    profile = synthetic_profile()
+    bands = build_intensity_profile(profile, main.CONFIG)
+    power = build_power_profile(profile, main.CONFIG)
+    legacy = generate_plan(profile, main.CONFIG, bands, power)
+    plan = main.execute_selected_planner(
+        choice=main.PlannerChoice.V2, profile=profile, bands=bands, power=power,
+        locked_sessions=[], prior_plan=legacy, planning_date=date(2026, 9, 7),
+    )
+    assert plan["v2_diagnostics"]["scheduler_version"] == "v2"
+    generated = next(item for item in plan["sessions"] if item["date"] >= "2026-09-07" and item.get("band") in {"AT", "TR", "AN", "PP"})
+    broken = {**generated, "selection_reason_codes": []}
+    invalid = {**plan, "sessions": [broken if item is generated else item for item in plan["sessions"]]}
+    assert validate_v2_plan_contract_details(invalid, authoritative_sessions=()) == {"reason_code": "unfinalized_quality_session"}
+
+
+def test_v2_quality_authority_exemption_requires_exact_serialized_provenance():
+    """Legacy-looking quality work is exempt only when its authority matches exactly."""
+    profile = synthetic_profile()
+    bands = build_intensity_profile(profile, main.CONFIG)
+    power = build_power_profile(profile, main.CONFIG)
+    legacy = generate_plan(profile, main.CONFIG, bands, power)
+    authority = next(item for item in legacy["sessions"] if item.get("band") in {"AT", "TR", "AN", "PP"})
+    plan = main.execute_selected_planner(
+        choice=main.PlannerChoice.V2, profile=profile, bands=bands, power=power,
+        locked_sessions=[authority], planning_date=date(2026, 9, 7),
+    )
+
+    exact = next(item for item in plan["sessions"] if (item["date"], item["session_id"], item["mode"]) == (authority["date"], authority["session_id"], authority["mode"]))
+    assert exact == authority
+    assert validate_v2_plan_contract_details(plan, authoritative_sessions=[authority]) is None
+    assert validate_v2_plan_contract_details({**plan, "sessions": [authority]}, authoritative_sessions=()) == {"reason_code": "unfinalized_quality_session"}
+
+    modified = {**authority, "title": "Modified historical quality"}
+    modified_plan = {**plan, "sessions": [modified if item == authority else item for item in plan["sessions"]]}
+    assert validate_v2_plan_contract_details(modified_plan, authoritative_sessions=[authority])["reason_code"] == "authoritative_session_not_preserved"
+
+    rest_calendar = [{**item, "designated_rest": item["date"] == authority["date"]} for item in plan["calendar_days"]]
+    assert validate_v2_plan_contract_details({**plan, "calendar_days": rest_calendar}, authoritative_sessions=[authority]) == {"reason_code": "rest_session_conflict"}
+
+
+@pytest.mark.parametrize(
+    ("authorized", "testing_date", "expected", "raises"),
+    [
+        (False, None, date.today(), None),
+        (False, "2026-09-07", date.today(), None),
+        (True, "2026-09-07", date(2026, 9, 7), None),
+        (True, "not-a-date", None, ValueError),
+    ],
+)
+def test_current_planning_date_test_clock_requires_disposable_authorization(monkeypatch, authorized, testing_date, expected, raises):
+    monkeypatch.delenv("ROWING_PLAN_DISPOSABLE_E2E", raising=False)
+    monkeypatch.delenv("ROWING_PLAN_TEST_PLANNING_DATE", raising=False)
+    if authorized:
+        monkeypatch.setenv("ROWING_PLAN_DISPOSABLE_E2E", "1")
+    if testing_date:
+        monkeypatch.setenv("ROWING_PLAN_TEST_PLANNING_DATE", testing_date)
+    if raises:
+        with pytest.raises(raises):
+            main.current_planning_date()
+    else:
+        assert main.current_planning_date() == expected
 
 
 @pytest.mark.parametrize(("value", "expected"), [(None, False), ("", False), ("false", False), ("0", False), ("no", False), ("true", True), ("1", True), ("yes", True), ("on", True)])

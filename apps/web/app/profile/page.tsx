@@ -1026,6 +1026,7 @@ export default function ProfilePage() {
             CROSS_TRAINING_MODALITIES.map(([mode]) => [
               mode,
               {
+                ...(crossTraining[mode] ?? {}),
                 enabled: form.get(`cross-training-${mode}-enabled`) === "on",
                 familiarity:
                   String(
@@ -1071,6 +1072,7 @@ export default function ProfilePage() {
           context_note: String(form.get("goal_context_note") ?? ""),
         },
         training_preferences: {
+          ...trainingPreferences,
           combined_days: String(form.get("combined_days") ?? "allowed"),
           strength_plus_easy_aerobic: String(form.get("strength_plus_easy_aerobic") ?? "allowed"),
           strength_plus_hard_rowing: String(form.get("strength_plus_hard_rowing") ?? "avoid"),

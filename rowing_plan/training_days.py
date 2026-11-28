@@ -99,6 +99,8 @@ class DailyTrainingCapacity:
     available: bool = True
     fixed_rest: bool = False
     restriction_codes: tuple[str, ...] = ()
+    prohibited_categories: tuple[PhysicalCategory, ...] = ()
+    prohibited_modalities: tuple[TrainingModality, ...] = ()
 
     def __post_init__(self) -> None:
         if self.available_minutes < 0:
@@ -106,10 +108,15 @@ class DailyTrainingCapacity:
         if self.fixed_rest and not self.available:
             raise ValueError("daily_training_capacity_rest_must_be_available")
         object.__setattr__(self, "restriction_codes", tuple(sorted(set(self.restriction_codes))))
+        object.__setattr__(self, "prohibited_categories", tuple(sorted(set(self.prohibited_categories), key=lambda item: item.value)))
+        object.__setattr__(self, "prohibited_modalities", tuple(sorted(set(self.prohibited_modalities), key=lambda item: item.value)))
 
     @property
     def usable_minutes(self) -> int:
         return self.available_minutes if self.available and not self.fixed_rest else 0
+
+    def permits(self, category: PhysicalCategory, modality: TrainingModality | None = None) -> bool:
+        return category not in self.prohibited_categories and (modality is None or modality not in self.prohibited_modalities)
 
 
 @dataclass(frozen=True)
@@ -666,11 +673,17 @@ def generate_training_days_v3(
 
     def eligible_days(segment: TrainingAllocationSegment, category: PhysicalCategory, minutes: int,
                       *, purpose: TrainingComponentPurpose | None = None,
-                      lineage: str = "generated") -> list[date]:
+                      lineage: str = "generated", modality: TrainingModality | None = None) -> list[date]:
         result=[]
         for day in _dates(segment.start_date, segment.end_date):
             fact=capacity_by_date[day]
             if not fact.available or fact.fixed_rest or day in blocked_generated_dates:
+                continue
+            if not fact.permits(category, modality):
+                continue
+            if category is PhysicalCategory.ROWING_SPECIFIC and modality is None and all(
+                candidate in fact.prohibited_modalities for candidate in (TrainingModality.ERG, TrainingModality.ON_WATER)
+            ):
                 continue
             if restrictions.get(day):
                 continue
@@ -712,7 +725,8 @@ def generate_training_days_v3(
                          capability_provenance: tuple[str, ...] = (),
                          track_sequence: bool = True) -> None:
         nonlocal projected_sequence, sequence_generated_count
-        permitted = ((TrainingModality.ERG, TrainingModality.ON_WATER) if category is PhysicalCategory.ROWING_SPECIFIC
+        permitted = (tuple(candidate for candidate in (TrainingModality.ERG, TrainingModality.ON_WATER)
+                           if candidate not in capacity_by_date[day].prohibited_modalities) if category is PhysicalCategory.ROWING_SPECIFIC
                      else (TrainingModality.BIKE, TrainingModality.ELLIPTICAL, TrainingModality.STAIR_CLIMBER, TrainingModality.RUNNING)
                      if category is PhysicalCategory.GENERAL_AEROBIC else ())
         accepted_decision = (
@@ -760,6 +774,7 @@ def generate_training_days_v3(
     def supplemental_general_aerobic_partition(
         segment: TrainingAllocationSegment,
         required: int,
+        modality: TrainingModality | None,
     ) -> tuple[tuple[date, int], ...] | None:
         """Return one exact, useful strength-day supplement partition.
 
@@ -777,7 +792,7 @@ def generate_training_days_v3(
         if preferences.combined_days == "avoid" or preferences.strength_plus_easy_aerobic == "avoid":
             return None
         candidates = [
-            day for day in eligible_days(segment, PhysicalCategory.GENERAL_AEROBIC, 1)
+            day for day in eligible_days(segment, PhysicalCategory.GENERAL_AEROBIC, 1, modality=modality)
             if any(item.physical_category is PhysicalCategory.STRENGTH for item in daily_components[day])
             and not any(item.physical_category is PhysicalCategory.GENERAL_AEROBIC for item in daily_components[day])
             and min(maximum, remaining(day)) >= SUPPLEMENTAL_GENERAL_AEROBIC_MINIMUM_MINUTES
@@ -1308,7 +1323,7 @@ def generate_training_days_v3(
                     ))
                     continue
             if category is PhysicalCategory.GENERAL_AEROBIC and segment.general_aerobic_supplemental_only:
-                partition = supplemental_general_aerobic_partition(segment, required)
+                partition = supplemental_general_aerobic_partition(segment, required, general_capability.modality if general_capability else None)
                 if partition is None:
                     code = (
                         "supplemental_general_aerobic_duration_policy_conflict"
@@ -1345,7 +1360,7 @@ def generate_training_days_v3(
             index = 1
             while required:
                 sequence_before = dict(sequence_rejection_counts)
-                candidates = eligible_days(segment, category, 1)
+                candidates = eligible_days(segment, category, 1, modality=general_capability.modality if general_capability and category is PhysicalCategory.GENERAL_AEROBIC else None)
                 if not candidates:
                     sequence_detail = sequence_conflict_detail(sequence_before)
                     infeasibilities.append(TrainingDayInfeasibility(

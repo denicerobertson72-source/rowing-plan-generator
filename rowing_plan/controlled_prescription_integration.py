@@ -52,6 +52,7 @@ class ControlledPrescriptionIntegration:
     r4_calendar_feasibility: Mapping[str, Any]
     r5_materialization_feasibility: Mapping[str, Any]
     r6_physiological_feasibility: Mapping[str, Any]
+    constraint_validation: Mapping[str, Any]
     structural_validation: Mapping[str, Any]
     conservation_validation: Mapping[str, Any]
     final_controlled_disposition: str
@@ -68,7 +69,7 @@ class ControlledPrescriptionIntegration:
     def __post_init__(self) -> None:
         if self.final_acceptance_status not in _PERMITTED:
             raise ValueError("controlled_prescription_acceptance_status_invalid")
-        for name in ("candidate_origin", "developmental_recommendation", "sustainable_dose_reference", "category_gate_reference", "candidate_acceptance", "r3_allocation_feasibility", "r4_calendar_feasibility", "r5_materialization_feasibility", "r6_physiological_feasibility", "structural_validation", "conservation_validation"):
+        for name in ("candidate_origin", "developmental_recommendation", "sustainable_dose_reference", "category_gate_reference", "candidate_acceptance", "r3_allocation_feasibility", "r4_calendar_feasibility", "r5_materialization_feasibility", "r6_physiological_feasibility", "constraint_validation", "structural_validation", "conservation_validation"):
             object.__setattr__(self, name, _freeze(getattr(self, name)))
         if self.final_accepted_prescription is not None:
             object.__setattr__(self, "final_accepted_prescription", _freeze(self.final_accepted_prescription))
@@ -88,6 +89,7 @@ class ControlledPrescriptionIntegration:
             "r4_calendar_feasibility": dict(self.r4_calendar_feasibility),
             "r5_materialization_feasibility": dict(self.r5_materialization_feasibility),
             "r6_physiological_feasibility": dict(self.r6_physiological_feasibility),
+            "constraint_validation": dict(self.constraint_validation),
             "structural_validation": dict(self.structural_validation),
             "conservation_validation": dict(self.conservation_validation),
             "final_controlled_disposition": self.final_controlled_disposition,
@@ -106,6 +108,7 @@ def build_controlled_prescription_integration(
     sustainable_dose: Mapping[str, Any] | None = None, category_progression: Mapping[str, Any] | None = None,
     r3_feasibility: Mapping[str, Any] | None = None, r4_feasibility: Mapping[str, Any] | None = None,
     r5_feasibility: Mapping[str, Any] | None = None, r6_feasibility: Mapping[str, Any] | None = None,
+    constraint_validation: Mapping[str, Any] | None = None,
     structural_validation: Mapping[str, Any] | None = None, conservation_validation: Mapping[str, Any] | None = None,
 ) -> ControlledPrescriptionIntegration:
     """Evaluate final controlled disposition from authoritative stage outcomes."""
@@ -114,11 +117,12 @@ def build_controlled_prescription_integration(
     proposed = dict(acceptance.get("proposed_developmental_prescription") or original)
     r3, r4, r5, r6 = (_result(r3_feasibility, stage="R3"), _result(r4_feasibility, stage="R4"),
                        _result(r5_feasibility, stage="R5"), _result(r6_feasibility, stage="R6"))
+    constraints = _result(constraint_validation or {"known_feasible": True, "status": "not_applicable"}, stage="constraints")
     structural = dict(structural_validation or {})
     conservation = dict(conservation_validation or {})
     structural_pass = structural.get("passed") is True
     conservation_pass = conservation.get("passed") is True
-    stage_results = (r3, r4, r5, r6)
+    stage_results = (r3, r4, r5, r6, constraints)
     infeasible = [item["stage"] for item in stage_results if item["known_feasible"] is False]
     unresolved_stages = [item["stage"] for item in stage_results if item["known_feasible"] is None]
     candidate_status = str(acceptance.get("acceptance_status") or "review_required")
@@ -178,7 +182,7 @@ def build_controlled_prescription_integration(
         {"aggregate_disposition": (category_progression or {}).get("aggregate_gate_disposition"), "decision_count": len((category_progression or {}).get("decisions") or ())},
         {"acceptance_pathway": acceptance.get("acceptance_pathway"), "acceptance_status": candidate_status,
          "candidate_acceptance": acceptance.get("candidate_acceptance")},
-        r3, r4, r5, r6,
+        r3, r4, r5, r6, constraints,
         {"passed": structural_pass, "source": structural.get("source"), "value": structural.get("value")},
         {"passed": conservation_pass, "source": conservation.get("source"), "values": conservation.get("values", {})},
         disposition, status,

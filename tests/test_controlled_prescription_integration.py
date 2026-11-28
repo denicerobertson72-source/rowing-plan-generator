@@ -82,6 +82,18 @@ def test_missing_validation_and_structural_or_conservation_failure_are_not_succe
         assert result["final_acceptance_status"] == "infeasible"
 
 
+def test_applicable_dated_hard_restriction_independently_blocks_final_controlled_acceptance():
+    result = build_controlled_prescription_integration(
+        prescription_acceptance=_acceptance("supported"),
+        r3_feasibility=_feasible(), r4_feasibility=_feasible(), r5_feasibility=_feasible(), r6_feasibility=_feasible(),
+        constraint_validation={"known_feasible": False, "status": "infeasible", "scope": "controlled_dated_constraint_validation_only"},
+        structural_validation={"passed": True}, conservation_validation={"passed": True},
+    ).to_dict()
+    assert result["constraint_validation"]["known_feasible"] is False
+    assert result["final_acceptance_status"] == "infeasible"
+    assert any(item["stage"] == "constraints" for item in result["reconciliation_handoff"])
+
+
 def test_explicitly_nonapplicable_r6_requirement_is_not_treated_as_missing_validation():
     result = _build(
         acceptance=_acceptance("supported"),

@@ -77,6 +77,32 @@ def test_cross_training_capability_round_trips_without_affecting_legacy_profiles
     assert reloaded.json()["athlete_profile"]["cross_training"] == updated["cross_training"]
 
 
+def test_operational_dated_constraint_contract_round_trips_through_owned_profile_update():
+    with TemporaryDirectory() as directory:
+        client, previous = _client(Path(directory) / "dated-constraints-profile.sqlite3")
+        try:
+            created = client.post("/api/v1/athletes", json={"athlete_profile": synthetic_profile()})
+            athlete_id = created.json()["athlete_id"]
+            loaded = client.get(f"/api/v1/athletes/{athlete_id}")
+            updated = loaded.json()["athlete_profile"]
+            updated["dated_training_constraints"] = [{
+                "constraint_id": "travel", "start_date": "2026-12-02", "end_date": "2026-12-04",
+                "available": False, "category_permissions": {"strength": False},
+                "modality_permissions": {"on_water": False}, "authority": "athlete",
+            }]
+            updated.setdefault("training_preferences", {})["category_opt_outs"] = ["general_aerobic"]
+            updated.setdefault("training_context", {})["demanding_double_authorized"] = False
+            saved = client.put(f"/api/v1/athletes/{athlete_id}", json={"athlete_profile": updated, "expected_revision": loaded.json()["profile_revision"]})
+            reloaded = client.get(f"/api/v1/athletes/{athlete_id}")
+        finally:
+            REPOSITORIES._instance = previous
+    assert created.status_code == loaded.status_code == saved.status_code == reloaded.status_code == 200
+    stored = reloaded.json()["athlete_profile"]
+    assert stored["dated_training_constraints"] == updated["dated_training_constraints"]
+    assert stored["training_preferences"]["category_opt_outs"] == ["general_aerobic"]
+    assert stored["training_context"]["demanding_double_authorized"] is False
+
+
 def test_profile_save_preserves_append_safe_assessment_history_and_metadata():
     """The generic profile update must never reinterpret omitted test rows as deletes."""
     historical = {

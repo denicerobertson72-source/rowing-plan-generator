@@ -28,6 +28,7 @@ from .sustainable_training_dose import build_sustainable_dose_decision
 from .category_progression import build_category_progression_diagnostic
 from .prescription_acceptance import build_prescription_acceptance_decision
 from .controlled_prescription_integration import build_controlled_prescription_integration
+from .dated_constraints import characterize_dated_training_constraints, evaluate_controlled_dated_constraints
 from .training_demand_characterization import characterize_training_demand
 from .planning_domain import (
     HistoricalFactType, PhysicalCategory, RowingQualityInfeasibility,
@@ -527,21 +528,59 @@ def generate_v3_diagnostic_report(
     rowing_modalities = _rowing_modalities(capacity)
     preferences = _diagnostic_preferences(profile)
     by_weekday = {item.day_key: item for item in capacity.days}
-    days = tuple(
-        DailyTrainingCapacity(
-            r2.planning_start + timedelta(days=index),
-            by_weekday[(r2.planning_start + timedelta(days=index)).strftime("%A").lower()].usable_minutes,
-            available=by_weekday[(r2.planning_start + timedelta(days=index)).strftime("%A").lower()].available,
-            fixed_rest=by_weekday[(r2.planning_start + timedelta(days=index)).strftime("%A").lower()].fixed_rest,
-        )
-        for index in range((r2.planning_end - r2.planning_start).days + 1)
-    )
     normalization_started = perf_counter()
     normalized = normalize_planning_inputs(
         profile, planning_date=r2.planning_start, prior_plan=prior_plan,
         history_actuals=history_actuals, locked_sessions=locked_sessions,
         future_placements=future_placements,
     )
+    dated_constraints = characterize_dated_training_constraints(
+        profile, planning_start=r2.planning_start, planning_end=r2.planning_end,
+        normalized_context=normalized,
+    )
+    # This is the bounded Task B controlled integration: only date-wide hard
+    # availability/fixed-rest facts that the existing R4 capacity interface
+    # natively represents are supplied to the diagnostic candidate.  Category
+    # and modality restrictions remain independently evaluated below; R9H.0
+    # does not invent a second scheduler or substitution algorithm for them.
+    effective_by_date = {item["date"]: item for item in dated_constraints["effective_dates"]}
+    days = []
+    for index in range((r2.planning_end - r2.planning_start).days + 1):
+        day_date = r2.planning_start + timedelta(days=index)
+        base = by_weekday[day_date.strftime("%A").lower()]
+        effective = effective_by_date[day_date.isoformat()]
+        fixed_rest = bool(effective["fixed_rest"]) and base.available
+        # The canonical resolver intentionally labels fixed rest as overall
+        # prohibited.  DailyTrainingCapacity represents it with a distinct
+        # available-but-zero-usable state, so do not collapse it into an
+        # unavailable day here.
+        prohibited = effective["overall_availability"] == "prohibited" and not fixed_rest
+        prohibited_categories = tuple(
+            category for category in PhysicalCategory
+            if effective.get("category_availability", {}).get(category.value) == "prohibited"
+        )
+        prohibited_modalities = tuple(
+            modality for modality in TrainingModality
+            if effective.get("modality_availability", {}).get(modality.value) == "prohibited"
+        )
+        cross_modalities = profile.get("cross_training", {}).get("modalities", {}) if isinstance(profile.get("cross_training"), Mapping) and isinstance(profile.get("cross_training", {}).get("modalities"), Mapping) else {}
+        prohibited_modalities = tuple(sorted(set((*prohibited_modalities, *(
+            modality for modality in TrainingModality
+            if modality.value in cross_modalities
+            and isinstance(cross_modalities[modality.value], Mapping)
+            and cross_modalities[modality.value].get("supplemental_aerobic_authorized") is False
+        ))), key=lambda item: item.value))
+        dated_ceiling = effective.get("available_minutes")
+        usable_minutes = base.usable_minutes if dated_ceiling is None else dated_ceiling
+        days.append(DailyTrainingCapacity(
+            day_date, 0 if prohibited else usable_minutes,
+            available=False if prohibited else base.available,
+            fixed_rest=fixed_rest,
+            restriction_codes=("dated_overall_availability_prohibited",) if prohibited else ("dated_fixed_rest",) if fixed_rest else (),
+            prohibited_categories=prohibited_categories,
+            prohibited_modalities=prohibited_modalities,
+        ))
+    days = tuple(days)
     current = normalize_current_training_state(
         profile, historical_facts=normalized.historical_facts,
         recent_actuals_sufficient=recent_actual_history_is_sufficient(
@@ -685,6 +724,27 @@ def generate_v3_diagnostic_report(
                          "physiological_work": asdict(materialized.physiological_work) if materialized and materialized.physiological_work else None,
                          "modality": _enum(materialized.modality) if materialized else None,
                          "rationale": list(materialized.selection_rationale_codes) if materialized else []})
+    constraint_validation = evaluate_controlled_dated_constraints(
+        dated_constraints, calendar=calendar,
+    )
+    dated_constraints["controlled_consumption"] = {
+        "date_wide_capacity_constraints_applied": [
+            item["date"] for item in dated_constraints["effective_dates"]
+            if item["overall_availability"] == "prohibited" or item["fixed_rest"]
+        ],
+        "category_and_modality_constraints_evaluated": True,
+        "controlled_candidate_calendar_uses_date_wide_constraints": True,
+        "category_prohibitions_applied_to_r4_eligibility": [
+            item["date"] for item in dated_constraints["effective_dates"]
+            if any(value == "prohibited" for value in item.get("category_availability", {}).values())
+        ],
+        "modality_prohibitions_applied_to_r4_eligibility": [
+            item["date"] for item in dated_constraints["effective_dates"]
+            if any(value == "prohibited" for value in item.get("modality_availability", {}).values())
+        ],
+        "constraint_validation_status": constraint_validation["status"],
+        "final_acceptance_implication": constraint_validation["known_feasible"],
+    }
     rowing = [component for day in r4.days for component in day.components if component.physical_category is PhysicalCategory.ROWING_SPECIFIC]
     strength = [component for day in r4.days for component in day.components if component.physical_category is PhysicalCategory.STRENGTH]
     exposure_ledger = build_continuous_training_exposure_ledger(
@@ -769,6 +829,7 @@ def generate_v3_diagnostic_report(
                         "scope": "r6_physiological_quality_envelope",
                         "details": {"result_count": len(quality_results), "infeasibility_count": sum(len(item.infeasibilities) for item in quality_results),
                                     "nonapplicable_quality_requirement_count": r6_nonapplicable_requirement_count}},
+        constraint_validation=constraint_validation,
         structural_validation={"passed": structural_validation == "PASS", "source": "existing_r4_r5_structural_validation", "value": structural_validation},
         conservation_validation={"passed": conservation["pass"], "source": "existing_r2_r5_conservation", "values": conservation},
     ).to_dict()
@@ -783,6 +844,8 @@ def generate_v3_diagnostic_report(
         "planning_date": r2.planning_start.isoformat(), "planning_end": r2.planning_end.isoformat(),
         "available_capacity_minutes": sum(day.usable_minutes for day in days),
         "planning_goals": dict(profile.get("planning_goals", {})), "training_preferences": preferences.to_dict(),
+        "dated_training_constraints": dated_constraints,
+        "dated_constraint_validation": constraint_validation,
         "rowing_modalities": [item.value for item in rowing_modalities],
         "dated_context": [_context_payload(item) for item in segment_contexts],
         "recovery_context_summary": {
@@ -926,7 +989,7 @@ def generate_v3_diagnostic_report(
 
 _PUBLIC_DIAGNOSTIC_KEYS = (
     "planning_date", "planning_end", "available_capacity_minutes",
-    "planning_goals", "training_preferences", "rowing_modalities", "r2_baseline_evidence", "baseline_and_tolerance_evidence", "sustainable_dose_decision", "category_progression", "prescription_acceptance", "controlled_prescription_integration", "physiological_evidence", "development_recommendation", "training_exposure_ledger", "training_demand_characterization", "sequence_enforcement", "authority_integration", "r3_weekly_evidence",
+    "planning_goals", "training_preferences", "dated_training_constraints", "dated_constraint_validation", "rowing_modalities", "r2_baseline_evidence", "baseline_and_tolerance_evidence", "sustainable_dose_decision", "category_progression", "prescription_acceptance", "controlled_prescription_integration", "physiological_evidence", "development_recommendation", "training_exposure_ledger", "training_demand_characterization", "sequence_enforcement", "authority_integration", "r3_weekly_evidence",
     "current_training", "dated_context", "recovery_context_summary", "r2", "r3", "r3_cadence_feasibility", "r6", "r6_results", "r4_status", "calendar", "workouts",
     "conservation", "structural_validation", "plausibility_reviews",
     "training_plausibility", "persisted_input_audit", "diagnostic_timing_ms",

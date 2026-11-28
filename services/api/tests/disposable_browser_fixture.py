@@ -33,6 +33,26 @@ def synthetic_profile() -> dict:
         ],
     }
 
+
+def browser_preservation_profile() -> dict:
+    """Constraint-enriched seed used only by the disposable browser workflow."""
+    profile = synthetic_profile()
+    profile["weekly_availability"][0]["category_permissions"] = {"strength": False}
+    profile["dated_training_constraints"] = [{
+        "date": "2026-09-16", "available": True, "max_training_minutes": 0,
+        "category_permissions": {"strength": False},
+        "modality_permissions": {"on_water": False},
+    }]
+    profile["training_preferences"] = {"category_opt_outs": ["general_aerobic"]}
+    profile["training_context"] = {"demanding_double_authorized": False}
+    profile["cross_training"] = {"modalities": {"bike": {
+        "enabled": True, "routine_standalone_authorized": False,
+        "supplemental_aerobic_authorized": False,
+        "weather_substitution_authorized": False,
+    }}}
+    return profile
+
+
 def exported_runtime_profile() -> dict:
     """Sanitized shape exported from the affected runtime athlete.
 
@@ -62,7 +82,7 @@ def exported_runtime_profile() -> dict:
     return profile
 
 @contextmanager
-def disposable_browser_fixture(profile_factory=synthetic_profile):
+def disposable_browser_fixture(profile_factory=browser_preservation_profile):
     with tempfile.TemporaryDirectory(prefix="rowing-plan-step6b-") as directory:
         db_path = Path(directory) / "acceptance.sqlite3"
         if db_path.resolve() == REAL_DB: raise RuntimeError("Step 6B fixture refused the real development database")

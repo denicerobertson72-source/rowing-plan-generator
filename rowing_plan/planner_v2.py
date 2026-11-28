@@ -301,8 +301,14 @@ def validate_v2_plan_contract_details(plan: dict, *, authoritative_sessions=()) 
     keys = [(item["date"], item["session_id"], item["mode"]) for item in sessions]
     if len(keys) != len(set(keys)):
         return {"reason_code": "duplicate_external_session_key"}
+    # Historical and explicitly locked sessions retain their authoritative
+    # serialized form.  They may originate in V1 and therefore legitimately
+    # lack V2's internal finalization marker; only newly generated V2 quality
+    # sessions must carry it.
+    authoritative = {(item.get("date"), item.get("session_id"), item.get("mode")): item for item in _serialized_authoritative_sessions(authoritative_sessions)}
     for item in sessions:
-        if item.get("band") in {"AT", "TR", "AN", "PP"} and (not item.get("session_fingerprint") or not item.get("structure") or "v2_finalized_quality" not in item.get("selection_reason_codes", ())):
+        key = (item.get("date"), item.get("session_id"), item.get("mode"))
+        if key not in authoritative and item.get("band") in {"AT", "TR", "AN", "PP"} and (not item.get("session_fingerprint") or not item.get("structure") or "v2_finalized_quality" not in item.get("selection_reason_codes", ())):
             return {"reason_code": "unfinalized_quality_session"}
     rest_dates = {item["date"] for item in plan["calendar_days"] if item.get("designated_rest")}
     if any(item["date"] in rest_dates for item in sessions):
@@ -313,7 +319,6 @@ def validate_v2_plan_contract_details(plan: dict, *, authoritative_sessions=()) 
         commitments = calendar_day.get("commitments", ())
         if any(item.get("type") == "race" for item in commitments) and not any(session["date"] == calendar_day["date"] and session["session_id"] == "RACE" for session in sessions):
             return {"reason_code": "race_commitment_not_represented", "date": calendar_day["date"], "authority_type": "fixed_race_commitment"}
-    authoritative = {(item.get("date"), item.get("session_id"), item.get("mode")): item for item in _serialized_authoritative_sessions(authoritative_sessions)}
     serialized = {(item.get("date"), item.get("session_id"), item.get("mode")): item for item in sessions}
     for key, item in authoritative.items():
         if serialized.get(key) != item:

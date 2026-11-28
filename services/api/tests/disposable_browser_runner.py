@@ -21,6 +21,8 @@ def running_disposable_api(port: int = 8011):
         if not db.exists() or db == REAL_DB or db.parent.resolve() == REAL_DB.parent.resolve():
             raise RuntimeError("Refusing to start browser acceptance API against a non-disposable database")
         env=os.environ.copy(); env["ROWING_PLAN_DB_PATH"]=str(db)
+        env["ROWING_PLAN_DISPOSABLE_E2E"]="1"
+        env["ROWING_PLAN_TEST_PLANNING_DATE"]="2026-09-07"
         env.pop("SUPABASE_DB_URL", None)
         env["PYTHONPATH"]=os.pathsep.join([str(TEMP_DEPS), str(Path.cwd()), env.get("PYTHONPATH","")])
         # Keep the same interpreter used by the caller, but make the bundled
@@ -47,3 +49,9 @@ def running_disposable_api(port: int = 8011):
                 process.terminate()
                 try: process.wait(timeout=5)
                 except subprocess.TimeoutExpired: process.kill(); process.wait(timeout=5)
+            if os.environ.get("ROWING_PLAN_E2E_DEBUG") == "1":
+                # Disposable-only troubleshooting: retain server-side failure
+                # context for a focused local run without printing profile data.
+                stdout, stderr = process.communicate(timeout=5)
+                print("[disposable-api stdout]", stdout[-4000:])
+                print("[disposable-api stderr]", stderr[-4000:])
