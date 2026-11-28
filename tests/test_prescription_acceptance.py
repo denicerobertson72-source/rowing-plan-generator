@@ -45,7 +45,8 @@ def test_supported_progression_requires_relevant_evidence_and_authorization_but_
         proposal_context={"developmental_benefit": "aerobic_capacity_development"},
     )
     assert (result["acceptance_pathway"], result["acceptance_status"]) == ("evidence_supported_acceptance", "supported")
-    assert result["final_dated_prescription_acceptance"] == "not_accepted_by_task_b_pending_controlled_planner_integration"
+    assert result["final_dated_prescription_acceptance"] == "preliminary_candidate_only_final_disposition_owned_by_controlled_integration"
+    assert "controlled_integration_owns_final_dated_prescription_disposition" in result["required_downstream_validation"]
 
 
 def test_approval_hard_restriction_and_downstream_infeasibility_take_precedence():

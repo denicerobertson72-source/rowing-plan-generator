@@ -256,7 +256,7 @@ def test_production_shaped_baseline_and_tolerance_diagnostic_is_additive_and_doe
     assert public_v3_diagnostic_payload(report)["baseline_and_tolerance_evidence"] == evidence
     acceptance = report["prescription_acceptance"]
     assert acceptance["diagnostic_only"] is True and acceptance["prescription_unchanged"] is True
-    assert acceptance["final_dated_prescription_acceptance"] == "not_accepted_by_task_b_pending_controlled_planner_integration"
+    assert acceptance["final_dated_prescription_acceptance"] == "preliminary_candidate_only_final_disposition_owned_by_controlled_integration"
     assert public_v3_diagnostic_payload(report)["prescription_acceptance"] == acceptance
     controlled = report["controlled_prescription_integration"]
     assert controlled["version"] == "r9f5b4-controlled-prescription-integration-v1"
@@ -266,6 +266,29 @@ def test_production_shaped_baseline_and_tolerance_diagnostic_is_additive_and_doe
     assert controlled["private_readiness_used"] is False
     assert controlled["candidate_origin"]["original_proposal"] == acceptance["original_proposal"]
     assert public_v3_diagnostic_payload(report)["controlled_prescription_integration"] == controlled
+
+
+def test_persisted_style_observed_rowing_duration_reaches_category_gate_without_inventing_comfortable_duration():
+    profile = synthetic_profile()
+    profile["season"] = {"start_date": "2026-11-18", "end_date": "2026-12-25"}
+    profile["athlete"].pop("longest_comfortable_continuous_row_minutes", None)
+    profile["current_training_state"] = {}
+    profile["weekly_availability"] = [
+        {"weekday": day, "available": True, "max_training_minutes": 90, "rowing_modes": ["on_water"]}
+        for day in ("monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday")
+    ]
+    history = {
+        f"actual:{day}:on_water": {"status": "completed", "activity_type": "on_water", "actual_duration_min": minutes}
+        for day, minutes in (("2026-10-20", 24), ("2026-10-27", 32), ("2026-11-03", 40), ("2026-11-10", 47))
+    }
+    report = generate_v3_diagnostic_report(profile, planning_date=date(2026, 11, 18), history_actuals=history)
+    duration = next(item for item in report["category_progression"]["decisions"]
+                    if item["physical_category"] == "rowing_specific" and item["training_dimension"] == "maximum_session_duration")
+    assert duration["observed_duration_distribution"]["minimum_minutes"] == 24
+    assert duration["observed_maximum_session_minutes"] == 47
+    assert duration["established_longest_comfortable_row_minutes"] is None
+    assert duration["decision_status"] == "review_required"
+    assert report["controlled_prescription_integration"]["category_gate_reference"]["aggregate_disposition"] == "review_required"
 
 
 def _quality_context_profile(*, planning_end="2026-12-27", races=True):

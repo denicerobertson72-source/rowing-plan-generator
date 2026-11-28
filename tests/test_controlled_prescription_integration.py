@@ -19,12 +19,12 @@ def _feasible():
     return {"known_feasible": True, "status": "feasible", "scope": "synthetic"}
 
 
-def _build(*, acceptance=None, r3=None, r4=None, r5=None, r6=None, structural=True, conservation=True):
+def _build(*, acceptance=None, category=None, r3=None, r4=None, r5=None, r6=None, structural=True, conservation=True):
     return build_controlled_prescription_integration(
         prescription_acceptance=acceptance or _acceptance(),
         developmental_recommendation={"primary_adaptation": "endurance"},
         sustainable_dose={"intended_action": "maintenance", "decision_status": "provisional"},
-        category_progression={"aggregate_disposition": "provisional", "decisions": ()},
+        category_progression=category or {"aggregate_gate_disposition": "provisional", "decisions": ()},
         r3_feasibility=r3 or _feasible(), r4_feasibility=r4 or _feasible(),
         r5_feasibility=r5 or _feasible(), r6_feasibility=r6 or _feasible(),
         structural_validation={"passed": structural, "source": "test", "value": "PASS" if structural else "FAIL"},
@@ -113,3 +113,20 @@ def test_production_shaped_2429_minute_candidate_remains_traceable_when_category
     assert result["r6_physiological_feasibility"]["known_feasible"] is True
     assert result["final_acceptance_status"] == "review_required"
     assert result["final_accepted_prescription"] is None
+
+
+def test_authoritative_category_gate_disposition_and_r6_failure_both_remain_traceable():
+    result = _build(
+        acceptance=_acceptance("review_required"),
+        r6={"known_feasible": False, "status": "infeasible", "scope": "r6", "details": {"infeasibility_count": 6}},
+    )
+    assert result["category_gate_reference"]["aggregate_disposition"] == "provisional"
+    assert "applicable_r6_feasibility_infeasible" in result["reasons"]
+
+
+def test_authoritative_category_gate_disposition_is_referenced_without_recomputation():
+    for disposition in ("supported", "provisional", "review_required", "blocked"):
+        result = _build(category={"aggregate_gate_disposition": disposition, "decisions": ({"participates_in_aggregate_acceptance": disposition != "supported"},)})
+        assert result["category_gate_reference"]["aggregate_disposition"] == disposition
+    nonapplicable_only = _build(category={"aggregate_gate_disposition": "provisional", "decisions": ({"participates_in_aggregate_acceptance": False},)})
+    assert nonapplicable_only["category_gate_reference"] == {"aggregate_disposition": "provisional", "decision_count": 1}

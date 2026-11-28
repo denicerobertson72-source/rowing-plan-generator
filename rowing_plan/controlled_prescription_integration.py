@@ -125,6 +125,14 @@ def build_controlled_prescription_integration(
     reasons: list[str] = []
     needs = list(acceptance.get("material_unresolved_requirements") or ())
     handoff: list[dict[str, Any]] = []
+    # Preserve all independently applicable failures in the summary even when
+    # an earlier candidate-evidence outcome determines the aggregate status.
+    reasons.extend(f"applicable_{stage.lower()}_feasibility_infeasible" for stage in infeasible)
+    reasons.extend(f"applicable_{stage.lower()}_feasibility_not_established" for stage in unresolved_stages)
+    if not structural_pass:
+        reasons.append("structural_validation_failed")
+    if not conservation_pass:
+        reasons.append("conservation_validation_failed")
     if candidate_status not in _PERMITTED:
         candidate_status = "review_required"
         reasons.append("candidate_acceptance_status_unrecognized")
@@ -167,7 +175,7 @@ def build_controlled_prescription_integration(
          "workload_relationship": dict(acceptance.get("workload_relationship") or {})},
         dict(developmental_recommendation or {}),
         {"intended_action": (sustainable_dose or {}).get("intended_action"), "decision_status": (sustainable_dose or {}).get("decision_status")},
-        {"aggregate_disposition": (category_progression or {}).get("aggregate_disposition"), "decision_count": len((category_progression or {}).get("decisions") or ())},
+        {"aggregate_disposition": (category_progression or {}).get("aggregate_gate_disposition"), "decision_count": len((category_progression or {}).get("decisions") or ())},
         {"acceptance_pathway": acceptance.get("acceptance_pathway"), "acceptance_status": candidate_status,
          "candidate_acceptance": acceptance.get("candidate_acceptance")},
         r3, r4, r5, r6,

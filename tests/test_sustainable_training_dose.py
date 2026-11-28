@@ -40,7 +40,7 @@ def test_credible_reported_workload_and_sparse_history_support_provisional_maint
     assert decision["selected_working_baseline"]["weekly_physical_minutes"] == 500
     assert decision["selected_working_baseline"]["provisional"] is True
     assert decision["candidate_developmental_dose"] is None
-    assert decision["category_specific_review"]["status"] == "downstream_review_required"
+    assert decision["category_specific_review"]["status"] == "category_progression_review_required"
 
 
 def test_completed_baseline_precedence_and_conflict_are_explicit_without_merging_sources():

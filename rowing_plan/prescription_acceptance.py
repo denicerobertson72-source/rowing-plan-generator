@@ -180,7 +180,7 @@ def build_prescription_acceptance_decision(
     if workload_relationship["intentional_lower_dose"]:
         rationale.append("intentional_lower_dose_not_rejected_for_failing_to_fill_original_or_capacity_minutes")
 
-    downstream = ["dated_scheduling_and_workout_materialization_validation", "controlled_planner_integration_deferred_to_task_c"]
+    downstream = ["dated_scheduling_and_workout_materialization_validation", "controlled_integration_owns_final_dated_prescription_disposition"]
     if scheduling.get("known_feasible") is None:
         downstream.append("scheduling_feasibility_not_established")
     if materialization.get("known_feasible") is None:
@@ -192,7 +192,7 @@ def build_prescription_acceptance_decision(
         tuple(applicable), tuple(informational), dose_action, pathway, status, evidence,
         {"overall": authorization, "category_dimension_statuses": sorted({str(item.get("authorization_status")) for item in applicable})},
         restrictions, tuple(needs), scheduling, materialization, candidate,
-        "not_accepted_by_task_b_pending_controlled_planner_integration", tuple(downstream),
+        "preliminary_candidate_only_final_disposition_owned_by_controlled_integration", tuple(downstream),
         ("upstream_revision_or_reconciliation_required",) if status in {"blocked", "infeasible"} else (),
         tuple(rationale), tuple(uncertainty),
     )

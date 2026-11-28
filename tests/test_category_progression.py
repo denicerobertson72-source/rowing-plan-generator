@@ -302,6 +302,28 @@ def test_rowing_duration_uses_observed_history_and_entire_horizon_partial_week_m
     assert duration["entire_horizon_proposed_maximum_dates"] == ["2026-11-28"]
 
 
+def test_completed_observation_windows_feed_duration_history_without_an_explicit_comfortable_duration():
+    allocation = SimpleNamespace(planning_start=date(2026, 11, 28), planning_end=date(2026, 12, 4), recommended_physical_minutes=500, rowing_specific_minutes=500, strength_minutes=0, general_aerobic_minutes=0)
+    rows = [{"date": (date(2026, 11, 28) + timedelta(days=index)).isoformat(), "physical_minutes_by_category": {"rowing_specific": 85 if index == 1 else 40}, "category_session_durations": {"rowing_specific": [85 if index == 1 else 40]}} for index in range(7)]
+    baseline = _baseline(240)
+    baseline["completed_observation_windows"] = [{"window_days": 84, "session_duration_evidence": [{"scope": "category", "value": "rowing_specific", "observed_session_count": 4, "minimum_minutes": 24, "maximum_minutes": 47, "coverage_status": "observed_incomplete", "provenance": ["completed_actual_only", "known_duration_only"]}]}]
+    result = _diagnostic(profile={"training_context": {}, "current_training_state": {}}, baseline=baseline, allocation=allocation, demand={"daily": rows})
+    duration = next(item for item in result["decisions"] if item["training_dimension"] == "maximum_session_duration" and item["physical_category"] == "rowing_specific")
+    assert duration["observed_duration_distribution"]["maximum_minutes"] == 47
+    assert duration["observed_maximum_session_minutes"] == 47
+    assert duration["established_longest_comfortable_row_minutes"] is None
+    assert duration["decision_status"] == "review_required"
+
+
+def test_frequency_increase_identifies_its_specific_review_requirement():
+    baseline = _baseline(240)
+    baseline["reported_observations"].append({"metric": "rowing_exposures", "known": True, "value": 4, "source": "reported"})
+    result = _diagnostic(baseline=baseline)
+    frequency = next(item for item in result["decisions"] if item["physical_category"] == "rowing_specific" and item["training_dimension"] == "weekly_exposure_frequency")
+    assert frequency["decision_status"] == "review_required"
+    assert "category_frequency_tolerance_or_authorized_review" in frequency["unresolved_evidence_needs"]
+
+
 def test_production_shaped_stair_climber_proposal_keeps_other_enabled_modalities_in_inventory_only():
     profile = {"training_context": {}, "cross_training": {"modalities": {
         "bike": {"enabled": True, "familiarity": None, "preference": "neutral"},

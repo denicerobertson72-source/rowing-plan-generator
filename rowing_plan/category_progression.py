@@ -104,7 +104,13 @@ def _set_applicability(decision: dict[str, Any], *, applicable: bool, kind: str,
 
 
 def _observed_duration_evidence(baseline: Mapping[str, Any], category: str) -> dict[str, Any] | None:
-    windows = baseline.get("observation_windows", ()) if isinstance(baseline.get("observation_windows"), (list, tuple)) else ()
+    # The typed baseline contract calls these completed observation windows.
+    # Accept the earlier compact alias for backwards-compatible direct fixtures,
+    # but never create a second history/accounting path here.
+    raw_windows = baseline.get("completed_observation_windows")
+    if not isinstance(raw_windows, (list, tuple)):
+        raw_windows = baseline.get("observation_windows", ())
+    windows = raw_windows if isinstance(raw_windows, (list, tuple)) else ()
     values: list[Mapping[str, Any]] = []
     for window in windows:
         if not isinstance(window, Mapping):
@@ -486,7 +492,10 @@ def build_category_progression_diagnostic(*, profile: Mapping[str, Any], baselin
         proposed = max(proposed_values) if proposed_values else None
         applicable = proposal_scope["category_minutes"].get(category, 0) > 0 or (base is not None and base > 0)
         status = "provisional" if not applicable else "provisional" if base is not None and proposed == base else "review_required"
-        decision = CategoryProgressionDecision(category, "weekly_exposure_frequency", base, proposed, "exposures_per_week", source, "reported_aggregate" if base is not None else "unknown", status, "maintenance" if base == proposed else "frequency_change_or_unresolved", "frequency_is_independent_of_minutes", auth, "not_automatically_accepted" if status == "review_required" else "maintenance_not_progression_acceptance", ("frequency_compared_independently_of_category_minutes",), (() if base is not None else ("category_frequency_baseline",))).to_dict()
+        needs = () if status != "review_required" else (
+            "category_frequency_baseline" if base is None else "category_frequency_tolerance_or_authorized_review",
+        )
+        decision = CategoryProgressionDecision(category, "weekly_exposure_frequency", base, proposed, "exposures_per_week", source, "reported_aggregate" if base is not None else "unknown", status, "maintenance" if base == proposed else "frequency_change_or_unresolved", "frequency_is_independent_of_minutes", auth, "not_automatically_accepted" if status == "review_required" else "maintenance_not_progression_acceptance", ("frequency_compared_independently_of_category_minutes",), needs).to_dict()
         decision["tolerance_evidence"] = _category_tolerance_context(tolerance, category, "weekly_exposure_frequency")
         _set_applicability(decision, applicable=applicable, kind="applicable_proposal" if applicable else "informational_evidence_gap")
         decisions.append(_restriction_override(decision, restrictions))

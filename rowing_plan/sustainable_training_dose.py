@@ -179,7 +179,7 @@ def build_sustainable_dose_decision(
     health_return_state = context.get("health_return_state")
     guidance = policy.rule("pilot_progression_guidance").value
     rationale = ["diagnostic_only_prescription_unchanged", "capacity_is_ceiling_not_workload_or_tolerance"]
-    needs = ["category_specific_progression_review_is_deferred_to_r9f5b3"]
+    needs = ["category_specific_progression_review_required_by_r9f5b4"]
     uncertainty = list(tolerance.get("uncertainty", ()))
     candidate: dict[str, Any] | None = None
     recovery_adjustment: dict[str, Any] | None = None
@@ -248,8 +248,8 @@ def build_sustainable_dose_decision(
         ),
     }
     category_review = {
-        "status": "downstream_review_required",
-        "reason": "category_specific_progression_enforcement_deferred_to_r9f5b3",
+        "status": "category_progression_review_required",
+        "reason": "category_specific_progression_evidence_is_evaluated_by_r9f5b4_gate",
         "reported_rowing_weekly_minutes": reported_rowing,
         "prospective_rowing_weekly_equivalent": (round(prescribed_rowing_minutes * 7 / planning_days) if prescribed_rowing_minutes is not None and planning_days > 0 else None),
     }
