@@ -133,6 +133,22 @@ def test_completed_unknown_duration_occurrences_count_as_training_days_but_not_m
     assert _observation(window, "rowing_minutes")["value"] == 75
 
 
+def test_classified_unknown_duration_occurrence_counts_as_frequency_not_minutes_and_minute_dates_are_precise():
+    unknown = _actual("2026-11-16", minutes=None, category="rowing_specific", modality="on_water")
+    baseline, _ = _contracts(exposures=(
+        _actual("2026-11-10", minutes=40, category="rowing_specific", modality="erg"),
+        unknown,
+    ))
+    window = _window(baseline, 14)
+    rowing_minutes = _observation(window, "rowing_minutes")
+    rowing_exposures = _observation(window, "rowing_specific_exposures")
+    assert rowing_minutes["value"] == 40
+    assert rowing_minutes["observed_dates"] == ["2026-11-10"]
+    assert "known_duration_contributing_dates_only" in rowing_minutes["provenance"]
+    assert (rowing_exposures["value"], rowing_exposures["observed_dates"]) == (2, ["2026-11-10", "2026-11-16"])
+    assert "duration_not_required_for_classified_occurrence_count" in rowing_exposures["provenance"]
+
+
 def test_modality_and_category_evidence_only_exist_when_completed_records_support_them():
     baseline, _ = _contracts(exposures=(
         _actual("2026-11-15", minutes=30, category="general_aerobic", modality="bike"),

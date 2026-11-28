@@ -9,7 +9,7 @@ from typing import Any, Mapping
 from .training_policy import DEFAULT_TRAINING_POLICY, TrainingPolicy
 
 
-CATEGORY_PROGRESSION_VERSION = "r9f5b3-category-progression-v1"
+CATEGORY_PROGRESSION_VERSION = "r9f5b4-category-progression-v1"
 CATEGORY_PROGRESSION_POLICY_IDS = ("F01", "F02", "F04", "F05", "F06", "F09", "F10", "F11", "F12", "F13", "F14", "F23", "F33", "F39", "F44", "F45", "F46", "F47", "F48", "F52", "OP-01", "OP-07", "OP-08", "OP-09", "OP-10", "OP-11")
 _GENERAL_AEROBIC_MODALITIES = ("bike", "elliptical", "stair_climber", "running")
 
@@ -70,6 +70,79 @@ def _weekly_rows(daily: tuple[Mapping[str, Any], ...]) -> list[dict[str, Any]]:
     return result
 
 
+def _proposal_scope(demand: Mapping[str, Any]) -> dict[str, Any]:
+    """Describe the already-materialized proposal without inventing exposure."""
+    category_minutes = {name: 0 for name in ("rowing_specific", "strength", "general_aerobic")}
+    modality_minutes: dict[str, int] = {}
+    modality_exposures: dict[str, int] = {}
+    for row in demand.get("daily", ()) if isinstance(demand.get("daily"), (list, tuple)) else ():
+        if not isinstance(row, Mapping):
+            continue
+        for category, minutes in (row.get("physical_minutes_by_category", {}) or {}).items():
+            if category in category_minutes:
+                category_minutes[category] += int(minutes or 0)
+        for modality, minutes in (row.get("modality_physical_minutes", {}) or {}).items():
+            modality_minutes[str(modality)] = modality_minutes.get(str(modality), 0) + int(minutes or 0)
+        for modality, count in (row.get("modality_exposure_count", {}) or {}).items():
+            modality_exposures[str(modality)] = modality_exposures.get(str(modality), 0) + int(count or 0)
+        # Compact fixtures from before R9F.5b.4 have modality presence but no
+        # per-modality minute breakdown.  Preserve known proposed exposure
+        # without fabricating its minutes.
+        values = row.get("category_modalities", {})
+        if isinstance(values, Mapping):
+            for modality in values.get("general_aerobic", ()) or ():
+                name = str(modality)
+                modality_exposures[name] = max(1, modality_exposures.get(name, 0))
+    return {"category_minutes": category_minutes, "modality_minutes": modality_minutes, "modality_exposures": modality_exposures}
+
+
+def _set_applicability(decision: dict[str, Any], *, applicable: bool, kind: str, participates: bool | None = None) -> dict[str, Any]:
+    decision["applicability"] = kind
+    decision["applicable_to_current_prescription"] = applicable
+    decision["participates_in_aggregate_acceptance"] = applicable if participates is None else participates
+    return decision
+
+
+def _observed_duration_evidence(baseline: Mapping[str, Any], category: str) -> dict[str, Any] | None:
+    windows = baseline.get("observation_windows", ()) if isinstance(baseline.get("observation_windows"), (list, tuple)) else ()
+    values: list[Mapping[str, Any]] = []
+    for window in windows:
+        if not isinstance(window, Mapping):
+            continue
+        for item in window.get("session_duration_evidence", ()) if isinstance(window.get("session_duration_evidence"), (list, tuple)) else ():
+            if isinstance(item, Mapping) and item.get("scope") == "category" and item.get("value") == category:
+                values.append(item)
+    if not values:
+        return None
+    widest = max(values, key=lambda item: (int(item.get("observed_session_count") or 0), int(item.get("maximum_minutes") or 0)))
+    return dict(widest)
+
+
+def _longest_comfortable_row_minutes(profile: Mapping[str, Any]) -> tuple[int | None, str | None]:
+    current = profile.get("current_training_state", {}) if isinstance(profile.get("current_training_state"), Mapping) else {}
+    athlete = profile.get("athlete", {}) if isinstance(profile.get("athlete"), Mapping) else {}
+    for source, value in (
+        ("current_training_state.longest_comfortable_row_minutes", current.get("longest_comfortable_row_minutes")),
+        ("athlete.longest_comfortable_continuous_row_minutes", athlete.get("longest_comfortable_continuous_row_minutes")),
+    ):
+        if isinstance(value, int) and not isinstance(value, bool) and value >= 0:
+            return value, source
+    return None, None
+
+
+def _maximum_session_dates(demand: Mapping[str, Any], category: str, maximum: int | None) -> list[str]:
+    if maximum is None:
+        return []
+    dates = []
+    for row in demand.get("daily", ()) if isinstance(demand.get("daily"), (list, tuple)) else ():
+        if not isinstance(row, Mapping):
+            continue
+        durations = (row.get("category_session_durations", {}) or {}).get(category, ())
+        if maximum in durations:
+            dates.append(str(row.get("date")))
+    return sorted(set(dates))
+
+
 def _restriction_context(profile: Mapping[str, Any], tolerance: Mapping[str, Any], demand: Mapping[str, Any]) -> dict[str, Any]:
     """Expose only existing, non-private restriction contracts.
 
@@ -113,6 +186,8 @@ def _restriction_override(
     decision: dict[str, Any], restrictions: Mapping[str, Any], *, modality: str | None = None,
 ) -> dict[str, Any]:
     """Apply authoritative restriction evidence without changing allocation."""
+    if decision.get("applicable_to_current_prescription") is False:
+        return decision
     category = decision["physical_category"]
     codes = list(decision["rationale_codes"])
     needs = list(decision["unresolved_evidence_needs"])
@@ -342,6 +417,7 @@ def build_category_progression_diagnostic(*, profile: Mapping[str, Any], baselin
     restrictions = _restriction_context(profile, tolerance, demand)
     developmental_need = sustainable_dose.get("intended_action") == "progression"
     decisions = []
+    proposal_scope = _proposal_scope(demand)
     category_histories: dict[str, dict[str, Any]] = {}
     for category, metric, proposed in (("rowing_specific", "rowing_minutes", allocation.rowing_specific_minutes), ("strength", "strength_minutes", allocation.strength_minutes), ("general_aerobic", "general_aerobic_minutes", allocation.general_aerobic_minutes)):
         base, source = _reported(baseline, metric)
@@ -349,7 +425,12 @@ def build_category_progression_diagnostic(*, profile: Mapping[str, Any], baselin
         history = _category_history_context(category, base, source, profile, baseline)
         history["modality_transition"] = _modality_transition_context(category, history, demand)
         category_histories[category] = history
-        if base is None:
+        applicable = proposal_scope["category_minutes"].get(category, 0) > 0
+        if not applicable and base is None:
+            status, action, sufficiency, gate, codes, needs = ("provisional", "no_proposed_category_exposure", "informational_category_baseline_gap", "not_applicable_to_current_prescription", ("unknown_category_baseline_not_zero", "no_proposed_category_exposure"), ())
+        elif not applicable and base > 0:
+            status, action, sufficiency, gate, codes, needs = ("review_required", "proposed_category_removal", "established_category_workload_removal_requires_context", "not_automatically_accepted", ("established_category_workload_not_silently_removed",), ("category_removal_developmental_or_recovery_context",))
+        elif base is None:
             status, action, sufficiency, gate, codes, needs = ("review_required", "introduction_or_unresolved", "category_baseline_unknown", "not_automatically_accepted", ("unknown_category_baseline_not_zero",), ("category_specific_baseline_or_tolerance",))
         elif weekly == base:
             status, action, sufficiency, gate, codes, needs = ("provisional", "maintenance", "baseline_known_category_tolerance_incomplete", "maintenance_not_progression_acceptance", ("category_minutes_unchanged",), ())
@@ -369,6 +450,7 @@ def build_category_progression_diagnostic(*, profile: Mapping[str, Any], baselin
             status, gate = "review_required", "not_automatically_accepted"
         decision = CategoryProgressionDecision(category, "weekly_physical_minutes", base, weekly, "minutes_per_week", source, "reported_aggregate" if base is not None else "unknown", status, action, sufficiency, auth, gate, codes, needs).to_dict()
         decision["category_workload_context"] = history
+        _set_applicability(decision, applicable=applicable or base is not None and base > 0, kind="applicable_proposal" if applicable else "informational_evidence_gap" if base is None else "applicable_proposed_removal")
         evidence = _category_tolerance_context(tolerance, category, "weekly_physical_minutes")
         if action_override is None:
             decision = _tolerance_override(decision, evidence, developmental_need=developmental_need)
@@ -383,11 +465,16 @@ def build_category_progression_diagnostic(*, profile: Mapping[str, Any], baselin
         for category, metric in (("rowing_specific", "rowing_minutes"), ("strength", "strength_minutes"), ("general_aerobic", "general_aerobic_minutes")):
             base, source = _reported(baseline, metric)
             proposed = week["physical_minutes_by_category"][category]
-            status = "provisional" if base is not None and proposed == base else "review_required"
-            codes = ("complete_week_compared_independently_of_planning_period_average",) if base is not None else ("complete_week_baseline_unknown",)
-            needs = () if base is not None and proposed == base else ("complete_week_category_baseline_or_review",)
+            applicable = proposed > 0 or (base is not None and base > 0)
+            if not applicable:
+                status, codes, needs = "provisional", ("no_proposed_category_exposure", "complete_week_not_compared_without_proposed_exposure"), ()
+            else:
+                status = "provisional" if base is not None and proposed == base else "review_required"
+                codes = ("complete_week_compared_independently_of_planning_period_average",) if base is not None else ("complete_week_baseline_unknown",)
+                needs = () if base is not None and proposed == base else ("complete_week_category_baseline_or_review",)
             decision = CategoryProgressionDecision(category, f"complete_week_physical_minutes:{week['week_start']}", base, proposed, "minutes_per_week", source, "reported_aggregate" if base is not None else "unknown", status, "maintenance" if status == "provisional" else "complete_week_review", "complete_week_comparison", auth, "maintenance_not_progression_acceptance" if status == "provisional" else "not_automatically_accepted", codes, needs).to_dict()
             decision["tolerance_evidence"] = _category_tolerance_context(tolerance, category, "weekly_physical_minutes")
+            _set_applicability(decision, applicable=applicable, kind="applicable_proposal" if applicable else "nonapplicable_complete_week")
             decisions.append(_restriction_override(decision, restrictions))
     # Frequency and duration are deliberately distinct from category minutes.
     # A reported aggregate may derive a typical average, but never a longest
@@ -397,43 +484,88 @@ def build_category_progression_diagnostic(*, profile: Mapping[str, Any], baselin
         complete = [item for item in weeks if item["complete_week"]]
         proposed_values = [item["category_exposure_frequency"].get(category, 0) for item in complete]
         proposed = max(proposed_values) if proposed_values else None
-        status = "provisional" if base is not None and proposed == base else "review_required" if proposed is not None else "review_required"
+        applicable = proposal_scope["category_minutes"].get(category, 0) > 0 or (base is not None and base > 0)
+        status = "provisional" if not applicable else "provisional" if base is not None and proposed == base else "review_required"
         decision = CategoryProgressionDecision(category, "weekly_exposure_frequency", base, proposed, "exposures_per_week", source, "reported_aggregate" if base is not None else "unknown", status, "maintenance" if base == proposed else "frequency_change_or_unresolved", "frequency_is_independent_of_minutes", auth, "not_automatically_accepted" if status == "review_required" else "maintenance_not_progression_acceptance", ("frequency_compared_independently_of_category_minutes",), (() if base is not None else ("category_frequency_baseline",))).to_dict()
         decision["tolerance_evidence"] = _category_tolerance_context(tolerance, category, "weekly_exposure_frequency")
+        _set_applicability(decision, applicable=applicable, kind="applicable_proposal" if applicable else "informational_evidence_gap")
         decisions.append(_restriction_override(decision, restrictions))
     rowing_minutes, rowing_source = _reported(baseline, "rowing_minutes")
     rowing_frequency, _ = _reported(baseline, "rowing_exposures")
     derived_average = round(rowing_minutes / rowing_frequency) if rowing_minutes is not None and rowing_frequency not in {None, 0} else None
     complete = [item for item in weeks if item["complete_week"]]
-    proposed_maximum = max((item["category_session_duration_distribution"]["rowing_specific"]["maximum_minutes"] or 0 for item in complete), default=None)
-    decision = CategoryProgressionDecision("rowing_specific", "maximum_session_duration", None, proposed_maximum, "minutes_per_session", None, "unknown_no_observed_individual_session_history", "review_required" if proposed_maximum is not None else "provisional", "session_duration_change_or_unresolved", "derived_average_is_not_observed_session_maximum", auth, "not_automatically_accepted" if proposed_maximum is not None else "unavailable", ("reported_average_not_used_as_longest_tolerated_session", f"derived_reported_average_minutes:{derived_average}" if derived_average is not None else "no_derived_average"), ("observed_comparable_session_duration_history",)).to_dict()
+    # Session-level comparisons cover the whole horizon.  Only aggregate
+    # weekly comparisons exclude boundary weeks.
+    proposed_maximum = max((item["category_session_duration_distribution"]["rowing_specific"]["maximum_minutes"] or 0 for item in weeks), default=None)
+    complete_maximum = max((item["category_session_duration_distribution"]["rowing_specific"]["maximum_minutes"] or 0 for item in complete), default=None)
+    observed_duration = _observed_duration_evidence(baseline, "rowing_specific")
+    comfortable, comfortable_source = _longest_comfortable_row_minutes(profile)
+    observed_maximum = observed_duration.get("maximum_minutes") if observed_duration else None
+    coverage = observed_duration.get("coverage_status") if observed_duration else "unknown"
+    status = "review_required" if proposed_maximum is not None else "provisional"
+    decision = CategoryProgressionDecision("rowing_specific", "maximum_session_duration", comfortable, proposed_maximum, "minutes_per_session", comfortable_source, coverage, status, "session_duration_change_or_unresolved" if proposed_maximum is not None else "no_proposed_session", "observed_duration_history_incomplete_not_tolerance" if observed_duration else "no_observed_individual_session_history", auth, "not_automatically_accepted" if proposed_maximum is not None else "not_applicable_to_current_prescription", ("reported_average_not_used_as_longest_tolerated_session", f"derived_reported_average_minutes:{derived_average}" if derived_average is not None else "no_derived_average", "observed_session_history_present" if observed_duration else "no_observed_session_history", "incomplete_observed_maximum_not_a_hard_limit"), (() if observed_duration else ("observed_comparable_session_duration_history",))).to_dict()
+    decision["observed_duration_distribution"] = observed_duration
+    decision["observed_maximum_session_minutes"] = observed_maximum
+    decision["established_longest_comfortable_row_minutes"] = comfortable
+    decision["complete_week_proposed_maximum_minutes"] = complete_maximum
+    decision["entire_horizon_proposed_maximum_minutes"] = proposed_maximum
+    decision["entire_horizon_proposed_maximum_dates"] = _maximum_session_dates(demand, "rowing_specific", proposed_maximum)
+    _set_applicability(decision, applicable=proposed_maximum is not None, kind="applicable_proposal" if proposed_maximum is not None else "nonapplicable_no_session")
     decision["tolerance_evidence"] = _category_tolerance_context(tolerance, "rowing_specific", "maximum_session_duration")
     decisions.append(_restriction_override(decision, restrictions))
     for category in ("strength", "general_aerobic"):
-        proposed_maximum = max((item["category_session_duration_distribution"][category]["maximum_minutes"] or 0 for item in complete), default=None)
+        proposed_maximum = max((item["category_session_duration_distribution"][category]["maximum_minutes"] or 0 for item in weeks), default=None)
         decision = CategoryProgressionDecision(category, "maximum_session_duration", None, proposed_maximum, "minutes_per_session", None, "unknown_no_observed_individual_session_history", "review_required" if proposed_maximum is not None else "provisional", "session_duration_change_or_unresolved", "session_duration_baseline_unavailable", auth, "unavailable_or_review_required", ("session_duration_dimension_evaluated_baseline_unavailable",), ("observed_comparable_session_duration_history",)).to_dict()
         decision["tolerance_evidence"] = _category_tolerance_context(tolerance, category, "maximum_session_duration")
+        _set_applicability(decision, applicable=proposed_maximum is not None, kind="applicable_proposal" if proposed_maximum is not None else "informational_evidence_gap")
         decisions.append(_restriction_override(decision, restrictions))
-    # Existing profile capability only describes general-aerobic modality
-    # availability/familiarity; it is not a blanket substitution permission.
+    # Existing profile capability is an inventory, not a blanket substitution
+    # or standalone authorization.  Only modalities that R4/R5 actually
+    # proposed participate in acceptance of this prescription.
     cross = profile.get("cross_training", {}) if isinstance(profile.get("cross_training"), Mapping) else {}
     modalities = cross.get("modalities", {}) if isinstance(cross.get("modalities"), Mapping) else {}
+    capability_inventory = []
     for modality, detail in sorted(modalities.items()):
         detail = detail if isinstance(detail, Mapping) else {}
         enabled, familiarity = detail.get("enabled") is True, detail.get("familiarity")
-        # A disabled capability only blocks an allocation that actually uses
-        # it; it is not a blanket verdict on unrelated aerobic work.
-        status = "review_required"
-        decision = CategoryProgressionDecision("general_aerobic", f"modality:{modality}", None, None, "not_comparable", None, "unknown_no_modality_specific_completed_baseline", status, "authorized_familiar_modality_candidate" if status == "review_required" else "category_opt_out_or_unavailable", "familiarity_and_authorization_are_independent", auth, "requires_specific_substitution_or_standalone_authorization", (f"profile_enabled:{enabled}", f"familiarity:{familiarity or 'unknown'}", "weather_permission_not_equivalent_to_routine_standalone_authorization"), ("modality_specific_completed_baseline", "substitution_or_standalone_authorization")).to_dict()
+        preference = detail.get("preference") if detail.get("preference") in {"prefer", "neutral", "avoid"} else "neutral"
+        proposed_exposures = proposal_scope["modality_exposures"].get(str(modality), 0)
+        proposed_minutes = proposal_scope["modality_minutes"].get(str(modality))
+        applicable = proposed_exposures > 0
+        status = "review_required" if applicable else "provisional"
+        decision = CategoryProgressionDecision(
+            "general_aerobic", f"modality:{modality}", None, proposed_minutes, "minutes_in_proposal",
+            None, "unknown_no_modality_specific_completed_baseline",
+            status,
+            "proposed_modality_requires_relevant_authorization_and_evidence" if applicable else "capability_inventory_only",
+            "familiarity_and_authorization_are_independent",
+            "unknown_no_routine_standalone_or_substitution_authorization" if applicable else "not_applicable_to_current_prescription",
+            "requires_specific_substitution_or_standalone_authorization" if applicable else "capability_inventory_not_a_gate",
+            (f"profile_enabled:{enabled}", f"familiarity:{familiarity or 'unknown'}", f"preference:{preference}", "weather_permission_not_equivalent_to_routine_standalone_authorization"),
+            ("modality_specific_completed_baseline", "substitution_or_standalone_authorization") if applicable else (),
+        ).to_dict()
+        decision["modality_capability"] = {
+            "availability": "enabled" if enabled else "disabled",
+            "familiarity": familiarity or "unknown",
+            "preference": preference,
+            "actual_proposed_exposure_count": proposed_exposures,
+            "actual_proposed_minutes": proposed_minutes,
+            "potential_alternative_or_substitution_capability": enabled,
+            "routine_standalone_authorization": "unknown",
+            "weather_substitution_authorization": "not_equivalent_to_routine_standalone_authorization",
+        }
         decision["tolerance_evidence"] = _category_tolerance_context(tolerance, "general_aerobic", f"modality:{modality}")
+        _set_applicability(decision, applicable=applicable, kind="applicable_proposed_modality" if applicable else "potential_alternative_not_in_current_proposal")
         decisions.append(_restriction_override(decision, restrictions, modality=str(modality)))
-    statuses = {item["decision_status"] for item in decisions}
+        capability_inventory.append({"modality": str(modality), **decision["modality_capability"], "applicable_to_current_prescription": applicable})
+    applicable_decisions = [item for item in decisions if item.get("participates_in_aggregate_acceptance", True)]
+    statuses = {item["decision_status"] for item in applicable_decisions}
     aggregate = "blocked" if "blocked" in statuses else "review_required" if "review_required" in statuses else "approval_required" if "approval_required" in statuses else "provisional"
-    category_dispositions = {category: ("review_required" if any(item["physical_category"] == category and item["decision_status"] in {"review_required", "blocked"} for item in decisions) else "approval_required" if any(item["physical_category"] == category and item["decision_status"] == "approval_required" for item in decisions) else "provisional") for category in ("rowing_specific", "strength", "general_aerobic")}
+    category_dispositions = {category: ("blocked" if any(item["physical_category"] == category and item.get("participates_in_aggregate_acceptance", True) and item["decision_status"] == "blocked" for item in decisions) else "review_required" if any(item["physical_category"] == category and item.get("participates_in_aggregate_acceptance", True) and item["decision_status"] == "review_required" for item in decisions) else "approval_required" if any(item["physical_category"] == category and item.get("participates_in_aggregate_acceptance", True) and item["decision_status"] == "approval_required" for item in decisions) else "provisional") for category in ("rowing_specific", "strength", "general_aerobic")}
     return {"version": CATEGORY_PROGRESSION_VERSION, "policy_version": policy.version, "applicable_policy_ids": list(CATEGORY_PROGRESSION_POLICY_IDS), "diagnostic_only": True, "prescription_unchanged": True,
             "overall_sustainable_dose_context": {"intended_action": sustainable_dose.get("intended_action"), "decision_status": sustainable_dose.get("decision_status")},
             "original_proposal": {"physical_minutes": allocation.recommended_physical_minutes, "rowing_specific_minutes": allocation.rowing_specific_minutes, "strength_minutes": allocation.strength_minutes, "general_aerobic_minutes": allocation.general_aerobic_minutes},
             "planning_days": days, "weekly_equivalents": {"rowing_specific_minutes": round(allocation.rowing_specific_minutes * 7 / days), "strength_minutes": round(allocation.strength_minutes * 7 / days), "general_aerobic_minutes": round(allocation.general_aerobic_minutes * 7 / days)},
-            "complete_and_partial_weeks": weeks, "restriction_evidence": restrictions, "category_workload_context": category_histories, "decisions": decisions, "category_gate_dispositions": category_dispositions, "aggregate_gate_disposition": aggregate,
+            "complete_and_partial_weeks": weeks, "restriction_evidence": restrictions, "category_workload_context": category_histories, "modality_capability_inventory": capability_inventory, "decisions": decisions, "category_gate_dispositions": category_dispositions, "aggregate_gate_disposition": aggregate,
             "downstream_validation": "R4_dated_category_validation_deferred_until_r9h0_or_controlled_integration", "private_readiness_used": False,
             "limitations": ["no_hidden_replacement_allocation", "no_category_tolerance_inferred_from_overall_tolerance", "no_assessment_performance_as_tolerance_evidence"]}

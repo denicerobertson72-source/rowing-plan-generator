@@ -5,6 +5,8 @@ vocabulary for the replacement planner.  It is descriptive only: no live V2
 route, placement rule, session generator, or persistence path consumes it in
 this milestone.
 
+Its architectural interpretation is development-first: goals, competition context, assessments, training evidence, technical development, and response determine the appropriate stimulus; sustainable workload, recovery, and feasibility constrain and qualify it. Capacity is a ceiling rather than a target. R2/R3 conservation describes the current approved candidate dose, while future controlled integration must conserve the final accepted prescription and preserve any justified revision's provenance rather than refilling removed minutes.
+
 Every rule has a version, class, rationale, overrideability, and source IDs.
 The source IDs below are resolved against `sources/source_register.csv`; an
 `scheduler_v2:*` label is an internal implementation provenance label, not a

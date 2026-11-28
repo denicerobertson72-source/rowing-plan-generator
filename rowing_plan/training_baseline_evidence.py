@@ -332,23 +332,31 @@ def _window_evidence(rows: tuple[Mapping[str, Any], ...], *, planning_date: date
     known = tuple(item for item in in_window if _nonnegative_int(item.get("physical_duration_minutes")) is not None)
     observations: list[BaselineObservation] = []
 
-    def observed(metric: str, unit: str, values: tuple[int, ...], provenance: tuple[str, ...]) -> None:
-        if not values:
+    def observed(metric: str, unit: str, rows_with_known_duration: tuple[Mapping[str, Any], ...], provenance: tuple[str, ...]) -> None:
+        if not rows_with_known_duration:
             return
         observations.append(BaselineObservation(
-            metric, unit, sum(values), "canonical_completed_exposure_ledger", "completed",
-            days, start, planning_date, dates, "observed_incomplete", provenance,
+            metric, unit,
+            sum(_nonnegative_int(item.get("physical_duration_minutes")) or 0 for item in rows_with_known_duration),
+            "canonical_completed_exposure_ledger", "completed", days, start, planning_date,
+            tuple(item["_date"] for item in rows_with_known_duration), "observed_incomplete",
+            (*provenance, "known_duration_contributing_dates_only"),
         ))
 
-    observed("total_physical_minutes", "minutes", tuple(_nonnegative_int(item.get("physical_duration_minutes")) or 0 for item in known), ("completed_actual_only", "known_duration_only"))
+    observed("total_physical_minutes", "minutes", known, ("completed_actual_only", "known_duration_only"))
     for category, metric in _CATEGORY_METRICS.items():
         category_rows = tuple(item for item in known if item.get("physical_category") == category)
-        observed(metric, "minutes", tuple(_nonnegative_int(item.get("physical_duration_minutes")) or 0 for item in category_rows), ("completed_actual_only", f"category:{category}"))
-        if category_rows:
+        observed(metric, "minutes", category_rows, ("completed_actual_only", f"category:{category}"))
+        # A completed, reliably classified occurrence is an exposure even
+        # when its duration is unknown.  It never contributes invented
+        # minutes or a duration distribution.
+        category_occurrences = tuple(item for item in in_window if item.get("physical_category") == category)
+        if category_occurrences:
             observations.append(BaselineObservation(
-                f"{category}_exposures", "exposures", len(category_rows),
+                f"{category}_exposures", "exposures", len(category_occurrences),
                 "canonical_completed_exposure_ledger", "completed", days, start, planning_date,
-                tuple(item["_date"] for item in category_rows), "observed_incomplete", ("completed_actual_only", f"category:{category}"),
+                tuple(item["_date"] for item in category_occurrences), "observed_incomplete",
+                ("completed_actual_only", f"category:{category}", "duration_not_required_for_classified_occurrence_count"),
             ))
     observations.append(BaselineObservation(
         # This is an occurrence-day metric, not a minute-based metric.  A
@@ -361,11 +369,14 @@ def _window_evidence(rows: tuple[Mapping[str, Any], ...], *, planning_date: date
     for modality in TrainingModality:
         modality_rows = tuple(item for item in known if item.get("modality") == modality.value)
         if modality_rows:
-            observed(f"{modality.value}_minutes", "minutes", tuple(_nonnegative_int(item.get("physical_duration_minutes")) or 0 for item in modality_rows), ("completed_actual_only", f"modality:{modality.value}"))
+            observed(f"{modality.value}_minutes", "minutes", modality_rows, ("completed_actual_only", f"modality:{modality.value}"))
+        modality_occurrences = tuple(item for item in in_window if item.get("modality") == modality.value)
+        if modality_occurrences:
             observations.append(BaselineObservation(
-                f"{modality.value}_exposures", "exposures", len(modality_rows),
+                f"{modality.value}_exposures", "exposures", len(modality_occurrences),
                 "canonical_completed_exposure_ledger", "completed", days, start, planning_date,
-                tuple(item["_date"] for item in modality_rows), "observed_incomplete", ("completed_actual_only", f"modality:{modality.value}"),
+                tuple(item["_date"] for item in modality_occurrences), "observed_incomplete",
+                ("completed_actual_only", f"modality:{modality.value}", "duration_not_required_for_classified_occurrence_count"),
             ))
     quality_rows = tuple(item for item in in_window if item.get("physiological_band") in {"AT", "TR", "AN", "PP", "RACE"})
     if quality_rows:

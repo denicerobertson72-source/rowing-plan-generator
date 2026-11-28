@@ -10,6 +10,14 @@ This framework consolidates the 55 conceptual decisions approved through six rou
 
 The planner shall support development, maintenance, competition preparation, recovery, and adaptation to real-world circumstances. It shall remain useful without detailed workout logs or wearable devices. Recommendations shall reflect the strength and applicability of evidence, athlete goals, preferences, constraints, and actual training response.
 
+### Approved overarching developmental principle
+
+> Prescribe the training stimulus most likely to achieve the athlete's developmental objectives, within their demonstrated or reasonably established capacity to adapt and recover. Increase workload when it serves those objectives, maintain it when sufficient, and reduce it when doing so improves the likelihood of adaptation or performance.
+
+This is the governing principle for subsequent planning and implementation milestones. The application is development-first, not volume-first: appropriate challenge, specificity, technical development, recovery, and adaptation are complementary objectives. Training volume is one variable in a developmental prescription, not its primary objective or sole progression mechanism. Available capacity remains a ceiling rather than a utilization target, and a sustainable-workload recommendation is not a mandatory minute-filling obligation.
+
+Subsequent developmental planning capabilities shall evaluate: (1) the intended developmental benefit; (2) why it is appropriate for this athlete; (3) whether the stimulus fits the intended adaptation; (4) whether it offers a reasonable opportunity for improvement; (5) whether the athlete can reasonably absorb and recover from it; and (6) how improvement or the need for revision will be evaluated. These questions do not replace existing health restrictions, evidence standards, authority controls, privacy protections, or recovery principles.
+
 ### Policy interpretation
 
 - **Shall** denotes an approved design requirement; **should** denotes a recommended default or objective that permits justified exceptions; **may** denotes an authorized option.
@@ -38,6 +46,8 @@ Distinguish what an athlete has undertaken from how well they have tolerated it.
 
 ### 6. Goals guide composition before volume
 Goals primarily influence developmental emphasis, workout purpose, and category composition. Increase overall or category-specific training minutes progressively only when the additional stimulus is justified and tolerance evidence supports it. Improved performance does not necessarily require more minutes.
+
+An overall maintenance or reduced-volume recommendation may still support appropriate development through intensity, power, interval structure, specificity, technical efficiency, strength stimulus, session duration, frequency, fatigue resistance, recovery, or race-specific execution. Conversely, unchanged overall minutes do not automatically authorize a change in any of those independent dimensions.
 
 ### 7. Age, sex, and life stage
 Use age, sex, and voluntarily disclosed life-stage considerations as context, informed by applicable research. Do not automatically apply universal age- or sex-based volume reductions or recovery extensions. Individualize using experience, history, capability, and response. Identify gaps in evidence concerning female masters athletes rather than inventing demographic coefficients.
@@ -221,6 +231,8 @@ Maintain separate actual, authoritative future, and generated future exposures. 
 ### Conflict handling
 
 When scheduling fails, first distinguish insufficient capacity or conflicting preferences from physiological intolerance. Explore valid arrangements and authorized alternatives without violating protected constraints. Where recovery or feasibility justifies changing dose, explicitly reconcile the new recommendation and final allocation; do not silently discard minutes or force their conservation at the expense of recovery. Explain unresolved conflicts and seek athlete or coach input when required.
+
+Conservation applies to the final accepted prescription, including an appropriately justified and documented revision. It must not require unused capacity to be filled, intentionally removed training to be restored, or recovery/developmental reductions to be replaced merely to match an earlier recommendation. Preserve original and revised dose provenance and the reason for an authorized revision.
 
 ## 9. Operational research and approval register
 

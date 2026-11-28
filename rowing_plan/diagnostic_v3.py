@@ -26,6 +26,8 @@ from .training_exposure_ledger import build_continuous_training_exposure_ledger
 from .training_baseline_evidence import build_training_baseline_and_tolerance_evidence
 from .sustainable_training_dose import build_sustainable_dose_decision
 from .category_progression import build_category_progression_diagnostic
+from .prescription_acceptance import build_prescription_acceptance_decision
+from .controlled_prescription_integration import build_controlled_prescription_integration
 from .training_demand_characterization import characterize_training_demand
 from .planning_domain import (
     HistoricalFactType, PhysicalCategory, RowingQualityInfeasibility,
@@ -725,6 +727,51 @@ def generate_v3_diagnostic_report(
         profile=profile, baseline=characterized_baseline_evidence.to_dict(), tolerance=tolerance_evidence.to_dict(),
         sustainable_dose=sustainable_dose_decision.to_dict(), allocation=r3, demand=demand_characterization,
     )
+    cadence_known = [segment.category_feasibility_final for segment in r3.segments if segment.category_feasibility_final is not None]
+    prescription_acceptance = build_prescription_acceptance_decision(
+        sustainable_dose=sustainable_dose_decision.to_dict(), category_progression=category_progression,
+        demand=demand_characterization,
+        scheduling_feasibility={
+            "status": "known_physical_category_feasible" if cadence_known and all(cadence_known) else "known_physical_category_infeasible" if any(value is False for value in cadence_known) else "not_evaluated_by_r3",
+            "known_feasible": all(cadence_known) if cadence_known else None,
+            "scope": "r3_physical_category_cadence_only",
+        },
+        workout_materialization_feasibility={
+            "status": "known_materialization_feasible" if r5.success else "known_materialization_infeasible",
+            "known_feasible": r5.success,
+            "scope": "r5_materialization_not_final_controlled_prescription_acceptance",
+        },
+    ).to_dict()
+    r3_feasible = all(cadence_known) if cadence_known else None
+    r6_feasible = all(result.success for result in quality_results) if quality_results else None
+    r6_nonapplicable_requirement_count = sum(
+        1 for result in quality_results
+        if result.success and (result.plan is None or not result.plan.requirements)
+    )
+    conservation = {"r2": r2_total, "r3": r3_total, "r4": r4_total, "r5": r5_total,
+                    "pass": r2_total == r3_total == r4_total == r5_total}
+    structural_validation = "PASS" if r4.success and r5.success and conservation["pass"] else "FAIL"
+    controlled_prescription_integration = build_controlled_prescription_integration(
+        prescription_acceptance=prescription_acceptance,
+        developmental_recommendation=development_recommendation.to_dict(),
+        sustainable_dose=sustainable_dose_decision.to_dict(), category_progression=category_progression,
+        r3_feasibility={
+            "known_feasible": r3_feasible,
+            "status": "feasible" if r3_feasible is True else "infeasible" if r3_feasible is False else "not_evaluated",
+            "scope": "r3_physical_category_allocation", "details": {"segment_count": len(r3.segments)},
+        },
+        r4_feasibility={"known_feasible": r4.success, "status": "feasible" if r4.success else "infeasible",
+                        "scope": "r4_dated_calendar_placement", "details": r4_status},
+        r5_feasibility={"known_feasible": r5.success, "status": "feasible" if r5.success else "infeasible",
+                        "scope": "r5_workout_materialization", "details": {"result_count": len(r5.results)}},
+        r6_feasibility={"known_feasible": r6_feasible,
+                        "status": "feasible" if r6_feasible is True else "infeasible" if r6_feasible is False else "not_evaluated",
+                        "scope": "r6_physiological_quality_envelope",
+                        "details": {"result_count": len(quality_results), "infeasibility_count": sum(len(item.infeasibilities) for item in quality_results),
+                                    "nonapplicable_quality_requirement_count": r6_nonapplicable_requirement_count}},
+        structural_validation={"passed": structural_validation == "PASS", "source": "existing_r4_r5_structural_validation", "value": structural_validation},
+        conservation_validation={"passed": conservation["pass"], "source": "existing_r2_r5_conservation", "values": conservation},
+    ).to_dict()
     reviews = {
         "TOTAL_LOAD": {"rating": "GOOD" if r2_total <= capacity.total_available_minutes else "PROBLEM", "facts": f"{r2_total} recommended vs {current.approximate_total_physical_minutes} current evidence and {capacity.total_available_minutes} capacity"},
         "STRENGTH": {"rating": "QUESTIONABLE" if len(strength) < (current.strength_exposures or 0) else "GOOD", "facts": f"{len(strength)} planned exposures vs {current.strength_exposures} current"},
@@ -768,6 +815,8 @@ def generate_v3_diagnostic_report(
                 "prescription_behavior": "unchanged",
             },
         },
+        "prescription_acceptance": prescription_acceptance,
+        "controlled_prescription_integration": controlled_prescription_integration,
         "sustainable_dose_decision": sustainable_dose_decision.to_dict(),
         "category_progression": category_progression,
         "physiological_evidence": {
@@ -848,8 +897,8 @@ def generate_v3_diagnostic_report(
         ],
         "r4": r4, "r4_status": r4_status,
         "r5": r5, "calendar": calendar, "workouts": workouts,
-        "conservation": {"r2": r2_total, "r3": r3_total, "r4": r4_total, "r5": r5_total, "pass": r2_total == r3_total == r4_total == r5_total},
-        "structural_validation": "PASS" if r4.success and r5.success and r2_total == r3_total == r4_total == r5_total else "FAIL",
+        "conservation": conservation,
+        "structural_validation": structural_validation,
         "plausibility_reviews": reviews,
         "training_plausibility": "QUESTIONABLE" if any(value["rating"] == "QUESTIONABLE" for value in reviews.values()) else "GOOD",
     }
@@ -877,7 +926,7 @@ def generate_v3_diagnostic_report(
 
 _PUBLIC_DIAGNOSTIC_KEYS = (
     "planning_date", "planning_end", "available_capacity_minutes",
-    "planning_goals", "training_preferences", "rowing_modalities", "r2_baseline_evidence", "baseline_and_tolerance_evidence", "sustainable_dose_decision", "category_progression", "physiological_evidence", "development_recommendation", "training_exposure_ledger", "training_demand_characterization", "sequence_enforcement", "authority_integration", "r3_weekly_evidence",
+    "planning_goals", "training_preferences", "rowing_modalities", "r2_baseline_evidence", "baseline_and_tolerance_evidence", "sustainable_dose_decision", "category_progression", "prescription_acceptance", "controlled_prescription_integration", "physiological_evidence", "development_recommendation", "training_exposure_ledger", "training_demand_characterization", "sequence_enforcement", "authority_integration", "r3_weekly_evidence",
     "current_training", "dated_context", "recovery_context_summary", "r2", "r3", "r3_cadence_feasibility", "r6", "r6_results", "r4_status", "calendar", "workouts",
     "conservation", "structural_validation", "plausibility_reviews",
     "training_plausibility", "persisted_input_audit", "diagnostic_timing_ms",

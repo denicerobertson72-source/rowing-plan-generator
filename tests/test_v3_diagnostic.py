@@ -254,6 +254,18 @@ def test_production_shaped_baseline_and_tolerance_diagnostic_is_additive_and_doe
     assert evidence["tolerance"]["completion_alone_establishes_favorable_tolerance"] is False
     assert evidence["tolerance"]["private_readiness_used"] is False
     assert public_v3_diagnostic_payload(report)["baseline_and_tolerance_evidence"] == evidence
+    acceptance = report["prescription_acceptance"]
+    assert acceptance["diagnostic_only"] is True and acceptance["prescription_unchanged"] is True
+    assert acceptance["final_dated_prescription_acceptance"] == "not_accepted_by_task_b_pending_controlled_planner_integration"
+    assert public_v3_diagnostic_payload(report)["prescription_acceptance"] == acceptance
+    controlled = report["controlled_prescription_integration"]
+    assert controlled["version"] == "r9f5b4-controlled-prescription-integration-v1"
+    assert controlled["diagnostic_only"] is True
+    assert controlled["live_planner_unchanged"] is True
+    assert controlled["persisted"] is False
+    assert controlled["private_readiness_used"] is False
+    assert controlled["candidate_origin"]["original_proposal"] == acceptance["original_proposal"]
+    assert public_v3_diagnostic_payload(report)["controlled_prescription_integration"] == controlled
 
 
 def _quality_context_profile(*, planning_end="2026-12-27", races=True):

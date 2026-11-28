@@ -8,6 +8,8 @@ Polarized Periodized Rowing Plan | R9F.5a.4b | v1.0 | 2026-11-26
 
 All ranges below are configurable candidate planning guidance, not mandatory quotas, guarantees of safety, or scientifically demonstrated optimal values for masters rowers. Research rationale is indexed by S1–S10 in the evidence review. Every policy record includes scope, decision, exceptions and an observable acceptance condition. Policy IDs are stable; version any parameter changes. Apply authority, restrictions and evidence quality before defaults. Preserve original, modified and actual records; never treat missing evidence as zero or confirmed recovery. Distinguish prospective recommendations from accepted prescriptions. No medical clearance, invented fatigue score, or automatic demographic multiplier.
 
+The approved development-first principle in `TRAINING_POLICY_FRAMEWORK.md` governs use of these policies: select the stimulus most likely to serve the athlete's developmental objective within their capacity to adapt and recover. Volume guidance is neither a utilization target nor a mandatory minute-filling obligation. A justified lower final prescription may serve development, consolidation, recovery, tapering, restrictions, or feasibility better than an earlier sustainable-dose recommendation; preserve the reason and original/revised provenance.
+
 ## S1–S3: Dose, recovery and periodization
 
 ### OP-01 — Volume progression (F1–14; S1)

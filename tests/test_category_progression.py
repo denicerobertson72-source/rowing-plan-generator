@@ -257,6 +257,67 @@ def test_modality_familiarity_performance_and_private_readiness_are_not_toleranc
     assert bike["tolerance_evidence"]["private_readiness_used"] is False
 
 
+def test_unproposed_modality_is_capability_inventory_not_an_aggregate_gate():
+    profile = {"training_context": {}, "cross_training": {"modalities": {
+        "bike": {"enabled": True, "familiarity": None, "preference": "neutral"},
+        "running": {"enabled": False, "familiarity": None, "preference": "avoid"},
+        "stair_climber": {"enabled": True, "familiarity": "some_experience", "preference": "prefer"},
+    }}}
+    demand = {"daily": [{"date": "2026-11-30", "physical_minutes_by_category": {"general_aerobic": 30}, "category_modalities": {"general_aerobic": ["stair_climber"]}, "modality_physical_minutes": {"stair_climber": 30}, "modality_exposure_count": {"stair_climber": 1}}]}
+    result = _diagnostic(profile=profile, demand=demand)
+    bike = next(item for item in result["decisions"] if item["training_dimension"] == "modality:bike")
+    stair = next(item for item in result["decisions"] if item["training_dimension"] == "modality:stair_climber")
+    assert (bike["decision_status"], bike["intended_action"], bike["participates_in_aggregate_acceptance"]) == ("provisional", "capability_inventory_only", False)
+    assert bike["modality_capability"]["familiarity"] == "unknown"
+    assert bike["authorization_status"] == "not_applicable_to_current_prescription"
+    assert stair["applicable_to_current_prescription"] is True
+    assert stair["authorization_status"] == "unknown_no_routine_standalone_or_substitution_authorization"
+
+
+def test_zero_proposed_unknown_category_is_informational_but_established_removal_requires_review():
+    none = SimpleNamespace(planning_start=date(2026, 11, 30), planning_end=date(2026, 12, 6), recommended_physical_minutes=240, rowing_specific_minutes=240, strength_minutes=0, general_aerobic_minutes=0)
+    demand = {"daily": [{"date": (date(2026, 11, 30) + timedelta(days=index)).isoformat(), "physical_minutes_by_category": {"rowing_specific": 240 if index == 0 else 0}, "category_session_durations": {"rowing_specific": [240] if index == 0 else []}} for index in range(7)]}
+    unknown = _diagnostic(baseline={"reported_observations": [{"metric": "rowing_minutes", "known": True, "value": 240, "source": "reported"}, {"metric": "strength_minutes", "known": False, "value": None, "source": "absent"}, {"metric": "general_aerobic_minutes", "known": False, "value": None, "source": "absent"}]}, allocation=none, demand=demand)
+    established = _diagnostic(baseline={"reported_observations": [{"metric": "rowing_minutes", "known": True, "value": 240, "source": "reported"}, {"metric": "strength_minutes", "known": True, "value": 60, "source": "reported"}, {"metric": "general_aerobic_minutes", "known": False, "value": None, "source": "absent"}]}, allocation=none, demand=demand)
+    assert _weekly(unknown, "general_aerobic")["participates_in_aggregate_acceptance"] is False
+    assert _weekly(established, "strength")["intended_action"] == "proposed_category_removal"
+    assert _weekly(established, "strength")["decision_status"] == "review_required"
+
+
+def test_rowing_duration_uses_observed_history_and_entire_horizon_partial_week_maximum():
+    allocation = SimpleNamespace(planning_start=date(2026, 11, 28), planning_end=date(2026, 12, 11), recommended_physical_minutes=500, rowing_specific_minutes=500, strength_minutes=0, general_aerobic_minutes=0)
+    rows = []
+    for index in range(14):
+        duration = 85 if index == 0 else 84 if index == 1 else 83 if index == 2 else 40 if index < 7 else 30
+        rows.append({"date": (date(2026, 11, 28) + timedelta(days=index)).isoformat(), "physical_minutes_by_category": {"rowing_specific": duration}, "category_session_durations": {"rowing_specific": [duration]}})
+    baseline = _baseline(240)
+    baseline["reported_observations"].append({"metric": "rowing_exposures", "known": True, "value": 4, "source": "reported"})
+    baseline["observation_windows"] = [{"window_days": 84, "session_duration_evidence": [{"scope": "category", "value": "rowing_specific", "observed_session_count": 4, "minimum_minutes": 24, "maximum_minutes": 47, "coverage_status": "observed_incomplete", "provenance": ["completed_actual_only", "known_duration_only"]}]}]
+    profile = {"training_context": {}, "current_training_state": {"longest_comfortable_row_minutes": 60}}
+    result = _diagnostic(profile=profile, baseline=baseline, allocation=allocation, demand={"daily": rows})
+    duration = next(item for item in result["decisions"] if item["training_dimension"] == "maximum_session_duration" and item["physical_category"] == "rowing_specific")
+    assert (duration["observed_maximum_session_minutes"], duration["established_longest_comfortable_row_minutes"]) == (47, 60)
+    assert "derived_reported_average_minutes:60" in duration["rationale_codes"]
+    assert (duration["complete_week_proposed_maximum_minutes"], duration["entire_horizon_proposed_maximum_minutes"]) == (83, 85)
+    assert duration["entire_horizon_proposed_maximum_dates"] == ["2026-11-28"]
+
+
+def test_production_shaped_stair_climber_proposal_keeps_other_enabled_modalities_in_inventory_only():
+    profile = {"training_context": {}, "cross_training": {"modalities": {
+        "bike": {"enabled": True, "familiarity": None, "preference": "neutral"},
+        "elliptical": {"enabled": True, "familiarity": "regular", "preference": "neutral"},
+        "running": {"enabled": True, "familiarity": None, "preference": "neutral"},
+        "stair_climber": {"enabled": True, "familiarity": "some_experience", "preference": "prefer"},
+    }}}
+    demand = {"daily": [{"date": "2026-11-28", "physical_minutes_by_category": {"rowing_specific": 84}, "category_session_durations": {"rowing_specific": [84]}}, {"date": "2026-11-29", "physical_minutes_by_category": {"rowing_specific": 85}, "category_session_durations": {"rowing_specific": [85]}}, {"date": "2026-11-30", "physical_minutes_by_category": {"general_aerobic": 135}, "category_session_durations": {"general_aerobic": [135]}, "category_modalities": {"general_aerobic": ["stair_climber"]}, "modality_physical_minutes": {"stair_climber": 135}, "modality_exposure_count": {"stair_climber": 1}}]}
+    result = _diagnostic(profile=profile, demand=demand)
+    decisions = {item["training_dimension"]: item for item in result["decisions"] if item["training_dimension"].startswith("modality:")}
+    assert result["original_proposal"] == {"physical_minutes": 2429, "rowing_specific_minutes": 1709, "strength_minutes": 585, "general_aerobic_minutes": 135}
+    assert decisions["modality:stair_climber"]["participates_in_aggregate_acceptance"] is True
+    assert all(decisions[f"modality:{name}"]["participates_in_aggregate_acceptance"] is False for name in ("bike", "elliptical", "running"))
+    assert all(decisions[f"modality:{name}"]["intended_action"] == "capability_inventory_only" for name in ("bike", "elliptical", "running"))
+
+
 def test_restrictions_and_introduction_remain_authoritative_over_typed_favorable_evidence():
     scoped = _tolerance(category={"rowing_specific": {"weekly_physical_minutes": {"favorable_pathways": ["basic"]}}}, pathways=("basic",))
     blocked = _diagnostic(profile={"training_context": {"hard_training_restriction": True}}, tolerance=scoped, authorized=True)

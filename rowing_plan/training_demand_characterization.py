@@ -96,6 +96,18 @@ def _daily_record(day: date, training_day: Any | None, components: list[dict[str
             category.value: sorted({item["modality"] for item in components if item["category"] == category.value and item["modality"]})
             for category in PhysicalCategory
         },
+        # Keep actual proposed modality exposure separate from profile
+        # capability.  A configured modality is not necessarily present in
+        # this R4/R5 proposal, and only the latter belongs in an acceptance
+        # gate.
+        "modality_physical_minutes": {
+            modality: sum(item["physical_minutes"] for item in components if item["modality"] == modality)
+            for modality in sorted({item["modality"] for item in components if item["modality"]})
+        },
+        "modality_exposure_count": {
+            modality: sum(item["modality"] == modality for item in components)
+            for modality in sorted({item["modality"] for item in components if item["modality"]})
+        },
         "modalities": sorted({item["modality"] for item in components if item["modality"]}),
         "purposes": purposes,
         "known_endurance_minutes": sum(item["physical_minutes"] for item in components if item["category"] in {"rowing_specific", "general_aerobic"}),
