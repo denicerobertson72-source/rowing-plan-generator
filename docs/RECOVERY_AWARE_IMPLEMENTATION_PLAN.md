@@ -154,6 +154,12 @@ The owner accepts C.1 conditional diagnostic capability and the current producti
 
 Known dated assessment exposures continue to inform applicable diagnostic protection and interaction considerations without fabricated authority or timing. Missing production fields remain unknown. Pure supported-input characterization is distinct from production integration, and no deferred capability is described as implemented merely because a policy or contract exists. This disposition changes neither guards, routing, persistence, acceptance, R2/R3/R4/R5/R6 behavior, nor the F.5c.D boundary.
 
+### C.2 interaction applicability and diagnostic integrity
+
+Interaction findings are decision-specific rather than a rowing-by-strength Cartesian product. A pair is emitted only for a same-day combined-training relationship, an adjacent relationship to which existing sequence semantics apply, or an explicit supported relationship reference. Each emitted finding carries relationship and date-gap provenance. Longer-term records remain in canonical history and cumulative demand, but do not become an immediate interaction merely because their categories differ.
+
+`planned_uncompleted` records remain auditable canonical history and are explicitly marked historical-uncompleted/non-active for recovery-demand and protection purposes. They do not receive completed-exposure, active-demand, developmental-protection, or concurrent-training credit. This is not a rest or inactivity inference. Unknown strength purpose is retained at the exposure or applicable-interaction scope, not replicated over unrelated pairs.
+
 Potential implementation/test files, subject to each task audit: `training_exposure_ledger.py`, `training_demand_characterization.py`, `training_baseline_evidence.py`, `dated_constraints.py`, `training_days.py`, `sequence_constraints.py`, `materialization_v3.py`, `diagnostic_v3.py`, `prescription_acceptance.py`, `controlled_prescription_integration.py`, `training_policy.py`, and focused `tests/` modules. No planner routing, API production behavior, browser fixture, profile serialization, data migration, or live-plan change belongs here.
 
 ## 9. Regression strategy

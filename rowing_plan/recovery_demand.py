@@ -150,6 +150,9 @@ def build_recovery_demand_context(
         component = components.get(exposure_id.removeprefix("component:")) if evaluation_stage == "post_materialization_candidate" else None
         assessment = assessments.get(str(exposure.get("source_lineage_id"))) if exposure.get("assessment_exposure") else None
         prospective = status in _PROSPECTIVE
+        # Canonical planned-uncompleted records remain auditable, but never gain
+        # active demand/recovery credit merely by being retained in the ledger.
+        historical_uncompleted = status == "planned_uncompleted"
         limitations = list(exposure.get("limitations", ()))
         if prospective:
             limitations.append("anticipated_demand_is_not_completed_training")
@@ -161,7 +164,8 @@ def build_recovery_demand_context(
             "exposure_id": exposure_id,
             "source_lineage_id": exposure.get("source_lineage_id"),
             "date": exposure.get("date"), "status": status,
-            "observation_kind": "anticipated_prescribed_or_authoritative" if prospective else "historical_observation",
+            "observation_kind": "historical_uncompleted_prescription" if historical_uncompleted else "anticipated_prescribed_or_authoritative" if prospective else "historical_observation",
+            "active_demand_eligible": not historical_uncompleted,
             "physical_category": exposure.get("physical_category"), "modality": exposure.get("modality"),
             "purpose": exposure.get("purpose"), "physiological_band": exposure.get("physiological_band"),
             "physical_duration_minutes": exposure.get("physical_duration_minutes"),

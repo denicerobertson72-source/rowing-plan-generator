@@ -92,3 +92,20 @@ def test_supported_op18_classes_competition_context_and_post_stage_are_purely_ad
     assert any(item["kind"] == "interaction_review_8_to_14_days" for item in result["competition_context"])
     assert result["evaluation_stage"] == "post_materialization_candidate"
     assert result["prescription_unchanged"] is True
+
+
+def test_interactions_require_same_day_guard_context_or_explicit_relationship():
+    distant = build_protection_requirements(
+        recovery_demand={"exposure_characteristics": [
+            _exposure("row", date="2026-09-01"),
+            _exposure("strength", category="strength", purpose="unknown", date="2026-09-20"),
+        ]}, recovery_intent={}, dated_constraints={}, development_recommendation={},
+    ).to_dict()
+    assert distant["interaction_findings"] == []
+    adjacent = build_protection_requirements(
+        recovery_demand={"exposure_characteristics": [
+            _exposure("quality", purpose="quality", band="AT", date="2026-09-01"),
+            _exposure("strength", category="strength", purpose="unknown", date="2026-09-02"),
+        ]}, recovery_intent={}, dated_constraints={}, development_recommendation={},
+    ).to_dict()
+    assert adjacent["interaction_findings"][0]["relationship"] == "adjacent_existing_guard_context"

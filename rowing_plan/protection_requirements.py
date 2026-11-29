@@ -48,9 +48,17 @@ def _development(exposures, roles, recommendation, intent):
     return tuple(result or ({"exposure_id":None,"role":"unknown","purpose":None,"protection_basis":"developmental_purpose_not_intensity_alone","primary_emphasis":recommendation.get("primary_emphasis"),"recovery_intent":intent.get("overall_intent"),"consideration":"role_unknown_not_invented","status":"no_exposure_role_source","evidence_provenance":[]},))
 
 def _interactions(exposures, roles):
-    rows=[x for x in exposures if x.get("physical_category")=="rowing_specific"]; strengths=[x for x in exposures if x.get("physical_category")=="strength" or x.get("strength_exposure")]; result=[]
+    eligible=lambda x: x.get("active_demand_eligible", True)
+    rows=[x for x in exposures if x.get("physical_category")=="rowing_specific" and eligible(x)]; strengths=[x for x in exposures if (x.get("physical_category")=="strength" or x.get("strength_exposure")) and eligible(x)]; result=[]
     for row in rows:
       for strength in strengths:
+        row_day, strength_day = _date(row.get("date")), _date(strength.get("date"))
+        gap = abs((row_day - strength_day).days) if row_day and strength_day else None
+        explicit = str(strength.get("exposure_id")) in set(row.get("interaction_exposure_ids", ())) or str(row.get("exposure_id")) in set(strength.get("interaction_exposure_ids", ()))
+        guard_relevant = gap == 1 and (str(row.get("physiological_band") or "").upper() in {"AT", "TR", "AN", "PP"} or "explosive" in str(strength.get("purpose") or ""))
+        if gap != 0 and not guard_relevant and not explicit:
+            continue
+        relationship = "same_day_combined_training" if gap == 0 else "adjacent_existing_guard_context" if guard_relevant else "explicit_contextual_relationship"
         purpose=str(strength.get("purpose") or "unknown"); band=str(row.get("physiological_band") or "").upper(); muscular=((strength.get("dimensions") or {}).get("muscular") or {}).get("status")
         if "mobility" in purpose or "stability" in purpose: code,status="technical_with_mobility_or_stability","contextually_compatible_not_safety_proof"
         elif band=="PP" and ("explosive" in purpose or strength.get("explosive_strength")): code,status="peak_power_with_explosive_strength_neuromuscular_overlap","protect_key_stimulus_and_review_order"
@@ -58,7 +66,7 @@ def _interactions(exposures, roles):
         elif str(row.get("purpose")) in {"long_aerobic","sustained_endurance"} and muscular not in {"not_substantial_by_default","not_applicable"}: code,status="sustained_endurance_with_substantial_or_unknown_strength","protect_key_stimulus_and_review_separation"
         elif "strength_endurance" in purpose or str(row.get("purpose"))=="aerobic_strength_endurance": code,status="overlapping_muscular_endurance_stimulus","contextual_review"
         else: code,status="strength_purpose_or_demand_unknown","unresolved_evidence"
-        result.append({"rowing_exposure_id":row.get("exposure_id"),"strength_exposure_id":strength.get("exposure_id"),"consideration":code,"status":status,"developmental_role":roles.get(str(row.get("exposure_id")),row.get("developmental_role","unknown")),"authority_and_preference_separate":True,"timing_status":"unknown_date_only_unless_explicitly_recorded","existing_guard_owner":"evaluate_sequence_constraint","policy_ids":["OP-08","OP-09"]})
+        result.append({"rowing_exposure_id":row.get("exposure_id"),"strength_exposure_id":strength.get("exposure_id"),"relationship":relationship,"date_gap_days":gap,"consideration":code,"status":status,"developmental_role":roles.get(str(row.get("exposure_id")),row.get("developmental_role","unknown")),"authority_and_preference_separate":True,"timing_status":"unknown_date_only_unless_explicitly_recorded","existing_guard_owner":"evaluate_sequence_constraint","policy_ids":["OP-08","OP-09"]})
     return tuple(result)
 
 def _races(exposures, policy):
