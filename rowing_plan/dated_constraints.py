@@ -8,6 +8,8 @@ from __future__ import annotations
 from datetime import date, timedelta
 from typing import Any, Mapping
 
+from .training_days import combined_day_preferences_from_profile
+
 
 DATED_CONSTRAINTS_VERSION = "r9h0-dated-constraints-v2"
 _WEEKDAYS = ("monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday")
@@ -60,6 +62,35 @@ def _exceptions(profile: Mapping[str, Any], start: date, end: date) -> tuple[lis
     return sorted(values, key=lambda item: (item["start_date"], item["end_date"], item["constraint_id"])), unresolved
 
 
+def _legacy_strength_weekday_contract(activities: list[Mapping[str, Any]]) -> tuple[dict[str, str], dict[str, list[str]]]:
+    """Translate only hard legacy strength weekday exclusions to categories.
+
+    ``allowed_days`` and ``preferred_days`` are recurring-card placement
+    eligibility/scoring inputs, not a profile-wide category prohibition for an
+    unrelated controlled candidate.  ``prohibited_days`` is the unambiguous
+    hard restriction and is the only legacy field consumed by R4 eligibility.
+    Strength frequency alone is deliberately not a weekday authorization.
+    """
+    states = {weekday: "unknown" for weekday in _WEEKDAYS}
+    sources = {weekday: [] for weekday in _WEEKDAYS}
+    cards = [item for item in activities if item.get("activity_type") == "strength"]
+    if len(cards) != 1:
+        return states, sources
+    card = cards[0]
+    prohibited = {str(day) for day in card.get("prohibited_days", ()) if str(day) in _WEEKDAYS}
+    allowed = {str(day) for day in card.get("allowed_days", ()) if str(day) in _WEEKDAYS}
+    preferred = {str(day) for day in card.get("preferred_days", ()) if str(day) in _WEEKDAYS}
+    for weekday in _WEEKDAYS:
+        if weekday in prohibited:
+            states[weekday] = "prohibited"
+            sources[weekday].append("recurring_activities.strength.prohibited_days")
+        elif weekday in allowed:
+            sources[weekday].append("recurring_activities.strength.allowed_days_eligibility")
+        elif weekday in preferred:
+            sources[weekday].append("recurring_activities.strength.preferred_days_soft")
+    return states, sources
+
+
 def characterize_dated_training_constraints(
     profile: Mapping[str, Any], *, planning_start: date, planning_end: date,
     normalized_context: Any | None = None,
@@ -69,6 +100,7 @@ def characterize_dated_training_constraints(
     preferences = profile.get("training_preferences", {}) if isinstance(profile.get("training_preferences"), Mapping) else {}
     raw_activities = profile.get("recurring_activities")
     activities = [item for item in raw_activities if isinstance(item, Mapping)] if isinstance(raw_activities, (list, tuple)) else []
+    legacy_strength_states, legacy_strength_sources = _legacy_strength_weekday_contract(activities)
     context = profile.get("training_context", {}) if isinstance(profile.get("training_context"), Mapping) else {}
     athlete = profile.get("athlete", {}) if isinstance(profile.get("athlete"), Mapping) else {}
     exceptions, unresolved = _exceptions(profile, planning_start, planning_end)
@@ -78,11 +110,17 @@ def characterize_dated_training_constraints(
         modes = tuple(sorted(str(mode) for mode in item.get("rowing_modes", ()) if mode in {"erg", "on_water"}))
         category_permissions = item.get("category_permissions", {}) if isinstance(item.get("category_permissions"), Mapping) else {}
         fixed_rest = bool(item.get("fixed_rest") or weekday in set(preferences.get("fixed_rest_weekdays", ()) or ()))
+        weekly_strength = _state(category_permissions.get("strength"))
+        legacy_strength = legacy_strength_states[weekday]
+        strength_conflict = weekly_strength != "unknown" and legacy_strength != "unknown" and weekly_strength != legacy_strength
+        strength_state = "unknown" if strength_conflict else weekly_strength if weekly_strength != "unknown" else legacy_strength
         recurring.append({"weekday": weekday, "overall_availability": "unavailable" if item and item.get("available") is False else "available" if item else "unknown",
                           "available_minutes": item.get("max_training_minutes") if item else None,
                           "fixed_rest": fixed_rest,
-                          "category_availability": {category: _state(category_permissions.get(category), missing=("available" if category == "rowing_specific" and modes else "unknown")) for category in _CATEGORIES},
+                          "category_availability": {category: (strength_state if category == "strength" else _state(category_permissions.get(category), missing=("available" if category == "rowing_specific" and modes else "unknown"))) for category in _CATEGORIES},
                           "modality_availability": {mode: "available" for mode in modes},
+                          "category_constraint_sources": {"strength": [*legacy_strength_sources[weekday], *(["weekly_availability.category_permissions"] if weekly_strength != "unknown" else [])]},
+                          "conflicting_category_constraints": ["strength"] if strength_conflict else [],
                           "source": "weekly_availability" if item else "missing_weekly_availability"})
     flexible_rest = (sum(int(item.get("sessions_per_week", 0) or 0) for item in activities if item.get("activity_type") == "rest" and item.get("scheduling_status") == "flexible") if isinstance(raw_activities, (list, tuple)) else None)
     opt_outs = set(preferences.get("category_opt_outs", ()) if isinstance(preferences.get("category_opt_outs"), (list, tuple)) else ())
@@ -103,6 +141,7 @@ def characterize_dated_training_constraints(
         matched_limits = [item["available_minutes"] for item in matched if item["available_minutes"] is not None]
         available_minutes = base["available_minutes"] if not matched_limits else matched_limits[-1]
         categories = dict(base["category_availability"])
+        category_sources = {key: list(value) for key, value in base.get("category_constraint_sources", {}).items()}
         for category in opt_outs:
             if category in _CATEGORIES:
                 categories[category] = "prohibited"
@@ -110,21 +149,24 @@ def characterize_dated_training_constraints(
         for item in matched:
             categories.update({str(key): _state(value) for key, value in item["category_permissions"].items()})
             modalities.update({str(key): _state(value) for key, value in item["modality_permissions"].items()})
+            for key in item["category_permissions"]:
+                category_sources.setdefault(str(key), []).append("persisted_profile_dated_training_constraints")
         if hard or fixed_rest:
             categories = {key: "prohibited" for key in categories}
             modalities = {key: "prohibited" for key in modalities}
-        conflicting = sorted({key for key in set().union(*(set(item["category_permissions"]) for item in matched)) if len({_state(item["category_permissions"].get(key)) for item in matched if key in item["category_permissions"]}) > 1}) if matched else []
+        conflicting = sorted(set(base.get("conflicting_category_constraints", ())) | ({key for key in set().union(*(set(item["category_permissions"]) for item in matched)) if len({_state(item["category_permissions"].get(key)) for item in matched if key in item["category_permissions"]}) > 1} if matched else set()))
         conflicting_availability = len({item["overall_availability"] for item in matched if item["overall_availability"] != "unknown"}) > 1
         conflicting_capacity = len(set(matched_limits)) > 1
         effective.append({"date": current.isoformat(), "weekday": weekday, "overall_availability": availability,
                           "available_minutes": available_minutes, "fixed_rest": fixed_rest, "hard_restriction": hard,
                           "category_availability": categories, "modality_availability": modalities,
+                          "category_constraint_sources": category_sources,
                           "conflicting_category_constraints": conflicting,
                           "conflicting_overall_availability": conflicting_availability,
                           "conflicting_capacity_constraints": conflicting_capacity,
                           "exception_ids": [item["constraint_id"] for item in matched], "recurring_source": base["source"]})
         current += timedelta(days=1)
-    combined = {key: preferences.get(key, "unknown") for key in ("combined_days", "strength_plus_easy_aerobic", "strength_plus_hard_rowing", "maximum_combined_days_per_week")}
+    combined = combined_day_preferences_from_profile(profile).to_dict()
     cross = profile.get("cross_training", {}) if isinstance(profile.get("cross_training"), Mapping) else {}
     modalities = cross.get("modalities", {}) if isinstance(cross.get("modalities"), Mapping) else {}
     modality_permissions = {str(name): {
@@ -141,7 +183,7 @@ def characterize_dated_training_constraints(
             "rest_intent": {"fixed_recurring_weekdays": [item["weekday"] for item in recurring if item["fixed_rest"]], "fixed_dated_dates": [item["date"] for item in effective if item["fixed_rest"]], "flexible_sessions_per_week": flexible_rest, "planner_managed_rest": flexible_rest is not None and flexible_rest > 0},
             "combined_session": {**combined, "within_day_separation": "unknown_date_only_scheduling"}, "demanding_double_authorization": _state(context.get("demanding_double_authorized")),
             "modality_permissions": modality_permissions, "fixed_commitments": commitments,
-            "operational_sources": {"dated_exceptions": "persisted_profile_dated_training_constraints" if "dated_training_constraints" in profile else "unavailable", "weekly_category_permissions": "weekly_availability.category_permissions", "category_opt_outs": "training_preferences.category_opt_outs", "combined_permissions": "training_preferences", "demanding_double": "training_context.demanding_double_authorized", "modality_authorizations": "cross_training.modalities"},
+            "operational_sources": {"dated_exceptions": "persisted_profile_dated_training_constraints" if "dated_training_constraints" in profile else "unavailable", "weekly_category_permissions": "weekly_availability.category_permissions", "legacy_strength_weekday_eligibility": "recurring_activities.strength.allowed_days_preferred_days_and_prohibited_days", "category_opt_outs": "training_preferences.category_opt_outs", "combined_permissions": "training_preferences", "demanding_double": "training_context.demanding_double_authorized", "modality_authorizations": "cross_training.modalities"},
             "unresolved_constraints": sorted(set(unresolved + (["category_specific_availability_contract_unavailable"] if not exceptions and not any(isinstance(item.get("category_permissions"), Mapping) for item in weekly.values()) else []))),
             "diagnostic_only": True, "live_planner_unchanged": True, "private_readiness_used": False}
 
@@ -171,6 +213,8 @@ def evaluate_controlled_dated_constraints(
             continue
         if effective.get("conflicting_overall_availability") or effective.get("conflicting_capacity_constraints"):
             violations.append({"type": "material_constraint_unresolved", "date": value, "code": "conflicting_authoritative_dated_exception"})
+        if effective.get("conflicting_category_constraints"):
+            violations.append({"type": "material_constraint_unresolved", "date": value, "code": "conflicting_category_constraints", "categories": effective["conflicting_category_constraints"]})
         if components and (effective.get("overall_availability") == "prohibited" or effective.get("fixed_rest")):
             violations.append({"type": "hard_restriction", "date": value, "code": "physical_training_on_unavailable_or_fixed_rest_date"})
         for component in components:

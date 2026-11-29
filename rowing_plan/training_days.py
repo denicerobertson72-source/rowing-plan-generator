@@ -199,6 +199,19 @@ class CombinedDayPreferences:
         }
 
 
+def combined_day_preferences_from_profile(profile: Mapping[str, object]) -> CombinedDayPreferences:
+    """Normalize the persisted combined-day contract for every diagnostic consumer."""
+    raw = profile.get("training_preferences", {})
+    raw = raw if isinstance(raw, Mapping) else {}
+    maximum = raw.get("maximum_combined_days_per_week")
+    return CombinedDayPreferences(
+        combined_days=str(raw.get("combined_days", "allowed")),
+        strength_plus_easy_aerobic=str(raw.get("strength_plus_easy_aerobic", "allowed")),
+        strength_plus_hard_rowing=str(raw.get("strength_plus_hard_rowing", "avoid")),
+        maximum_combined_days_per_week=maximum if isinstance(maximum, int) else None,
+    )
+
+
 @dataclass(frozen=True)
 class CadenceCategoryFeasibility:
     """Read-only R4/R5-backed feasibility evidence for one R3 cadence segment.

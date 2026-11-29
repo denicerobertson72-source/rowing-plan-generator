@@ -182,7 +182,7 @@ def _restriction_context(profile: Mapping[str, Any], tolerance: Mapping[str, Any
         "proposed_general_aerobic_modalities": tuple(sorted(proposed_modalities)),
         "typed_strength_opt_out_contract": "unavailable",
         "typed_category_hard_restriction_contract": "unavailable",
-        "dated_category_restriction_contract": "deferred_r9h0",
+        "dated_category_restriction_contract": "r9h0_controlled_dated_constraint_validation",
         "reported_health_context": "present_requires_review" if health and health != "ordinary_training" else "not_reported",
         "soft_preference_is_not_hard_restriction": True,
     }
@@ -576,5 +576,5 @@ def build_category_progression_diagnostic(*, profile: Mapping[str, Any], baselin
             "original_proposal": {"physical_minutes": allocation.recommended_physical_minutes, "rowing_specific_minutes": allocation.rowing_specific_minutes, "strength_minutes": allocation.strength_minutes, "general_aerobic_minutes": allocation.general_aerobic_minutes},
             "planning_days": days, "weekly_equivalents": {"rowing_specific_minutes": round(allocation.rowing_specific_minutes * 7 / days), "strength_minutes": round(allocation.strength_minutes * 7 / days), "general_aerobic_minutes": round(allocation.general_aerobic_minutes * 7 / days)},
             "complete_and_partial_weeks": weeks, "restriction_evidence": restrictions, "category_workload_context": category_histories, "modality_capability_inventory": capability_inventory, "decisions": decisions, "category_gate_dispositions": category_dispositions, "aggregate_gate_disposition": aggregate,
-            "downstream_validation": "R4_dated_category_validation_deferred_until_r9h0_or_controlled_integration", "private_readiness_used": False,
+            "downstream_validation": "R4_controlled_dated_category_validation_and_postmaterialization_validation", "private_readiness_used": False,
             "limitations": ["no_hidden_replacement_allocation", "no_category_tolerance_inferred_from_overall_tolerance", "no_assessment_performance_as_tolerance_evidence"]}

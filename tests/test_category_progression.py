@@ -121,12 +121,12 @@ def test_unavailable_strength_opt_out_contract_and_soft_preferences_do_not_becom
     assert _weekly(result, "strength")["decision_status"] != "blocked"
 
 
-def test_dated_restriction_is_deferred_not_a_blanket_strength_prohibition():
+def test_dated_restriction_is_not_a_blanket_strength_prohibition_before_controlled_validation():
     profile = {"training_context": {}, "weekly_availability": [
         {"weekday": "saturday", "prohibited_role_families": ["strength"]},
     ]}
     result = _diagnostic(profile=profile)
-    assert result["restriction_evidence"]["dated_category_restriction_contract"] == "deferred_r9h0"
+    assert result["restriction_evidence"]["dated_category_restriction_contract"] == "r9h0_controlled_dated_constraint_validation"
     assert _weekly(result, "strength")["decision_status"] != "blocked"
 
 

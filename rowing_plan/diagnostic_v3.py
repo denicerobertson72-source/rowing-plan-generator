@@ -37,6 +37,7 @@ from .planning_domain import (
 )
 from .training_days import (
     AuthoritativeComponentFact, CombinedDayPreferences, DailyTrainingCapacity, OperationalSequenceContext,
+    combined_day_preferences_from_profile,
     generate_training_days_v3,
 )
 
@@ -183,15 +184,7 @@ def _known_future_authoritative_components(
 
 
 def _diagnostic_preferences(profile: Mapping[str, Any]) -> CombinedDayPreferences:
-    raw = profile.get("training_preferences", {})
-    raw = raw if isinstance(raw, Mapping) else {}
-    maximum = raw.get("maximum_combined_days_per_week")
-    return CombinedDayPreferences(
-        combined_days=str(raw.get("combined_days", "allowed")),
-        strength_plus_easy_aerobic=str(raw.get("strength_plus_easy_aerobic", "allowed")),
-        strength_plus_hard_rowing=str(raw.get("strength_plus_hard_rowing", "avoid")),
-        maximum_combined_days_per_week=maximum if isinstance(maximum, int) else None,
-    )
+    return combined_day_preferences_from_profile(profile)
 
 
 def _r4_status_payload(result) -> dict[str, Any]:
