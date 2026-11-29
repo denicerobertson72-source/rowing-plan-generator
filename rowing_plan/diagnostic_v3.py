@@ -30,6 +30,9 @@ from .prescription_acceptance import build_prescription_acceptance_decision
 from .controlled_prescription_integration import build_controlled_prescription_integration
 from .dated_constraints import characterize_dated_training_constraints, evaluate_controlled_dated_constraints
 from .training_demand_characterization import characterize_training_demand
+from .recovery_demand import build_recovery_demand_context
+from .recovery_intent import build_recovery_intent, evaluate_recovery_intent_compatibility
+from .protection_requirements import build_protection_requirements
 from .planning_domain import (
     HistoricalFactType, PhysicalCategory, RowingQualityInfeasibility,
     RowingQualityPlanResult, TrainingComponentPurpose, TrainingModality,
@@ -751,6 +754,11 @@ def generate_v3_diagnostic_report(
         planning_end=r2.planning_end,
         profile=profile,
     )
+    recovery_demand_pre_placement = build_recovery_demand_context(
+        exposure_ledger=exposure_ledger,
+        evaluation_stage="pre_placement_evidence",
+        physiological_evidence=physiological_evidence,
+    ).to_dict()
     baseline_started = perf_counter()
     characterized_baseline_evidence, tolerance_evidence = build_training_baseline_and_tolerance_evidence(
         profile, exposure_ledger=exposure_ledger, current_training_state=current,
@@ -766,6 +774,12 @@ def generate_v3_diagnostic_report(
         allocation_segments=r3.segments,
         sequence_diagnostics=sequence_diagnostics,
     )
+    recovery_demand_post_materialization = build_recovery_demand_context(
+        exposure_ledger=exposure_ledger,
+        evaluation_stage="post_materialization_candidate",
+        demand_characterization=demand_characterization,
+        physiological_evidence=physiological_evidence,
+    ).to_dict()
     sustainable_dose_decision = build_sustainable_dose_decision(
         profile, r2_baseline=baseline_evidence, baseline=characterized_baseline_evidence.to_dict(),
         tolerance=tolerance_evidence.to_dict(), development_recommendation=development_recommendation.to_dict(),
@@ -780,6 +794,32 @@ def generate_v3_diagnostic_report(
         profile=profile, baseline=characterized_baseline_evidence.to_dict(), tolerance=tolerance_evidence.to_dict(),
         sustainable_dose=sustainable_dose_decision.to_dict(), allocation=r3, demand=demand_characterization,
     )
+    recovery_intent = build_recovery_intent(
+        recovery_demand=recovery_demand_pre_placement,
+        baseline=characterized_baseline_evidence.to_dict(), tolerance=tolerance_evidence.to_dict(),
+        development_recommendation=development_recommendation.to_dict(),
+        sustainable_dose=sustainable_dose_decision.to_dict(), category_progression=category_progression,
+        profile=profile, next_race_context=state.next_race_context,
+    ).to_dict()
+    recovery_intent_compatibility = evaluate_recovery_intent_compatibility(
+        recovery_intent, sustainable_dose=sustainable_dose_decision.to_dict(), category_progression=category_progression,
+    )
+    protection_requirements_pre = build_protection_requirements(
+        recovery_demand=recovery_demand_pre_placement, recovery_intent=recovery_intent,
+        dated_constraints=dated_constraints, development_recommendation=development_recommendation.to_dict(),
+    ).to_dict()
+    protection_requirements_post = build_protection_requirements(
+        recovery_demand=recovery_demand_post_materialization, recovery_intent=recovery_intent,
+        dated_constraints=dated_constraints, development_recommendation=development_recommendation.to_dict(),
+        evaluation_stage="post_materialization_candidate",
+    ).to_dict()
+    protection_requirements = {
+        "pre_placement": protection_requirements_pre,
+        "post_materialization": protection_requirements_post,
+        "diagnostic_only": True,
+        "private_readiness_used": False,
+        "prescription_unchanged": True,
+    }
     cadence_known = [segment.category_feasibility_final for segment in r3.segments if segment.category_feasibility_final is not None]
     prescription_acceptance = build_prescription_acceptance_decision(
         sustainable_dose=sustainable_dose_decision.to_dict(), category_progression=category_progression,
@@ -891,6 +931,13 @@ def generate_v3_diagnostic_report(
         "development_recommendation": development_recommendation.to_dict(),
         "training_exposure_ledger": exposure_ledger,
         "training_demand_characterization": demand_characterization,
+        "recovery_demand_context": {
+            "pre_placement": recovery_demand_pre_placement,
+            "post_materialization": recovery_demand_post_materialization,
+        },
+        "recovery_intent": recovery_intent,
+        "recovery_intent_compatibility": recovery_intent_compatibility,
+        "protection_requirements": protection_requirements,
         "sequence_enforcement": {
             "policy_version": "existing_training_policy_date_only",
             "status": "applied",
@@ -983,7 +1030,7 @@ def generate_v3_diagnostic_report(
 _PUBLIC_DIAGNOSTIC_KEYS = (
     "planning_date", "planning_end", "available_capacity_minutes",
     "planning_goals", "training_preferences", "dated_training_constraints", "dated_constraint_validation", "rowing_modalities", "r2_baseline_evidence", "baseline_and_tolerance_evidence", "sustainable_dose_decision", "category_progression", "prescription_acceptance", "controlled_prescription_integration", "physiological_evidence", "development_recommendation", "training_exposure_ledger", "training_demand_characterization", "sequence_enforcement", "authority_integration", "r3_weekly_evidence",
-    "current_training", "dated_context", "recovery_context_summary", "r2", "r3", "r3_cadence_feasibility", "r6", "r6_results", "r4_status", "calendar", "workouts",
+    "current_training", "dated_context", "recovery_context_summary", "recovery_demand_context", "recovery_intent", "recovery_intent_compatibility", "protection_requirements", "r2", "r3", "r3_cadence_feasibility", "r6", "r6_results", "r4_status", "calendar", "workouts",
     "conservation", "structural_validation", "plausibility_reviews",
     "training_plausibility", "persisted_input_audit", "diagnostic_timing_ms",
     "diagnostic_counts", "human_readable",

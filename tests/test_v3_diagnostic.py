@@ -78,6 +78,27 @@ def test_reset_spine_diagnostic_separates_capacity_conservation_and_plausibility
     assert json.loads(json.dumps(jsonable_encoder(public)))["conservation"]["pass"] is True
 
 
+def test_recovery_demand_context_is_additive_and_leaves_r2_through_acceptance_deterministic():
+    profile = synthetic_profile()
+    profile["season"] = {"start_date": "2026-11-16", "end_date": "2026-11-22"}
+    first = generate_v3_diagnostic_report(profile, planning_date=date(2026, 11, 16))
+    second = generate_v3_diagnostic_report(profile, planning_date=date(2026, 11, 16))
+    for key in ("r2", "r3", "r4_status", "r6_results", "calendar", "workouts", "conservation", "prescription_acceptance", "controlled_prescription_integration"):
+        assert first[key] == second[key]
+    context = first["recovery_demand_context"]
+    assert context["pre_placement"]["evaluation_stage"] == "pre_placement_evidence"
+    assert context["post_materialization"]["evaluation_stage"] == "post_materialization_candidate"
+    assert context["pre_placement"]["private_readiness_used"] is False
+    assert context["post_materialization"]["prescription_behavior"] == "unchanged"
+    assert first["recovery_intent"]["diagnostic_only"] is True
+    assert first["recovery_intent_compatibility"]["does_not_change_acceptance"] is True
+    assert first["protection_requirements"]["prescription_unchanged"] is True
+    public = public_v3_diagnostic_payload(first)
+    assert public["recovery_demand_context"] == context
+    assert public["recovery_intent"] == first["recovery_intent"]
+    assert public["protection_requirements"] == first["protection_requirements"]
+
+
 def test_operational_dated_fixed_rest_is_consumed_by_controlled_calendar_without_live_planner_routing():
     profile = synthetic_profile()
     profile["season"] = {"start_date": "2026-11-16", "end_date": "2026-11-22"}
