@@ -310,6 +310,121 @@ def _assessment_exposures(evidence: PhysiologicalEvidenceProfile, facts: Iterabl
     return tuple(values)
 
 
+def project_prospective_candidate_exposure_ledger(
+    *, canonical_ledger: Mapping[str, Any], candidate_id: str,
+    components: Iterable[Mapping[str, Any]],
+) -> dict[str, Any]:
+    """Return an isolated, R4-fact-only prospective candidate projection.
+
+    This is deliberately a projection utility, not a date chooser.  A caller
+    supplies the already-selected R4 component/date facts.  Stable component
+    lineage replaces that component's prior *prospective* placement while all
+    historical and authoritative evidence remains untouched.  No R5 workout
+    structure or inferred demand is introduced here.
+    """
+    if not candidate_id:
+        raise ValueError("candidate_projection_id_is_required")
+    projected_components = tuple(dict(item) for item in components)
+    lineages: list[str] = []
+    for item in projected_components:
+        if not item.get("component_id") or not item.get("source_lineage_id") or not item.get("date"):
+            raise ValueError("candidate_projection_component_identity_is_required")
+        try:
+            date.fromisoformat(str(item["date"]))
+        except (TypeError, ValueError) as error:
+            raise ValueError("candidate_projection_component_date_is_invalid") from error
+        lineages.append(str(item["source_lineage_id"]))
+    if len(lineages) != len(set(lineages)):
+        raise ValueError("candidate_projection_lineage_must_be_unique")
+
+    replacement_lineages = set(lineages)
+    original = [dict(item) for item in canonical_ledger.get("exposures", ()) if isinstance(item, Mapping)]
+    retained = [
+        item for item in original
+        if not (
+            item.get("source_lineage_id") in replacement_lineages
+            and item.get("status") in {"generated_future", "planned_uncompleted"}
+        )
+    ]
+    replaced_ids = sorted({
+        str(item.get("exposure_id")) for item in original
+        if item not in retained and item.get("exposure_id")
+    })
+    prospective: list[dict[str, Any]] = []
+    for item in projected_components:
+        category = item.get("physical_category") or item.get("category")
+        purpose = item.get("purpose")
+        minutes = item.get("physical_duration_minutes", item.get("duration_minutes"))
+        if minutes is not None:
+            try:
+                minutes = int(minutes)
+            except (TypeError, ValueError) as error:
+                raise ValueError("candidate_projection_component_duration_is_invalid") from error
+            if minutes < 0:
+                raise ValueError("candidate_projection_component_duration_is_invalid")
+        prospective.append({
+            "exposure_id": f"component:{item['component_id']}",
+            "source_lineage_id": str(item["source_lineage_id"]),
+            "date": str(item["date"]),
+            "status": "authoritative_commitment" if item.get("authority") == "authoritative" else "generated_future",
+            "source": "generated_calendar",
+            "provenance": ["r4_candidate_projection", str(candidate_id)],
+            "physical_category": category,
+            "modality": item.get("modality"),
+            "purpose": purpose,
+            "physiological_band": item.get("physiological_band"),
+            "physical_duration_minutes": minutes,
+            "known_work_duration_minutes": item.get("quality_work_minutes"),
+            "known_high_intensity_work_minutes": (
+                item.get("quality_work_minutes")
+                if item.get("physiological_band") in _QUALITY_BANDS else None
+            ),
+            "strength_exposure": category == PhysicalCategory.STRENGTH.value,
+            "race_exposure": purpose == "race",
+            "assessment_exposure": False,
+            "recovery_or_technical_purpose": purpose in {"recovery", "technical"},
+            "reported_rpe": None,
+            "data_completeness": "known_duration" if minutes is not None else "partial",
+            "uncertainty": [],
+            "limitations": ["prospective_work_is_not_completed_physiological_credit", "candidate_projection_has_no_r5_structure"],
+            **{key: value for key, value in dict(item.get("developmental_demand_evidence") or {}).items()
+                if key in {"strength_familiar", "explosive_strength", "developmental_role", "strength_purpose_subtype", "relative_loading", "muscular_demand_qualification", "neuromuscular_demand_qualification", "evidence_provenance", "uncertainty"}},
+        })
+    exposures = sorted(
+        [*retained, *prospective], key=lambda item: (str(item.get("date")), str(item.get("exposure_id")))
+    )
+    # Preserve all canonical evidence and create only candidate-local summary
+    # material.  The original ledger is never mutated.
+    by_day: dict[str, list[dict[str, Any]]] = {}
+    for item in exposures:
+        by_day.setdefault(str(item.get("date")), []).append(item)
+    daily = []
+    for day, rows in sorted(by_day.items()):
+        prospective_rows = [row for row in rows if row.get("status") in {"generated_future", "authoritative_commitment"}]
+        historical_uncompleted_rows = [row for row in rows if row.get("status") == "planned_uncompleted"]
+        completed_rows = [row for row in rows if row.get("status") == "completed_actual"]
+        daily.append({
+            "date": day,
+            "completed_physical_minutes": sum(int(row.get("physical_duration_minutes") or 0) for row in completed_rows),
+            "prospective_physical_minutes": sum(int(row.get("physical_duration_minutes") or 0) for row in prospective_rows),
+            "historical_uncompleted_physical_minutes": sum(int(row.get("physical_duration_minutes") or 0) for row in historical_uncompleted_rows),
+            "exposure_ids": [str(row.get("exposure_id")) for row in sorted(rows, key=lambda row: str(row.get("exposure_id")))],
+        })
+    result = dict(canonical_ledger)
+    result["exposures"] = exposures
+    result["daily_summaries"] = daily
+    result["candidate_projection"] = {
+        "candidate_id": str(candidate_id),
+        "stable_lineage_ids": sorted(lineages),
+        "replaced_prospective_exposure_ids": replaced_ids,
+        "r5_or_r6_executed": False,
+        "candidate_specific_dates_recomputed": True,
+        "actual_and_authoritative_evidence_preserved": True,
+        "diagnostic_only": True,
+    }
+    return result
+
+
 def _deduplicate(values: Iterable[TrainingExposure]) -> tuple[tuple[TrainingExposure, ...], tuple[str, ...]]:
     """Collapse only exact lineage/date duplicates; uncertain matches remain visible."""
     chosen: dict[tuple[date, str], TrainingExposure] = {}
@@ -426,7 +541,7 @@ def _reported_baseline(current: Any) -> ReportedTrainingBaseline:
 
 def build_continuous_training_exposure_ledger(
     *, normalized_context: Any, physiological_state: PhysiologicalState,
-    current_training: Any, training_days: TrainingDayPlanResult,
+    current_training: Any, training_days: TrainingDayPlanResult | None,
     physiological_evidence: PhysiologicalEvidenceProfile,
     allocation_segments: Iterable[Any], planning_start: date, planning_end: date,
     profile: Mapping[str, Any],
@@ -435,7 +550,8 @@ def build_continuous_training_exposure_ledger(
     historical = tuple(normalized_context.historical_facts)
     raw = [*(_exposure_from_fact(item) for item in historical)]
     raw.extend(item for item in (_exposure_from_commitment(item) for item in normalized_context.authoritative_commitments) if item is not None)
-    raw.extend(_exposures_from_calendar(training_days))
+    if training_days is not None:
+        raw.extend(_exposures_from_calendar(training_days))
     raw.extend(_assessment_exposures(physiological_evidence, historical))
     exposures, collapsed = _deduplicate(raw)
     completed_races = [item for item in exposures if item.status is ExposureStatus.COMPLETED_ACTUAL and item.race_exposure]

@@ -1,7 +1,9 @@
 import json
 from datetime import date
+from types import MappingProxyType
 
 from fastapi.encoders import jsonable_encoder
+import rowing_plan.diagnostic_v3 as diagnostic_v3
 
 from rowing_plan.diagnostic_v3 import (
     generate_persisted_v3_diagnostic_report,
@@ -90,6 +92,9 @@ def test_recovery_demand_context_is_additive_and_leaves_r2_through_acceptance_de
     assert context["post_materialization"]["evaluation_stage"] == "post_materialization_candidate"
     assert context["pre_placement"]["private_readiness_used"] is False
     assert context["post_materialization"]["prescription_behavior"] == "unchanged"
+    generated = [item for item in context["post_materialization"]["exposure_characteristics"] if item["status"] == "generated_future"]
+    ledger_generated = [item for item in first["training_exposure_ledger"]["exposures"] if item["status"] == "generated_future"]
+    assert {item["exposure_id"] for item in generated} == {item["exposure_id"] for item in ledger_generated}
     assert first["recovery_intent"]["diagnostic_only"] is True
     assert first["recovery_intent_compatibility"]["does_not_change_acceptance"] is True
     assert first["protection_requirements"]["prescription_unchanged"] is True
@@ -97,6 +102,67 @@ def test_recovery_demand_context_is_additive_and_leaves_r2_through_acceptance_de
     assert public["recovery_demand_context"] == context
     assert public["recovery_intent"] == first["recovery_intent"]
     assert public["protection_requirements"] == first["protection_requirements"]
+
+
+def test_preplacement_recovery_bundle_is_constructed_before_r4_and_core_plan_is_equivalent_without_flexible_rest(monkeypatch):
+    profile = synthetic_profile()
+    profile["season"] = {"start_date": "2026-11-16", "end_date": "2026-11-22"}
+    captured = []
+    original = diagnostic_v3.generate_training_days_v3
+
+    def capture(*args, **kwargs):
+        captured.append(kwargs.get("recovery_context"))
+        return original(*args, **kwargs)
+
+    monkeypatch.setattr(diagnostic_v3, "generate_training_days_v3", capture)
+    with_context = diagnostic_v3.generate_v3_diagnostic_report(profile, planning_date=date(2026, 11, 16))
+    assert len(captured) == 1
+    bundle = captured[0]
+    assert isinstance(bundle, MappingProxyType)
+    assert set(bundle) == {
+        "recovery_demand", "recovery_intent", "protection_requirements",
+        "dated_constraints", "operational_sequence", "exposure_ledger",
+    }
+    assert bundle["recovery_demand"]["evaluation_stage"] == "pre_placement_evidence"
+    assert bundle["recovery_intent"]["diagnostic_only"] is True
+    assert bundle["protection_requirements"]["evaluation_stage"] == "pre_placement_evidence"
+    assert bundle["operational_sequence"] is not None
+    assert bundle["exposure_ledger"]["version"]
+
+    def omit_context(*args, **kwargs):
+        kwargs.pop("recovery_context", None)
+        return original(*args, **kwargs)
+
+    monkeypatch.setattr(diagnostic_v3, "generate_training_days_v3", omit_context)
+    without_context = diagnostic_v3.generate_v3_diagnostic_report(profile, planning_date=date(2026, 11, 16))
+    for key in ("r2", "r3", "r4_status", "calendar", "workouts", "conservation", "structural_validation"):
+        assert with_context[key] == without_context[key]
+
+
+def test_recovery_placement_is_bounded_conserved_and_never_materializes_candidates():
+    profile = synthetic_profile()
+    profile["season"] = {"start_date": "2026-11-16", "end_date": "2026-11-22"}
+    profile["recurring_activities"] = [
+        {"activity_id": "rest", "activity_type": "rest", "sessions_per_week": 1,
+         "scheduling_status": "flexible", "fixed_days": [], "preferred_days": [],
+         "allowed_days": [], "prohibited_days": [], "planner_may_choose_day": True},
+    ]
+    report = generate_v3_diagnostic_report(profile, planning_date=date(2026, 11, 16))
+    placement = report["recovery_placement"]
+    assert placement["search"]["evaluations"] <= 37
+    assert placement["search"]["raw_generation_attempts"] <= 240
+    assert placement["search"]["max_depth"] == 2
+    assert placement["search"]["max_first_operation_alternatives"] == 24
+    assert placement["search"]["max_second_operation_alternatives"] == 12
+    assert placement["search"]["deduplicated"] is True
+    assert placement["search"]["r5_r6_called"] is False
+    assert 0 < placement["search"]["candidate_projection_count"] <= placement["search"]["raw_generation_attempts"]
+    assert placement["candidate_projection_summaries"]
+    assert all(item["replaced_prospective_exposure_ids"] for item in placement["candidate_projection_summaries"])
+    assert all(item["r5_or_r6_executed"] is False for item in placement["candidate_projection_summaries"])
+    assert placement["prescription_unchanged"] is True
+    assert report["conservation"]["pass"] is True
+    assert placement["rest_capacity_proof"]
 
 
 def test_operational_dated_fixed_rest_is_consumed_by_controlled_calendar_without_live_planner_routing():

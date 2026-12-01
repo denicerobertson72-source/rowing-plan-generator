@@ -1,5 +1,7 @@
 from datetime import date, timedelta
 
+import pytest
+
 from rowing_plan.physiological_evidence import build_physiological_evidence_profile
 from rowing_plan.physiological_state import reduce_physiological_state
 from rowing_plan.planning_domain import (
@@ -10,7 +12,13 @@ from rowing_plan.planning_domain import (
     TrainingModality, TrainingRole,
 )
 from rowing_plan.planning_normalization import AUTHORITY_PRECEDENCE, NormalizationDiagnostics, NormalizedPlanningContext
-from rowing_plan.training_exposure_ledger import build_continuous_training_exposure_ledger
+from rowing_plan.training_exposure_ledger import (
+    build_continuous_training_exposure_ledger,
+    project_prospective_candidate_exposure_ledger,
+)
+from rowing_plan.recovery_demand import build_recovery_demand_context
+from rowing_plan.protection_requirements import build_protection_requirements
+from rowing_plan.training_days import normalize_prospective_developmental_demand_evidence
 
 
 START = date(2026, 11, 16)  # Monday
@@ -171,3 +179,141 @@ def test_authoritative_future_commitment_is_prospective_and_never_completed_hist
     assert race["status"] == "authoritative_commitment"
     assert race["physical_duration_minutes"] is None
     assert ledger["rolling_completed_summaries"]["7d"]["race_exposures"] == 0
+
+
+def test_candidate_projection_replaces_moved_lineage_without_mutating_canonical_evidence():
+    commitment = AuthoritativeCommitment(
+        "fixed-race", AuthorityType.RACE, START + timedelta(days=5), None, 0,
+        AuthoritySource.RACE_PROFILE, ConflictBehavior.PRESERVE_AND_REPORT,
+        Provenance("race-profile:fixed-race", ProvenanceSource.RACE_PROFILE),
+    )
+    completed = _fact(
+        "completed-ut2", START - timedelta(days=1), HistoricalFactType.COMPLETED_PLANNED_SESSION,
+        role=TrainingRole.DEDICATED_UT2, minutes=40,
+        actual={"status": "completed", "actual_duration_min": 40, "actual_intensity": "UT2"},
+    )
+    canonical = _ledger((completed,), commitments=(commitment,))
+    original = project_prospective_candidate_exposure_ledger(
+        canonical_ledger=canonical, candidate_id="original",
+        components=[{"component_id": "quality", "source_lineage_id": "lineage:quality", "date": "2026-11-16",
+                     "category": "rowing_specific", "purpose": "quality", "physiological_band": "AT", "duration_minutes": 30}],
+    )
+    alternative = project_prospective_candidate_exposure_ledger(
+        canonical_ledger=original, candidate_id="alternative",
+        components=[{"component_id": "quality", "source_lineage_id": "lineage:quality", "date": "2026-11-18",
+                     "category": "rowing_specific", "purpose": "quality", "physiological_band": "AT", "duration_minutes": 30}],
+    )
+    original_quality = [item for item in original["exposures"] if item["source_lineage_id"] == "lineage:quality"]
+    alternative_quality = [item for item in alternative["exposures"] if item["source_lineage_id"] == "lineage:quality"]
+    assert [item["date"] for item in original_quality] == ["2026-11-16"]
+    assert [item["date"] for item in alternative_quality] == ["2026-11-18"]
+    assert alternative["candidate_projection"]["replaced_prospective_exposure_ids"] == ["component:quality"]
+    assert sum(item.get("physical_duration_minutes") or 0 for item in original["exposures"] if item["status"] in {"generated_future", "authoritative_commitment"}) == sum(item.get("physical_duration_minutes") or 0 for item in alternative["exposures"] if item["status"] in {"generated_future", "authoritative_commitment"})
+    original_demand = build_recovery_demand_context(exposure_ledger=original, evaluation_stage="post_materialization_candidate").to_dict()
+    alternative_demand = build_recovery_demand_context(exposure_ledger=alternative, evaluation_stage="post_materialization_candidate").to_dict()
+    original_protection = build_protection_requirements(recovery_demand=original_demand, recovery_intent={}, dated_constraints={}, development_recommendation={}).to_dict()
+    alternative_protection = build_protection_requirements(recovery_demand=alternative_demand, recovery_intent={}, dated_constraints={}, development_recommendation={}).to_dict()
+    assert len(original_protection["interaction_findings"]) == 1
+    assert original_protection["interaction_findings"][0]["relationship"] == "same_day_combined_training"
+    assert alternative_protection["interaction_findings"] == []
+    assert next(item for item in alternative["exposures"] if item["exposure_id"] == "commitment:fixed-race")["date"] == "2026-11-21"
+    assert next(item for item in alternative["exposures"] if item["exposure_id"] == "historical:completed-ut2")["date"] == "2026-11-15"
+    assert not any(item["source_lineage_id"] == "lineage:quality" for item in canonical["exposures"])
+
+
+def test_candidate_projection_preserves_explicit_prospective_strength_demand_evidence_when_moved():
+    canonical = _ledger()
+    evidence = {"strength_purpose_subtype":"maintenance_strength", "relative_loading":"moderate", "muscular_demand_qualification":"known", "neuromuscular_demand_qualification":"unknown", "strength_familiar":True, "evidence_provenance":["coach"], "uncertainty":["timing_unknown"]}
+    first = project_prospective_candidate_exposure_ledger(canonical_ledger=canonical, candidate_id="first", components=[{"component_id":"lift", "source_lineage_id":"lineage:lift", "date":"2026-11-16", "physical_category":"strength", "purpose":"strength", "duration_minutes":45, "developmental_demand_evidence":evidence}])
+    moved = project_prospective_candidate_exposure_ledger(canonical_ledger=first, candidate_id="moved", components=[{"component_id":"lift", "source_lineage_id":"lineage:lift", "date":"2026-11-18", "physical_category":"strength", "purpose":"strength", "duration_minutes":45, "developmental_demand_evidence":evidence}])
+    item = next(x for x in moved["exposures"] if x["source_lineage_id"] == "lineage:lift")
+    assert item["date"] == "2026-11-18"
+    for key, value in evidence.items(): assert item[key] == value
+    demand = build_recovery_demand_context(exposure_ledger=moved, evaluation_stage="post_materialization_candidate").to_dict()
+    characterized = next(x for x in demand["exposure_characteristics"] if x["source_lineage_id"] == "lineage:lift")
+    assert all(characterized[key] == evidence[key] for key in ("strength_purpose_subtype", "relative_loading", "muscular_demand_qualification", "neuromuscular_demand_qualification", "strength_familiar"))
+
+
+def _characterize_supplied_strength(evidence, *, rowing_purpose="easy_aerobic", rowing_band=None):
+    """Exercise the attachment, projection, demand, and protection path."""
+    attached = normalize_prospective_developmental_demand_evidence(
+        {"lineage:lift": evidence}, lineages=("lineage:lift", "lineage:row"),
+    )
+    projected = project_prospective_candidate_exposure_ledger(
+        canonical_ledger=_ledger(), candidate_id="differentiated-strength",
+        components=(
+            {"component_id": "lift", "source_lineage_id": "lineage:lift", "date": "2026-11-16",
+             "physical_category": "strength", "purpose": "strength", "duration_minutes": 45,
+             "developmental_demand_evidence": dict(attached["lineage:lift"])},
+            {"component_id": "row", "source_lineage_id": "lineage:row", "date": "2026-11-16",
+             "physical_category": "rowing_specific", "purpose": rowing_purpose, "duration_minutes": 45,
+             "physiological_band": rowing_band},
+        ),
+    )
+    demand = build_recovery_demand_context(
+        exposure_ledger=projected, evaluation_stage="post_materialization_candidate",
+    ).to_dict()
+    protection = build_protection_requirements(
+        recovery_demand=demand, recovery_intent={}, dated_constraints={}, development_recommendation={},
+        evaluation_stage="post_materialization_candidate",
+    ).to_dict()
+    strength = next(item for item in demand["exposure_characteristics"] if item["source_lineage_id"] == "lineage:lift")
+    return strength, protection["interaction_findings"]
+
+
+def test_differentiated_strength_evidence_uses_the_production_characterization_path():
+    maintenance, maintenance_findings = _characterize_supplied_strength({
+        "strength_purpose_subtype": "maintenance_strength", "relative_loading": "moderate",
+        "strength_familiar": True, "evidence_provenance": ["coach"], "uncertainty": ["timing_unknown"],
+    })
+    assert maintenance["strength_purpose_subtype"] == "maintenance_strength"
+    assert maintenance["relative_loading"] == "moderate"
+    assert maintenance["evidence_provenance"] == ["coach"]
+    assert maintenance["uncertainty"] == ["timing_unknown"]
+    assert maintenance_findings[0]["consideration"] == "easy_endurance_with_familiar_maintenance_strength"
+
+    mobility, mobility_findings = _characterize_supplied_strength({
+        "strength_purpose_subtype": "mobility", "relative_loading": "high",
+        "evidence_provenance": ["coach"],
+    })
+    assert mobility["dimensions"]["muscular"]["status"] == "not_substantial_by_default"
+    assert mobility["relative_loading"] == "high"
+    assert mobility_findings[0]["consideration"] == "technical_with_mobility_or_stability"
+
+    explosive, explosive_findings = _characterize_supplied_strength({
+        "strength_purpose_subtype": "explosive_strength", "explosive_strength": True,
+        "evidence_provenance": ["coach"],
+    }, rowing_purpose="quality", rowing_band="PP")
+    assert explosive["dimensions"]["neuromuscular"]["status"] == "unknown"
+    assert explosive_findings[0]["consideration"] == "peak_power_with_explosive_strength_neuromuscular_overlap"
+
+    qualified, qualified_findings = _characterize_supplied_strength({
+        "muscular_demand_qualification": "known", "neuromuscular_demand_qualification": "known",
+        "evidence_provenance": ["coach"],
+    })
+    assert qualified["dimensions"]["muscular"]["status"] == "known"
+    assert qualified["dimensions"]["neuromuscular"]["status"] == "known"
+    assert qualified_findings[0]["status"] == "unresolved_evidence"
+
+    loading_only, loading_findings = _characterize_supplied_strength({
+        "relative_loading": "high", "evidence_provenance": ["coach"],
+    })
+    assert loading_only["relative_loading"] == "high"
+    assert loading_only["dimensions"]["muscular"]["status"] == "unknown"
+    assert loading_only["dimensions"]["neuromuscular"]["status"] == "unknown"
+    assert loading_findings[0]["status"] == "unresolved_evidence"
+
+    unspecified, unspecified_findings = _characterize_supplied_strength({"evidence_provenance": ["coach"]})
+    assert unspecified["strength_purpose_subtype"] is None
+    assert unspecified["dimensions"]["muscular"]["status"] == "unknown"
+    assert unspecified_findings[0]["consideration"] == "strength_purpose_or_demand_unknown"
+
+
+def test_differentiated_strength_attachment_rejects_invalid_values_without_cross_field_conflict():
+    with pytest.raises(ValueError, match="value_unsupported"):
+        _characterize_supplied_strength({"muscular_demand_qualification": "high"})
+    strength, findings = _characterize_supplied_strength({
+        "strength_purpose_subtype": "stability", "relative_loading": "high",
+    })
+    assert strength["relative_loading"] == "high"
+    assert findings[0]["consideration"] == "technical_with_mobility_or_stability"

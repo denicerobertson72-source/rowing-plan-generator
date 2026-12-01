@@ -70,7 +70,7 @@ def _dimension(status: str, *descriptors: str) -> dict[str, Any]:
 def _dimensions(exposure: Mapping[str, Any], assessment: Any | None) -> dict[str, Any]:
     band = str(exposure.get("physiological_band") or "").upper()
     category = exposure.get("physical_category")
-    purpose = str(exposure.get("purpose") or "").lower()
+    purpose = str(exposure.get("strength_purpose_subtype") or exposure.get("purpose") or "").lower()
     duration = exposure.get("physical_duration_minutes")
     cardiovascular = _dimension("unknown")
     metabolic = _dimension("unknown")
@@ -95,6 +95,12 @@ def _dimensions(exposure: Mapping[str, Any], assessment: Any | None) -> dict[str
             muscular = _dimension("unknown", "strength_duration_does_not_establish_load", f"strength_purpose:{purpose}" if purpose else "strength_purpose_unknown")
         neuromuscular = _dimension("unknown", "strength_type_or_load_not_established")
         mechanical = _dimension("unknown", "eccentric_or_repetitive_loading_not_recorded")
+        supplied_muscular = exposure.get("muscular_demand_qualification")
+        supplied_neuromuscular = exposure.get("neuromuscular_demand_qualification")
+        if supplied_muscular in {"known", "unknown", "not_applicable", "not_substantial_by_default"}:
+            muscular = _dimension(str(supplied_muscular), "explicit_strength_muscular_demand_qualification")
+        if supplied_neuromuscular in {"known", "unknown", "not_applicable"}:
+            neuromuscular = _dimension(str(supplied_neuromuscular), "explicit_strength_neuromuscular_demand_qualification")
     if exposure.get("recovery_or_technical_purpose") or "technical" in purpose:
         technical = _dimension("known", "technical_or_execution_purpose_recorded")
     if assessment is not None:
@@ -182,15 +188,28 @@ def build_recovery_demand_context(
             },
             "dimensions": _dimensions(exposure, assessment),
             "provenance": list(exposure.get("provenance", ())),
+            "strength_familiar": exposure.get("strength_familiar"),
+            "explosive_strength": exposure.get("explosive_strength"),
+            "developmental_role": exposure.get("developmental_role"),
+            "strength_purpose_subtype": exposure.get("strength_purpose_subtype"),
+            "relative_loading": exposure.get("relative_loading"),
+            "muscular_demand_qualification": exposure.get("muscular_demand_qualification"),
+            "neuromuscular_demand_qualification": exposure.get("neuromuscular_demand_qualification"),
+            "evidence_provenance": list(exposure.get("evidence_provenance", ())),
             "uncertainty": list(exposure.get("uncertainty", ())),
             "limitations": sorted(set(limitations)),
         })
     observed = sum(item["observation_kind"] == "historical_observation" for item in records)
-    prospective = len(records) - observed
+    # Retained planned-but-uncompleted prescriptions are audit evidence, not
+    # active anticipated demand.  Keep their count explicit rather than
+    # silently folding them into either active demand or completed history.
+    historical_uncompleted = sum(item["observation_kind"] == "historical_uncompleted_prescription" for item in records)
+    prospective = sum(item["observation_kind"] == "anticipated_prescribed_or_authoritative" for item in records)
     return RecoveryDemandContext(
         RECOVERY_DEMAND_CONTEXT_VERSION, evaluation_stage, RECOVERY_DEMAND_POLICY_IDS, tuple(records),
         {"exposure_count": len(records), "historical_observation_count": observed,
          "anticipated_exposure_count": prospective,
+         "historical_uncompleted_audit_count": historical_uncompleted,
          "missing_completed_records_are_not_rest": True,
          "reported_aggregate_baseline_is_not_dated_exposure": True},
         {"exposure_ledger_version": exposure_ledger.get("version"),

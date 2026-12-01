@@ -106,6 +106,42 @@ def test_completed_historical_strength_blocks_monday_but_preserves_r3_minutes_on
     assert any(item.code == "continuous_sequence_candidate_rejections" for item in result.diagnostics)
 
 
+def test_recovery_candidate_strength_relocation_replays_historical_sequence_guard_across_week_boundary():
+    context = _context(
+        planning_date=MONDAY,
+        facts=(_fact("sunday-strength", SUNDAY, TrainingRole.STRENGTH),),
+    )
+    allocation = _allocation(MONDAY, ((MONDAY, MONDAY + timedelta(days=1), 0, 45),))
+    result = generate_training_days_v3(
+        allocation, _capacities(MONDAY, 45, 45), operational_sequence=_sequence(context),
+        recovery_context={"dated_constraints": {"rest_intent": {"flexible_sessions_per_week": 0}}, "operational_sequence": _sequence(context)},
+    )
+    strength = next(item for item in result.components if item.physical_category is PhysicalCategory.STRENGTH)
+    prohibited_id = f"{strength.component_id}@{MONDAY.isoformat()}"
+    findings = {item["candidate_id"]: item for item in result.preference_context["recovery_placement"]["candidate_eligibility"]}
+    assert findings[prohibited_id]["eligibility"] == "ineligible"
+    assert findings[prohibited_id]["reason"] == "continuous_sequence"
+
+
+def test_recovery_candidate_quality_relocation_replays_historical_quality_guard():
+    context = _context(
+        planning_date=MONDAY,
+        facts=(_fact("sunday-quality", SUNDAY, TrainingRole.QUALITY),),
+    )
+    allocation = _allocation(MONDAY, ((MONDAY, MONDAY + timedelta(days=1), 35, 0),))
+    result = generate_training_days_v3(
+        allocation, _capacities(MONDAY, 60, 60), rowing_quality_plans=(_quality_plan(allocation),),
+        materialization_context=MaterializationContext(phase_id="threshold_development", experience="experienced"),
+        operational_sequence=_sequence(context),
+        recovery_context={"dated_constraints": {"rest_intent": {"flexible_sessions_per_week": 0}}, "operational_sequence": _sequence(context)},
+    )
+    quality = next(item for item in result.components if item.quality_requirement_id)
+    prohibited_id = f"{quality.component_id}@{MONDAY.isoformat()}"
+    findings = {item["candidate_id"]: item for item in result.preference_context["recovery_placement"]["candidate_eligibility"]}
+    assert findings[prohibited_id]["eligibility"] == "ineligible"
+    assert findings[prohibited_id]["reason"] == "continuous_sequence"
+
+
 def test_generated_sunday_strength_continues_across_monday_cadence_boundary():
     context = _context(planning_date=SUNDAY)
     allocation = _allocation(SUNDAY, (

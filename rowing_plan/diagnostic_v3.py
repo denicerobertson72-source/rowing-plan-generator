@@ -4,6 +4,7 @@ from __future__ import annotations
 from dataclasses import asdict, dataclass
 from datetime import date, timedelta
 from time import perf_counter
+from types import MappingProxyType
 from typing import Any, Callable, Mapping
 
 from .materialization_v3 import MaterializationContext, materialize_training_days_v3
@@ -43,6 +44,15 @@ from .training_days import (
     combined_day_preferences_from_profile,
     generate_training_days_v3,
 )
+
+
+def _immutable_recovery_evidence(value: Any) -> Any:
+    """Freeze the R4 handoff without changing the diagnostic's public shapes."""
+    if isinstance(value, Mapping):
+        return MappingProxyType({str(key): _immutable_recovery_evidence(item) for key, item in value.items()})
+    if isinstance(value, (list, tuple)):
+        return tuple(_immutable_recovery_evidence(item) for item in value)
+    return value
 
 
 @dataclass(frozen=True)
@@ -670,6 +680,55 @@ def generate_v3_diagnostic_report(
     record_timing("r6_rowing_quality", r6_started)
     # Winter ERG is an explicit athlete environment, not an auto-selected
     # cross-training modality.
+    pre_placement_ledger = build_continuous_training_exposure_ledger(
+        normalized_context=normalized, physiological_state=state,
+        current_training=current, training_days=None,
+        physiological_evidence=physiological_evidence, allocation_segments=r3.segments,
+        planning_start=r2.planning_start, planning_end=r2.planning_end, profile=profile,
+    )
+    pre_placement_recovery_demand = build_recovery_demand_context(
+        exposure_ledger=pre_placement_ledger,
+        evaluation_stage="pre_placement_evidence",
+        physiological_evidence=physiological_evidence,
+    ).to_dict()
+    # These contracts consume only historical/authoritative evidence and the
+    # already-proposed R2/R3 dose.  They therefore belong before R4.  Full
+    # category-progression compatibility remains downstream: it needs the
+    # selected candidate's R4/R5 characterization and must not become a
+    # circular placement input.
+    baseline_started = perf_counter()
+    characterized_baseline_evidence, tolerance_evidence = build_training_baseline_and_tolerance_evidence(
+        profile, exposure_ledger=pre_placement_ledger, current_training_state=current,
+        planning_date=r2.planning_start,
+    )
+    record_timing("baseline_and_tolerance_evidence", baseline_started)
+    sustainable_dose_decision = build_sustainable_dose_decision(
+        profile, r2_baseline=baseline_evidence, baseline=characterized_baseline_evidence.to_dict(),
+        tolerance=tolerance_evidence.to_dict(), development_recommendation=development_recommendation.to_dict(),
+        capacity_minutes=r2.available_capacity_minutes, prescribed_physical_minutes=r2.recommended_physical_minutes,
+        prescribed_rowing_minutes=r3.rowing_specific_minutes,
+        planning_days=(r2.planning_end - r2.planning_start).days + 1,
+        recovery_active=bool(state.recovery_constraints),
+    )
+    recovery_intent = build_recovery_intent(
+        recovery_demand=pre_placement_recovery_demand,
+        baseline=characterized_baseline_evidence.to_dict(), tolerance=tolerance_evidence.to_dict(),
+        development_recommendation=development_recommendation.to_dict(),
+        sustainable_dose=sustainable_dose_decision.to_dict(), category_progression={"decisions": ()},
+        profile=profile, next_race_context=state.next_race_context,
+    ).to_dict()
+    protection_requirements_pre = build_protection_requirements(
+        recovery_demand=pre_placement_recovery_demand, recovery_intent=recovery_intent,
+        dated_constraints=dated_constraints, development_recommendation=development_recommendation.to_dict(),
+    ).to_dict()
+    pre_placement_recovery_context = MappingProxyType({
+        "recovery_demand": _immutable_recovery_evidence(pre_placement_recovery_demand),
+        "recovery_intent": _immutable_recovery_evidence(recovery_intent),
+        "protection_requirements": _immutable_recovery_evidence(protection_requirements_pre),
+        "dated_constraints": _immutable_recovery_evidence(dated_constraints),
+        "operational_sequence": sequence_context,
+        "exposure_ledger": _immutable_recovery_evidence(pre_placement_ledger),
+    })
     r4_started = perf_counter()
     r4 = generate_training_days_v3(
         r3, days, rowing_quality_plans=quality,
@@ -678,9 +737,11 @@ def generate_v3_diagnostic_report(
         preferences=preferences,
         authorities=authority_components,
         operational_sequence=sequence_context,
+        recovery_context=pre_placement_recovery_context,
     )
     record_timing("r4_training_days", r4_started)
     r4_status = _r4_status_payload(r4)
+    recovery_placement = dict(r4.preference_context.get("recovery_placement", {}))
     sequence_diagnostics = [
         item for item in r4_status["diagnostics"]
         if item["code"].startswith("continuous_sequence_")
@@ -754,17 +815,6 @@ def generate_v3_diagnostic_report(
         planning_end=r2.planning_end,
         profile=profile,
     )
-    recovery_demand_pre_placement = build_recovery_demand_context(
-        exposure_ledger=exposure_ledger,
-        evaluation_stage="pre_placement_evidence",
-        physiological_evidence=physiological_evidence,
-    ).to_dict()
-    baseline_started = perf_counter()
-    characterized_baseline_evidence, tolerance_evidence = build_training_baseline_and_tolerance_evidence(
-        profile, exposure_ledger=exposure_ledger, current_training_state=current,
-        planning_date=r2.planning_start,
-    )
-    record_timing("baseline_and_tolerance_evidence", baseline_started)
     demand_characterization = characterize_training_demand(
         planning_start=r2.planning_start,
         planning_end=r2.planning_end,
@@ -780,34 +830,13 @@ def generate_v3_diagnostic_report(
         demand_characterization=demand_characterization,
         physiological_evidence=physiological_evidence,
     ).to_dict()
-    sustainable_dose_decision = build_sustainable_dose_decision(
-        profile, r2_baseline=baseline_evidence, baseline=characterized_baseline_evidence.to_dict(),
-        tolerance=tolerance_evidence.to_dict(), development_recommendation=development_recommendation.to_dict(),
-        # R2's date-aware capacity includes temporary dated availability;
-        # recurring diagnostic-day capacity is only an R4 placement adapter.
-        capacity_minutes=r2.available_capacity_minutes, prescribed_physical_minutes=r2.recommended_physical_minutes,
-        prescribed_rowing_minutes=r3.rowing_specific_minutes,
-        planning_days=(r2.planning_end - r2.planning_start).days + 1,
-        recovery_active=bool(state.recovery_constraints),
-    )
     category_progression = build_category_progression_diagnostic(
         profile=profile, baseline=characterized_baseline_evidence.to_dict(), tolerance=tolerance_evidence.to_dict(),
         sustainable_dose=sustainable_dose_decision.to_dict(), allocation=r3, demand=demand_characterization,
     )
-    recovery_intent = build_recovery_intent(
-        recovery_demand=recovery_demand_pre_placement,
-        baseline=characterized_baseline_evidence.to_dict(), tolerance=tolerance_evidence.to_dict(),
-        development_recommendation=development_recommendation.to_dict(),
-        sustainable_dose=sustainable_dose_decision.to_dict(), category_progression=category_progression,
-        profile=profile, next_race_context=state.next_race_context,
-    ).to_dict()
     recovery_intent_compatibility = evaluate_recovery_intent_compatibility(
         recovery_intent, sustainable_dose=sustainable_dose_decision.to_dict(), category_progression=category_progression,
     )
-    protection_requirements_pre = build_protection_requirements(
-        recovery_demand=recovery_demand_pre_placement, recovery_intent=recovery_intent,
-        dated_constraints=dated_constraints, development_recommendation=development_recommendation.to_dict(),
-    ).to_dict()
     protection_requirements_post = build_protection_requirements(
         recovery_demand=recovery_demand_post_materialization, recovery_intent=recovery_intent,
         dated_constraints=dated_constraints, development_recommendation=development_recommendation.to_dict(),
@@ -834,6 +863,7 @@ def generate_v3_diagnostic_report(
             "known_feasible": r5.success,
             "scope": "r5_materialization_not_final_controlled_prescription_acceptance",
         },
+        recovery_reconciliation_handoff=recovery_placement.get("recovery_reconciliation_handoff"),
     ).to_dict()
     r3_feasible = all(cadence_known) if cadence_known else None
     r6_feasible = all(result.success for result in quality_results) if quality_results else None
@@ -930,14 +960,18 @@ def generate_v3_diagnostic_report(
         },
         "development_recommendation": development_recommendation.to_dict(),
         "training_exposure_ledger": exposure_ledger,
-        "training_demand_characterization": demand_characterization,
-        "recovery_demand_context": {
-            "pre_placement": recovery_demand_pre_placement,
+            "training_demand_characterization": demand_characterization,
+            "recovery_demand_context": {
+                "pre_placement": pre_placement_recovery_demand,
             "post_materialization": recovery_demand_post_materialization,
         },
         "recovery_intent": recovery_intent,
         "recovery_intent_compatibility": recovery_intent_compatibility,
-        "protection_requirements": protection_requirements,
+            "protection_requirements": protection_requirements,
+            "recovery_placement": recovery_placement,
+            "recovery_reconciliation_handoff": list(
+                (recovery_placement.get("recovery_reconciliation_handoff") or {}).get("records", ())
+            ),
         "sequence_enforcement": {
             "policy_version": "existing_training_policy_date_only",
             "status": "applied",

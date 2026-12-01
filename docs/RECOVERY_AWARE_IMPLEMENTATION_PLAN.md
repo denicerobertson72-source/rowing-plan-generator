@@ -127,6 +127,10 @@ F.5c.A uses one consistent characterization capability at two stages: pre-placem
 
 ## 8. Incremental plan and expected file inventory
 
+**D.A/D.A.1 status (November 29, 2026):** technical audit and refined implementation design complete in `RECOVERY_AWARE_CALENDAR_DISTRIBUTION_IMPLEMENTATION_DESIGN.md`. D.A.1 records DA-01–DA-05 and exact dependency, capacity-proof, search, comparison, authority/lineage, acceptance, and benchmark refinements pending final owner confirmation. It makes no runtime change. D.B remains blocked on the listed D.A.1 owner decisions.
+
+**D.B status (complete, diagnostic-only):** the history/authority-only canonical ledger supports immutable pre-R4 recovery demand, independent recovery intent, protection requirements, dated constraints, sequence context and candidate projection. R4 performs a bounded, conserved candidate replay (37 evaluations, 240 raw attempts, depth two) with existing capacity, fixed-rest, combination-ceiling and sequence safeguards, without R5/R6. Completed matched-finding, reconciliation/acceptance, proof, benchmark, and documentation work is summarized in `RECOVERY_AWARE_DB_ENGINEERING_CLOSEOUT.md`. D.B may retain an original calendar or select an evidence-qualified placement alternative; it does not establish physiological compatibility, independent recovery feasibility, or an upstream workload revision.
+
 1. **A:** pure demand/evidence adapter; likely `training_demand_characterization.py` plus `diagnostic_v3.py`; focused ledger/demand/evidence tests.
 2. **B:** pure advisory intent near baseline/sustainable-dose diagnostics; prove R2/R3 and conservation unchanged for fixed fixtures.
 3. **C:** pure protection builder using normalized context, dated constraints and sequence policy; run shadow comparisons before any R4 input extension.
@@ -160,7 +164,110 @@ Interaction findings are decision-specific rather than a rowing-by-strength Cart
 
 `planned_uncompleted` records remain auditable canonical history and are explicitly marked historical-uncompleted/non-active for recovery-demand and protection purposes. They do not receive completed-exposure, active-demand, developmental-protection, or concurrent-training credit. This is not a rest or inactivity inference. Unknown strength purpose is retained at the exposure or applicable-interaction scope, not replicated over unrelated pairs.
 
+### F.6.0 prospective developmental-demand evidence closeout
+
+The original D.B.2c strength-relocation dependency was that prospective R4 strength components had no supported way to carry detailed purpose, relative loading, muscular demand, neuromuscular demand, familiarity, provenance, or uncertainty into candidate-local recovery characterization. The owner authorized a limited sequencing adjustment, F.6.0, to add only this evidence transport and existing-semantics characterization before continuing naturally supported coaching evaluation. It neither creates a strength prescription model nor changes R2/R3 dose, sequence policy, acceptance, or candidate-selection policy.
+
+`prospective_developmental_demand_evidence` is an optional, lineage-keyed attachment. A key must exactly match an original R4 `source_lineage_id`; unmatched lineage is rejected rather than attached to another component. The supported fields are `strength_familiar` and `explosive_strength` (booleans); `developmental_role` (`primary_developmental`, `supporting_developmental`, `maintenance`, `technical`, `recovery`, `optional_supplemental`, or `unknown`); `strength_purpose_subtype`; `relative_loading` (`unknown`, `low`, `moderate`, or `high`); `muscular_demand_qualification` (`known`, `unknown`, `not_applicable`, or `not_substantial_by_default`); `neuromuscular_demand_qualification` (`known`, `unknown`, or `not_applicable`); plus string-sequence `evidence_provenance` and `uncertainty`. Absent attachment remains backward-compatible and unknown. Unsupported fields, types, values, and unmatched lineages are explicit validation errors; no attachment is silently attached to an unrelated component.
+
+Normalization sorts fields and lineage keys, de-duplicates and sorts provenance/uncertainty text, and returns recursively immutable mappings/tuples. Thus representation is deterministic regardless of mapping insertion order. There is deliberately no structural conflict rule between developmental purpose and relative loading: for example, mobility/stability plus high relative loading is retained as two supplied dimensions for characterization, not categorically rejected. Genuine invalid vocabulary remains invalid; conflicting or unusable evidence is never converted into a favorable physiological finding.
+
+The normalized attachment follows the stable component lineage through canonical prospective candidate projection. A relocation replaces the prior prospective exposure for that lineage rather than duplicating physical duration or evidence. `RecoveryDemandContext` preserves the supplied descriptors, provenance and uncertainty, and reuses existing muscular/neuromuscular dimension semantics where a supported qualification is present. `ProtectionRequirements` reuses its existing purpose/interaction characterization: familiar maintenance strength with easy endurance may be conditionally compatible; mobility/stability is technical context; explosive strength beside peak-power rowing yields the existing overlap consideration; unsupported or absent purpose/demand remains unresolved. Historical and authoritative exposures remain immutable shared evidence.
+
+These are evidence-qualified distinctions only. **Known demand does not establish demand magnitude; relative loading does not establish a recovery interval; conditional compatibility does not establish physiological suitability; developmental purpose does not override other supported demand evidence; and this attachment does not establish combination authorization or calendar-selection superiority.** No numerical score, threshold, recovery interval, compatibility matrix, or acceptance authority was added.
+
+Remaining F.6/R9H work includes richer athlete/coach interfaces, generated-workout developmental-role assignment, detailed strength programming/loading/familiarity evidence where not supplied, timing/separation, race episode demand, assessment authority and schedule context, and natural coaching-selection evidence. EC-01–EC-10 and the approved coaching principles remain unchanged.
+
+### D.B.2 contextual-comparison closeout
+
+D.B.2 now constructs immutable candidate-local findings from projected exposures and existing protection semantics, compares only matched evidence, removes dominated candidates only on supported dominance, and retains material uncertainty. Naturally supported selection is demonstrated only for separating an explicit explosive-strength/PP-rowing overlap by moving either eligible strength or eligible PP-rowing. Primary easy endurance is material but not automatically favorable; a supported developmental role is not placement suitability. Purposeful combinations remain provisional preference selections, not demonstrated physiological benefits. Fixed competition and assessment records remain preserved through candidate projection; unknown event demand, assessment full-session duration, timing, effort/authority context, and recurring external-coach structure remain unresolved.
+
+No D.B.2 result establishes independent recovery feasibility, final acceptance, global optimality, a mandatory alternation pattern, or a universal recovery interval. Future owners: directional primary-easy and richer prospective roles/strength evidence (F.6/D.B.2c); timing, race episode demand and external coached commitments (R9H); assessment context (F.9/R9H); independent recovery feasibility (F.5c.E); and upstream dose/composition reconciliation (F.5d). EC-01–EC-10 remain unchanged.
+
+### D.B.3a daily-context accounting and reporting closeout
+
+`RecoveryDailyPlacementContext` is now immutable, deterministic and candidate-local. It reports available capacity and explicit gross/net semantics, fixed rest versus unavailability, known active physical minutes plus `active_physical_minutes_complete`, fixed-authority and generated subtotals, unallocated capacity, active IDs/roles, explicit active-recovery purpose, and historical-uncompleted audit IDs/count. Gross capacity subtracts known fixed commitments once; independently established net capacity is retained without a second subtraction. Unknown-duration authority stays a known physical occurrence, never receives invented minutes, makes minute completeness false and makes gross remaining capacity unresolved.
+
+The active-demand cleanup separates `coverage.anticipated_exposure_count` from `coverage.historical_uncompleted_audit_count`. Planned-uncompleted prescriptions remain in the canonical ledger and audit reporting but do not contribute active anticipated count, active physical minutes, or active developmental-role inventory. Empty availability, unavailable time, and easy endurance do not silently become recovery or actual rest. Candidate projection creates independent daily contexts for the original and each bounded evaluated alternative; moves preserve component identity, lineage, category, modality, allocation segment, duration and F.6.0 attachment while completed history, commitments and assessment evidence remain shared. This is diagnostic-only and does not change selection authority, R5/R6 invocation, reconciliation or acceptance. D.B.3b retains the complete-rest capacity proof; D.B.3c and later handoff/acceptance work remain outstanding.
+
+### D.B.3b.1 complete-rest accounting
+
+`CompleteRestPeriodAccounting` now supplies immutable, deterministic candidate-local allocation-period reporting before any capacity proof. It distinguishes fixed complete rest, contract-supported planned opportunity, additional flexible preference, empty eligible capacity, movable generated work, authoritative/unknown physical commitments, active recovery, easy endurance, unavailable dates, historical audit-only records and explicit fixed-rest conflicts. Flexible preference remains non-hard; fixed rest is not double-counted unless the source contract explicitly says it satisfies the flexible request; and partial periods are not prorated. Capacity evidence preserves gross/net accounting, unknown-duration completeness and unallocated-capacity semantics. This package does not prove aggregate compatibility, select a rest date, change candidate selection, dose, reconciliation or acceptance; those remain D.B.3b.2/D.B.3c/F.5d work.
+
+### D.B.3b.2 optimistic capacity proof
+
+`CompleteRestCapacityProof` now produces immutable allocation-period upper-bound evidence. It compares authorized generated workload with capacity on an equivalent gross or net basis, reserves the lowest-capacity legally reservable dates only for the mathematical upper bound, and keeps the witness separate from actual R4 placement. It classifies supported preference satisfaction, proven aggregate shortfall, insufficient reservable dates, unresolved evidence, and sufficient aggregate capacity with placement/recovery still unproven. Gross capacity subtracts known commitments once; net capacity does not double-subtract; unknown-duration authority remains unresolved for gross but can coexist with independently established net capacity. Partial or fixed-rest-counting uncertainty is retained unless an explicit supported independent upper bound proves a shortfall. This remains descriptive and cannot select, revise, reconcile, accept, or reduce a prescription.
+
+### D.B.3b.3 integrated capacity-proof verification
+
+Focused R4 verification now confirms that the proof is constructed from each candidate's immutable daily context and rest accounting, uses the generated authorized workload without changing it, and remains candidate-independent when a move preserves that workload and the legally usable capacity set. The runtime fixture records a 501-minute workload, a 460-minute upper bound after reserving one 70-minute date, and a 41-minute proven aggregate shortfall; a 450-minute variant remains aggregate-sufficient while placement stays unproven. Separate focused cases retain multiple-rest, fixed-rest, unavailable-date, partial-period, unknown-duration authority, independently established net-capacity, insufficient-date and fixed-rest-counting outcomes. The proof stays separate from hard eligibility/search reporting and cannot suppress an independently supported strength-placement selection, recommend dose reduction, establish feasibility, or confer acceptance.
+
+### D.B.3c.1 recovery-specific contextual findings
+
+Candidate construction now turns the existing immutable daily placement context, complete-rest accounting and optimistic proof into bounded `ContextualFinding` records. Stable allocation-period and date semantic IDs represent flexible-rest preference, supported planned opportunity, fixed/available/physical daily context, unresolved fixed-rest or partial-period semantics, and the capacity-proof classification. A supported planned opportunity can show a contextual calendar benefit when it satisfies an applicable flexible preference; it never establishes physiological adequacy, makes the preference hard, or makes extra rest automatically favorable. Active recovery remains physical training, primary/supporting easy endurance remains developmental rather than inferred recovery, unavailable time is not rest, and an unknown-duration commitment excludes rest while retaining uncertainty. A capacity shortfall is visible as a candidate-independent concern when workload/capacity are conserved; sufficient capacity is explicitly not recovery feasibility. These findings use the existing comparison semantics only: D.B.3c.1 introduces no selection rule, dose action, reconciliation, or acceptance behavior.
+
+### D.B.3c.2 joint developmental and recovery comparison
+
+The existing comparator now receives matched recovery evidence without weakening material-uncertainty or unmatched-evidence protection. An explicitly configured planned-rest date is represented for every candidate: it is a supported concern when an applicable preference cannot use that date and supported favorable when the candidate makes it a supported opportunity. This corrects an omission rather than treating newly introduced evidence as harmless. Capacity-proof confirmation of the same preference is deliberately `not_evaluated`, preventing duplicate recovery benefit; proof shortfall remains a separately matched, candidate-independent concern. Thus the ordinary comparator can select a candidate that satisfies an applicable planned flexible-rest preference when there is no supported disadvantage or unresolved comparison, while extra unallocated time after an already satisfied preference supplies no improvement. Existing hard eligibility, developmental concerns, unknown suitability, authoritative commitments, sequence constraints and bounded-search behavior remain before/alongside comparison; none are overridden by rest evidence.
+
+### D.B.3c.3 final recovery-placement diagnostics
+
+`recovery_placement_result` is now a bounded, deterministic summary of the existing placement payload: public original/selected identities, original/selected component-date mappings, exact physical and allocation-segment conservation, selected comparison, selection status, search coverage and explicit limitations that selection is neither recovery feasibility nor acceptance. `recovery_reconciliation_evidence` carries only actionable diagnostic references for proven capacity shortfall, insufficient eligible rest dates, unresolved capacity/rest semantics and selected comparative uncertainty. It preserves allocation-period identity, provenance and limitations with `diagnostic_only_reconciliation_not_started`; D.B.4 alone owns any reconciliation decision. The full payload retains per-candidate daily contexts, rest accounting/proof, contextual findings, eligibility and bounded projection summaries without duplicating those structures in the result summary. D.B.5 remains responsible for payload/performance benchmarking.
+
+**D.B.5.2 status (November 30, 2026):** the accepted 52 primary configuration
+records and final engineering assessment are retained in
+`RECOVERY_AWARE_DB_SEARCH_FINAL_COMPARATIVE_ASSESSMENT.md`. The evidence supports
+retaining the production 37/24/12/240/depth-two limits for D.C and supervised-pilot
+use. Later-period breadth and structural multi-operation limitations are documented,
+not treated as feasibility failures; D.B.5.3 owns separate performance/serialization
+measurement before any owner-reviewed search or payload change.
+
+The final integrated fixture confirms the joint boundary: moving strength off an applicable planned-rest date creates a supported recovery improvement, while concentrating it with primary easy endurance introduces newly visible interaction uncertainty. The rest-improving alternative is not dominant and is not selected merely for freeing the date. This is an evidence-qualified trade-off, not a physiological verdict; other bounded eligible candidates may still be evaluated under the existing selector.
+
+### D.B.4.1 structured recovery reconciliation handoff
+
+`RecoveryReconciliationHandoff` now derives immutable, deterministic, de-duplicated records from the selected recovery-placement payload. Stable problem IDs distinguish proven aggregate capacity shortfall, insufficient eligible rest dates, unresolved capacity/rest semantics, material comparative uncertainty, material evidence limitations, nonessential uncertainty and bounded search limitation. Each record retains public original/selected candidate identity, period identity where applicable, finding identity, provenance, limitations, materiality, downstream owner and `diagnostic_only_reconciliation_not_started`. Proven shortfall retains its original workload/basis/upper-bound evidence in the referenced proof; it is never converted to a dose recommendation. The existing diagnostic output consumes these bounded records. D.B.4.1 structures evidence only: F.5c.E/F.5d and the future D.B.4.2 acceptance integration retain feasibility, upstream-reconsideration and acceptance authority.
+
+### D.B.4.2 narrow sole-authority acceptance integration
+
+The sole acceptance authority remains `build_prescription_acceptance_decision`. It now accepts the selected `RecoveryReconciliationHandoff` as additional decision evidence. Only selected-candidate records classified as material unresolved comparative/evidence requirements enter its existing `review_required` pathway, with the existing acceptance status and a traceable `recovery_reconciliation_review:<problem_id>` requirement. Proven flexible-rest capacity shortfall, insufficient eligible dates, unresolved scheduling preference semantics, nonessential uncertainty and bounded-search limitation remain informational unless another existing acceptance contract independently makes them applicable material requirements. No new acceptance state, recovery veto, hard-rest quota, workload action or final acceptance is introduced. The narrow rationale codes distinguish applicable material handoff evidence from informational handoff evidence; D.B.4.3 retains positive-path verification.
+
+### D.B.4.3 positive acceptance-path verification
+
+The structured handoff now distinguishes an *established acceptance requirement* from a material comparative label. Only selected-candidate material evidence carrying an explicit existing requirement enters `build_prescription_acceptance_decision`; all other comparative uncertainty, shared unknowns, flexible-rest shortfall, aggregate-capacity proof, bounded-search limitation and nonessential uncertainty remain traceable informational evidence unless another authority independently makes them applicable. The current established recovery case is unresolved demanding-double authorization, with the existing sequence-context provenance and `required_demanding_double_authorization` requirement. This does not authorize the combination or establish suitability.
+
+The focused controlled-integration fixture confirms both branches with unchanged 500-minute proposal and passing R3 allocation, R4 calendar, R5 materialization, R6 feasibility, structural validation and conservation: the authorization-unknown branch is `review_required` with no final accepted prescription; the otherwise identical established/no-handoff control is the existing `provisional` final controlled acceptance. The sole acceptance authority remains `build_prescription_acceptance_decision`, after R4 selection and before controlled final integration; R5/R6 run once only for the selected calendar and never in candidate search. The handoff retains candidate IDs, period/finding identity where present, provenance, limitations, downstream owner, authority status, and explicit review scope. F.5c.E retains independent recovery feasibility and F.5d retains upstream workload reconsideration.
+
+### D.B.5.1 integrated traceability
+
+The complete requirement-to-test matrix, D.A audit mapping, D.B A–AD invariant grouping, deferred owners, and task-relevant cumulative inventory are maintained in [D.B traceability](RECOVERY_AWARE_DB_TRACEABILITY.md). It records only exact test-backed behavior and does not promote D.B’s diagnostic-only selection/proof evidence into recovery feasibility, upstream revision, persistence, or live-planner authority.
+
 Potential implementation/test files, subject to each task audit: `training_exposure_ledger.py`, `training_demand_characterization.py`, `training_baseline_evidence.py`, `dated_constraints.py`, `training_days.py`, `sequence_constraints.py`, `materialization_v3.py`, `diagnostic_v3.py`, `prescription_acceptance.py`, `controlled_prescription_integration.py`, `training_policy.py`, and focused `tests/` modules. No planner routing, API production behavior, browser fixture, profile serialization, data migration, or live-plan change belongs here.
+
+### Externally coached training — recorded cross-milestone requirements
+
+This is a future integration record, not authorization to add profile fields,
+physiological policy, scheduler behavior, or new acceptance rules in D.B.
+
+| Requirement | Future owner(s) | Current contract/limitation |
+|---|---|---|
+| EC-01 recurring externally coached workouts; EC-02 fixed versus flexible scheduling | F.5c.D/E, R9H | `AuthoritativeComponentFact` and dated constraints represent fixed dated authority; recurring external commitment serialization is not yet available. |
+| EC-03 variable duration/repetitions/intensity; EC-05 elapsed versus physical/work/recovery duration | F.6, F.7, R9H | Ledger separates physical and known work duration, but no external-workout structure, repetition, or recovery model is inferred. |
+| EC-04 seasonal anticipated-demand change; EC-08 anticipated versus completed reconciliation | F.5d, F.9, R9H | Prospective and completed ledger statuses are distinct; changing an external forecast needs an authorized upstream owner. |
+| EC-06 include external physical/quality work without duplication | F.5c.D/E, F.7 | Stable authority/ledger identities and prospective replacement prevent double accounting where an authoritative component exists; recurring external quality authority is deferred. |
+| EC-07 arrange generated work around applicable external demand | F.5c.D/E, F.6 | Existing sequence/dated-authority guards can protect known inputs; exact external demand remains unknown unless supplied by a future contract. |
+| EC-09 reconsider remaining training after material external change | F.5d, F.9 | D.B may report a handoff only; it cannot revise R2/R3 or silently rebalance work. |
+| EC-10 preserve unknown coach structure | F.6, F.7, R9H | Unknown duration, effort, timing, repetitions and recovery remain unknown; no equivalent generated quality session may be presumed or added automatically. |
+
+Illustrative future use case: a recurring Saturday coached ergometer relay is a
+fixed weekly external commitment, roughly 60 elapsed minutes early in a season
+and 90 later, with variable 3–4-minute high-rate hard-but-repeatable efforts,
+mixed active/passive recovery and variable repetitions. It is provisionally
+TR-oriented with anaerobic contribution, but its intensity distribution is
+unknown and the coach owns workout structure. Elapsed duration is not physical
+training duration. A future integrated plan must account for its known quality
+exposure without duplicating it as another generated equivalent session. This
+example establishes neither athlete-specific policy nor present D.B authority.
 
 ## 9. Regression strategy
 
@@ -177,6 +284,26 @@ Every task must test diagnostic-only/no-persistence behavior, determinism, origi
 
 ## 10. Deferred responsibilities and review gate
 
-Deferred: F.5c.D recovery-aware R4 distribution and flexible-rest selection; F.5c.E independent recovery feasibility/final-acceptance integration; F.5d upstream revision/reconstruction; F.6 blocks/strength purposes; F.7 intensity accounting; F.8 targets/monitoring; F.9 assessment scheduling/feedback; richer profile controls, timing/timezone and permission provenance; routing cutover; readiness UI; medical logic; lifting prescriptions; demographic correction. Current canonical race-demand fields do not support OP-18 envelope classification, and no authoritative cycle persistence, health-return detail, or reference-dose selection has been added.
+Completed D.B scope is recovery-aware R4 distribution and flexible-rest selection within its diagnostic/acceptance-evidence boundary. Deferred: F.5c.E independent recovery feasibility/final-acceptance integration; F.5d upstream revision/reconstruction; remaining F.6 developmental prescription/strength-demand responsibilities; F.7 intensity accounting; F.8 targets/monitoring; F.9 assessment scheduling/feedback; richer athlete-facing timing, permission provenance, competition, and related R9H controls; readiness UI; medical logic; lifting prescriptions; and demographic correction. Current canonical race-demand fields do not support OP-18 envelope classification, and no authoritative cycle persistence, health-return detail, or reference-dose selection has been added.
 
 Before F.5c.A begins, project-owner review must approve this mapping, contract/status meanings, materiality approach, configuration boundary, and diagnostic/advisory scope. Technical review must confirm the R4/R6 seam and that E reaches the existing final acceptance path without duplicating it.
+
+**D.B.5.3 closeout (December 1, 2026):** local repeated search, component, complete
+V3, endpoint-response-construction, and narrow phase-timing evidence is consolidated
+in `RECOVERY_AWARE_DB_SEARCH_PERFORMANCE_RESULTS.md`. The evidence supports retaining
+the current bounded search for D.C and a supervised pilot, not implementing an
+optimization. The repository configuration establishes a 30-second API function
+duration only; hosted effective duration, Fluid Compute/plan state, memory and
+end-to-end latency remain owner-verification items. The public 28-day response is
+about 0.53 MB locally, while the larger internal R4 evidence is excluded from that
+response. These observations establish neither recovery feasibility nor a new
+acceptance, routing, persistence, or production-performance authority.
+
+**D.B.5.4 engineering closeout (December 1, 2026):** the accepted final D.B scope,
+fixed production search configuration, benchmark/performance boundaries, deferred
+engineering opportunities, D.C verification inventory, hosted-verification checklist,
+and downstream ownership are consolidated in
+`RECOVERY_AWARE_DB_ENGINEERING_CLOSEOUT.md`. D.B remains distribution and diagnostic
+integration only: it does not establish independent recovery feasibility or authorize
+upstream workload revision. No runtime, policy, API, deployment, or acceptance change
+is part of this closeout.

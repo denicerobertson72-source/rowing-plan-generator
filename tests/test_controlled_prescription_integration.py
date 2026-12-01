@@ -2,6 +2,8 @@
 from __future__ import annotations
 
 from rowing_plan.controlled_prescription_integration import build_controlled_prescription_integration
+from rowing_plan.prescription_acceptance import build_prescription_acceptance_decision
+from rowing_plan.training_days import build_recovery_reconciliation_handoff
 
 
 def _acceptance(status="provisional", *, original=500, proposed=None):
@@ -59,6 +61,57 @@ def test_candidate_review_or_approval_never_becomes_final_acceptance():
         assert result["final_accepted_prescription"] is None
         assert result["final_acceptance_status"] == status
         assert result["reconciliation_handoff"]
+
+
+def test_selected_unresolved_demanding_double_authorization_requires_review_after_all_controlled_checks_pass():
+    """Exercise actual handoff construction, sole acceptance, and R3--R6 control."""
+    placement = {
+        "original_candidate_id": "original", "selected_candidate_id": "selected",
+        "candidate_comparisons": {"selected": {}},
+        "candidate_contextual_findings": {"selected": ({
+            "finding_id": "relationship:strength:quality:double",
+            "consideration": "combination_authorization_and_protection",
+            "evidence_status": "material_unknown", "materiality": "material",
+            "rationale": ("demanding_double_authorization_unknown", "candidate_pair_evaluated"),
+            "provenance": ("existing_sequence_context",),
+        },)},
+        "search": {"termination": "search_space_exhausted"},
+    }
+    handoff = build_recovery_reconciliation_handoff(placement=placement).to_dict()
+    record = handoff["records"][0]
+    assert record["acceptance_requirement"] == "required_demanding_double_authorization"
+    assert record["required_review_scope"] == "existing_prescription_acceptance_authority"
+
+    base = dict(
+        sustainable_dose={"intended_action": "maintenance", "decision_status": "supported",
+                          "authorization_status": "explicit_athlete_or_coach_authorization_present"},
+        category_progression={"original_proposal": {"physical_minutes": 500},
+                              "restriction_evidence": {"global_hard_restriction": False},
+                              "decisions": ({"decision_status": "supported", "intended_action": "maintenance",
+                                             "participates_in_aggregate_acceptance": True,
+                                             "authorization_status": "explicit_athlete_or_coach_authorization_present"},)},
+        scheduling_feasibility=_feasible(), workout_materialization_feasibility=_feasible(),
+    )
+    unresolved = build_prescription_acceptance_decision(
+        **base, recovery_reconciliation_handoff=handoff).to_dict()
+    control = build_prescription_acceptance_decision(**base).to_dict()
+    assert unresolved["acceptance_status"] == "review_required"
+    assert "recovery_reconciliation_review:required_demanding_double_authorization" in unresolved["material_unresolved_requirements"]
+    assert control["acceptance_status"] == "provisional"
+
+    unresolved_result = _build(acceptance=unresolved)
+    control_result = _build(acceptance=control)
+    for result in (unresolved_result, control_result):
+        assert all(result[key]["known_feasible"] is True for key in (
+            "r3_allocation_feasibility", "r4_calendar_feasibility",
+            "r5_materialization_feasibility", "r6_physiological_feasibility",
+        ))
+        assert result["structural_validation"]["passed"] is True
+        assert result["conservation_validation"]["passed"] is True
+    assert unresolved_result["final_acceptance_status"] == "review_required"
+    assert unresolved_result["final_accepted_prescription"] is None
+    assert control_result["final_acceptance_status"] == "provisional"
+    assert control_result["final_controlled_disposition"] == "final_controlled_acceptance_established"
 
 
 def test_each_actual_downstream_failure_is_independent_and_prevents_acceptance():

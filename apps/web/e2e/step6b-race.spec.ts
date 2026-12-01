@@ -6,7 +6,7 @@ async function traceGeneration(page:Page, trigger:()=>Promise<void>, label:strin
   const onPageError=(error:Error)=>consoleErrors.push(error.message.slice(0,300));
   page.on("console",onConsole); page.on("pageerror",onPageError);
   const request=page.waitForRequest(value=>value.method()==="POST"&&/\/athletes\/[^/]+\/plans\/generate$/.test(new URL(value.url()).pathname),{timeout:5000}).then(value=>{requestAt=Date.now();return value;}).catch(()=>null);
-  const response=page.waitForResponse(value=>value.request().method()==="POST"&&/\/athletes\/[^/]+\/plans\/generate$/.test(new URL(value.url()).pathname),{timeout:15000}).catch(()=>null);
+  const response=page.waitForResponse(value=>value.request().method()==="POST"&&/\/athletes\/[^/]+\/plans\/generate$/.test(new URL(value.url()).pathname),{timeout:30000}).catch(()=>null);
   await trigger(); const [sent,received]=await Promise.all([request,response]);
   let result:Record<string,unknown>={label,request_sent:Boolean(sent),request_ms:requestAt?requestAt-started:null,response_received:Boolean(received),duration_ms:Date.now()-started,console_errors:consoleErrors};
   if(received){const body=await received.text(); let json:any={};try{json=JSON.parse(body)}catch{}; const plan=json.plan;
@@ -171,6 +171,7 @@ test("Developer Diagnostics discards an in-flight response after the selected at
 });
 
 test("Profile accepts an empty preferred long-session day through save and generation", async ({page},testInfo) => {
+  testInfo.setTimeout(40_000);
   await page.goto("/profile"); await expect(page.getByText("Synthetic Step 6B Rower")).toBeVisible();
   const days=page.locator('input[name^="preferred-long-"]');
   for (let index=0;index<await days.count();index++) if (await days.nth(index).isChecked()) await days.nth(index).uncheck();

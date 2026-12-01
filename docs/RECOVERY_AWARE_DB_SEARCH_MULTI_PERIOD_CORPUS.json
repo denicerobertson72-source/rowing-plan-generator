@@ -1,0 +1,56 @@
+{
+  "version": "D.B.5.2d",
+  "primary_combination_count": 20,
+  "scenarios": {
+    "C": {
+      "artifact": "RECOVERY_AWARE_DB_SEARCH_SCENARIO_C.json",
+      "fixture": "three 3-day allocation periods; supported peak-power/explosive-strength concern in period three",
+      "configurations": [13, 37, 73, 145]
+    },
+    "J": {
+      "artifacts": {
+        "7": "RECOVERY_AWARE_DB_SEARCH_SCENARIO_J_7.json",
+        "14": "RECOVERY_AWARE_DB_SEARCH_SCENARIO_J_14.json",
+        "28": "RECOVERY_AWARE_DB_SEARCH_SCENARIO_J_28.json"
+      },
+      "fixture": "one, two, or four nonempty seven-day allocation periods; concern in final period",
+      "configurations_per_horizon": [13, 37, 73, 145]
+    },
+    "K": {
+      "artifact": "RECOVERY_AWARE_DB_SEARCH_SCENARIO_K.json",
+      "fixture": "four 3-day allocation periods with four independent peak-power/explosive-strength concerns",
+      "configurations": [13, 37, 73, 145]
+    }
+  },
+  "records": [
+    {"scenario": "C", "subcase": null, "configuration": 13, "evaluations": 13, "termination": "evaluation_cap", "selected_concerns_resolved": 1},
+    {"scenario": "C", "subcase": null, "configuration": 37, "evaluations": 37, "termination": "evaluation_cap", "selected_concerns_resolved": 1},
+    {"scenario": "C", "subcase": null, "configuration": 73, "evaluations": 73, "termination": "evaluation_cap", "selected_concerns_resolved": 1},
+    {"scenario": "C", "subcase": null, "configuration": 145, "evaluations": 73, "termination": "search_space_exhausted", "selected_concerns_resolved": 1},
+    {"scenario": "J", "subcase": "7_days", "configuration": 13, "evaluations": 13, "termination": "evaluation_cap", "selected_concerns_resolved": 1},
+    {"scenario": "J", "subcase": "7_days", "configuration": 37, "evaluations": 37, "termination": "evaluation_cap", "selected_concerns_resolved": 1},
+    {"scenario": "J", "subcase": "7_days", "configuration": 73, "evaluations": 49, "termination": "search_space_exhausted", "selected_concerns_resolved": 1},
+    {"scenario": "J", "subcase": "7_days", "configuration": 145, "evaluations": 49, "termination": "search_space_exhausted", "selected_concerns_resolved": 1},
+    {"scenario": "J", "subcase": "14_days", "configuration": 13, "evaluations": 13, "termination": "evaluation_cap", "selected_concerns_resolved": 1},
+    {"scenario": "J", "subcase": "14_days", "configuration": 37, "evaluations": 37, "termination": "evaluation_cap", "selected_concerns_resolved": 1},
+    {"scenario": "J", "subcase": "14_days", "configuration": 73, "evaluations": 73, "termination": "evaluation_cap", "selected_concerns_resolved": 1},
+    {"scenario": "J", "subcase": "14_days", "configuration": 145, "evaluations": 145, "termination": "evaluation_cap", "selected_concerns_resolved": 1},
+    {"scenario": "J", "subcase": "28_days", "configuration": 13, "evaluations": 13, "termination": "evaluation_cap", "selected_concerns_resolved": 0},
+    {"scenario": "J", "subcase": "28_days", "configuration": 37, "evaluations": 37, "termination": "evaluation_cap", "selected_concerns_resolved": 1},
+    {"scenario": "J", "subcase": "28_days", "configuration": 73, "evaluations": 73, "termination": "evaluation_cap", "selected_concerns_resolved": 1},
+    {"scenario": "J", "subcase": "28_days", "configuration": 145, "evaluations": 145, "termination": "evaluation_cap", "selected_concerns_resolved": 1},
+    {"scenario": "K", "subcase": null, "configuration": 13, "evaluations": 13, "termination": "evaluation_cap", "selected_concerns_resolved": 1},
+    {"scenario": "K", "subcase": null, "configuration": 37, "evaluations": 37, "termination": "evaluation_cap", "selected_concerns_resolved": 1},
+    {"scenario": "K", "subcase": null, "configuration": 73, "evaluations": 73, "termination": "evaluation_cap", "selected_concerns_resolved": 2},
+    {"scenario": "K", "subcase": null, "configuration": 145, "evaluations": 129, "termination": "search_space_exhausted", "selected_concerns_resolved": 2}
+  ],
+  "supplementary_determinism": [
+    {"scenario": "C", "configuration": 13, "equal_excluding_elapsed_time_and_sizes": true},
+    {"scenario": "K", "configuration": 37, "equal_excluding_elapsed_time_and_sizes": true}
+  ],
+  "limitations": [
+    "Depth remains two in every primary measurement.",
+    "A selected candidate resolving fewer concerns is not classified as physiologically inferior solely by concern count.",
+    "The artifacts contain full mappings, findings, event counters, conservation, and no-R5/R6 evidence; this manifest is an index, not a duplicate payload."
+  ]
+}

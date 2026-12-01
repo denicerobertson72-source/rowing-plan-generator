@@ -1,6 +1,7 @@
 """R7 R6→R4→R5 integration without any live planner route."""
 from __future__ import annotations
 
+from dataclasses import replace
 from datetime import date, timedelta
 
 from rowing_plan.materialization_v3 import MaterializationContext, materialize_training_days_v3
@@ -8,10 +9,10 @@ from rowing_plan.planning_domain import (
     ComponentAuthority, CurrentTrainingSource, CurrentTrainingState, PhysicalCategory,
     QualityRequirementPriority, RowingQualityFamily, RowingQualityPlan,
     RowingQualityRequirement, TrainingAllocation, TrainingAllocationSegment,
-    TrainingComponentPurpose, TrainingModality,
+    TrainingComponentPurpose, TrainingDayPlanResult, TrainingModality,
 )
 from rowing_plan.training_days import (
-    AuthoritativeComponentFact, DailyTrainingCapacity, generate_training_days_v3,
+    AuthoritativeComponentFact, DailyTrainingCapacity, _apply_recovery_aware_placement, generate_training_days_v3,
     allocation_segment_id,
 )
 
@@ -271,3 +272,44 @@ def test_known_race_familiarization_counts_once_as_technical_rowing():
     rows = _rowing(result)
     assert sum(item.duration_minutes for item in rows) == 80
     assert sum(item.source_lineage_id == "authority:race-familiarization" for item in rows) == 1
+
+
+def test_recovery_candidate_runtime_allows_quality_rowing_relocation_without_r5_or_r6():
+    allocation = _allocation(70, days=2)
+    result = generate_training_days_v3(
+        allocation, _capacity(70, 70), rowing_quality_plans=(_quality_plan(allocation),),
+        materialization_context=_context(),
+        recovery_context={"dated_constraints": {"rest_intent": {"flexible_sessions_per_week": 0}}},
+    )
+    quality = next(item for item in result.components if item.quality_requirement_id)
+    original_day = next(day.date for day in result.days if quality in day.components)
+    target = next(day.date for day in result.days if day.date != original_day)
+    expected_id = f"{quality.component_id}@{target.isoformat()}"
+    eligibility = {item["candidate_id"]: item for item in result.preference_context["recovery_placement"]["candidate_eligibility"]}
+    assert eligibility[expected_id]["eligibility"] == "eligible"
+    assert sum(item.duration_minutes for item in _rowing(result)) == 70
+    assert result.preference_context["recovery_placement"]["search"]["r5_r6_called"] is False
+
+
+def test_recovery_candidate_preserves_unknown_demanding_double_authorization():
+    allocation = _allocation(70, days=3, strength=45)
+    original = generate_training_days_v3(
+        allocation, _capacity(45, 70, 70), rowing_quality_plans=(_quality_plan(allocation),),
+        materialization_context=_context(),
+    )
+    strength_day = next(day.date for day in original.days if any(item.physical_category is PhysicalCategory.STRENGTH for item in day.components))
+    quality = next(item for item in original.components if item.quality_requirement_id)
+    widened = TrainingDayPlanResult(
+        tuple(replace(day, available_minutes=115) for day in original.days),
+        original.diagnostics, original.infeasibilities, original.race_events, original.preference_context,
+    )
+    candidate = _apply_recovery_aware_placement(
+        widened, capacity_by_date={day.date: DailyTrainingCapacity(day.date, 115) for day in widened.days},
+        recovery_context={"dated_constraints": {"demanding_double_authorization": "unknown", "rest_intent": {"flexible_sessions_per_week": 0}}},
+    )
+    findings = {item["candidate_id"]: item for item in candidate.preference_context["recovery_placement"]["candidate_eligibility"]}
+    assert findings[f"{quality.component_id}@{strength_day.isoformat()}"]["eligibility"] == "eligible"
+    finding = next(item for item in candidate.preference_context["recovery_placement"]["matched_findings"]
+                   if item["finding_id"] == "demanding_double_authorization")
+    assert candidate.preference_context["recovery_placement"]["demanding_double_authorization"] == "unknown"
+    assert finding == {"finding_id": "demanding_double_authorization", "classification": "material_unknown", "materiality": "material", "authorization": "unknown", "suitability": "not_established"}

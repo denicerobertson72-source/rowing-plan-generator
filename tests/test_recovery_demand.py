@@ -75,6 +75,8 @@ def test_assessment_protocol_and_materialized_candidate_refinement_preserve_unkn
     assert future["observation_kind"] == "anticipated_prescribed_or_authoritative"
     assert future["materialization_refinement"]["prescribed_work_minutes"] == 12
     assert "anticipated_demand_is_not_completed_training" in future["limitations"]
+    projected = [item for item in records.values() if item["exposure_id"] == "component:future"]
+    assert len(projected) == 1 and projected[0]["physical_duration_minutes"] == 40
     assert context["coverage"]["historical_observation_count"] == 5
     assert context["coverage"]["anticipated_exposure_count"] == 1
 

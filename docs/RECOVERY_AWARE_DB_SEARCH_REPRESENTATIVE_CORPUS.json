@@ -1,0 +1,3083 @@
+{
+  "independent_combination_count": 32,
+  "limitations": [
+    "Scenario I was accepted before expanded per-depth/period instrumentation; its unavailable fields are null rather than inferred.",
+    "Repeated checks and automatic-only B verification are supplementary and not counted as independent corpus combinations."
+  ],
+  "primary_scenarios": [
+    "A",
+    "B",
+    "D",
+    "E",
+    "F",
+    "G",
+    "H",
+    "I"
+  ],
+  "records": [
+    {
+      "affected_allocation_period_ids": [
+        "r3:2026-01-05:2026-01-07"
+      ],
+      "component_identity_conserved": true,
+      "configuration": {
+        "depth": 2,
+        "evaluations": 13,
+        "first_operations": 8,
+        "raw_attempts": 52,
+        "second_operations": 4
+      },
+      "distinct_evaluations": 9,
+      "duplicate_generation_attempts": 5,
+      "elapsed_search_ms": 10.514750000000017,
+      "execution_classification": "explicit_path_and_automatic",
+      "first_operation_evaluations": 4,
+      "hard_ineligible_candidates": 0,
+      "independent_execution": true,
+      "instrumented_bytes": 128751,
+      "maximum_actual_operation_depth": 2,
+      "ordinary_bytes": 127295,
+      "r5_r6_called": false,
+      "raw_generation_attempts": 13,
+      "refreshed_after_path_counter_correction": true,
+      "remaining_material_findings": 2,
+      "scenario": "A",
+      "second_operation_evaluations": 4,
+      "selected_candidate_id": "cmp_679af35feb4dec5deadc6914@2026-01-07",
+      "selected_independently_reachable_automatic": true,
+      "selection_status": "supported_dominance_selection",
+      "source_artifact": "RECOVERY_AWARE_DB_SEARCH_SCENARIO_A.json",
+      "supported_improvements": [
+        "protection:interaction:r3:2026-01-05:2026-01-07:rowing_specific:1:r3:2026-01-05:2026-01-07:strength:1:same_day_combined_training"
+      ],
+      "termination": "search_space_exhausted"
+    },
+    {
+      "affected_allocation_period_ids": [
+        "r3:2026-01-05:2026-01-07"
+      ],
+      "component_identity_conserved": true,
+      "configuration": {
+        "depth": 2,
+        "evaluations": 37,
+        "first_operations": 24,
+        "raw_attempts": 240,
+        "second_operations": 12
+      },
+      "distinct_evaluations": 9,
+      "duplicate_generation_attempts": 5,
+      "elapsed_search_ms": 4.629624999999971,
+      "execution_classification": "explicit_path_and_automatic",
+      "first_operation_evaluations": 4,
+      "hard_ineligible_candidates": 0,
+      "independent_execution": true,
+      "instrumented_bytes": 128755,
+      "maximum_actual_operation_depth": 2,
+      "ordinary_bytes": 127301,
+      "r5_r6_called": false,
+      "raw_generation_attempts": 13,
+      "refreshed_after_path_counter_correction": true,
+      "remaining_material_findings": 2,
+      "scenario": "A",
+      "second_operation_evaluations": 4,
+      "selected_candidate_id": "cmp_679af35feb4dec5deadc6914@2026-01-07",
+      "selected_independently_reachable_automatic": true,
+      "selection_status": "supported_dominance_selection",
+      "source_artifact": "RECOVERY_AWARE_DB_SEARCH_SCENARIO_A.json",
+      "supported_improvements": [
+        "protection:interaction:r3:2026-01-05:2026-01-07:rowing_specific:1:r3:2026-01-05:2026-01-07:strength:1:same_day_combined_training"
+      ],
+      "termination": "search_space_exhausted"
+    },
+    {
+      "affected_allocation_period_ids": [
+        "r3:2026-01-05:2026-01-07"
+      ],
+      "component_identity_conserved": true,
+      "configuration": {
+        "depth": 2,
+        "evaluations": 73,
+        "first_operations": 48,
+        "raw_attempts": 292,
+        "second_operations": 24
+      },
+      "distinct_evaluations": 9,
+      "duplicate_generation_attempts": 5,
+      "elapsed_search_ms": 4.856500000000041,
+      "execution_classification": "explicit_path_and_automatic",
+      "first_operation_evaluations": 4,
+      "hard_ineligible_candidates": 0,
+      "independent_execution": true,
+      "instrumented_bytes": 128755,
+      "maximum_actual_operation_depth": 2,
+      "ordinary_bytes": 127301,
+      "r5_r6_called": false,
+      "raw_generation_attempts": 13,
+      "refreshed_after_path_counter_correction": true,
+      "remaining_material_findings": 2,
+      "scenario": "A",
+      "second_operation_evaluations": 4,
+      "selected_candidate_id": "cmp_679af35feb4dec5deadc6914@2026-01-07",
+      "selected_independently_reachable_automatic": true,
+      "selection_status": "supported_dominance_selection",
+      "source_artifact": "RECOVERY_AWARE_DB_SEARCH_SCENARIO_A.json",
+      "supported_improvements": [
+        "protection:interaction:r3:2026-01-05:2026-01-07:rowing_specific:1:r3:2026-01-05:2026-01-07:strength:1:same_day_combined_training"
+      ],
+      "termination": "search_space_exhausted"
+    },
+    {
+      "affected_allocation_period_ids": [
+        "r3:2026-01-05:2026-01-07"
+      ],
+      "component_identity_conserved": true,
+      "configuration": {
+        "depth": 2,
+        "evaluations": 145,
+        "first_operations": 96,
+        "raw_attempts": 580,
+        "second_operations": 48
+      },
+      "distinct_evaluations": 9,
+      "duplicate_generation_attempts": 5,
+      "elapsed_search_ms": 4.898249999999993,
+      "execution_classification": "explicit_path_and_automatic",
+      "first_operation_evaluations": 4,
+      "hard_ineligible_candidates": 0,
+      "independent_execution": true,
+      "instrumented_bytes": 128757,
+      "maximum_actual_operation_depth": 2,
+      "ordinary_bytes": 127303,
+      "r5_r6_called": false,
+      "raw_generation_attempts": 13,
+      "refreshed_after_path_counter_correction": true,
+      "remaining_material_findings": 2,
+      "scenario": "A",
+      "second_operation_evaluations": 4,
+      "selected_candidate_id": "cmp_679af35feb4dec5deadc6914@2026-01-07",
+      "selected_independently_reachable_automatic": true,
+      "selection_status": "supported_dominance_selection",
+      "source_artifact": "RECOVERY_AWARE_DB_SEARCH_SCENARIO_A.json",
+      "supported_improvements": [
+        "protection:interaction:r3:2026-01-05:2026-01-07:rowing_specific:1:r3:2026-01-05:2026-01-07:strength:1:same_day_combined_training"
+      ],
+      "termination": "search_space_exhausted"
+    },
+    {
+      "affected_allocation_period_ids": [
+        "r3:2026-01-05:2026-01-07"
+      ],
+      "component_identity_conserved": true,
+      "configuration": {
+        "depth": 2,
+        "evaluations": 13,
+        "first_operations": 8,
+        "raw_attempts": 52,
+        "second_operations": 4
+      },
+      "distinct_evaluations": 6,
+      "duplicate_generation_attempts": 3,
+      "elapsed_search_ms": 3.073208999999993,
+      "execution_classification": "automatic_only",
+      "first_operation_evaluations": 3,
+      "hard_ineligible_candidates": 0,
+      "independent_execution": true,
+      "instrumented_bytes": 85604,
+      "maximum_actual_operation_depth": 2,
+      "ordinary_bytes": 84154,
+      "r5_r6_called": false,
+      "raw_generation_attempts": 8,
+      "refreshed_after_path_counter_correction": false,
+      "remaining_material_findings": 3,
+      "scenario": "B",
+      "second_operation_evaluations": 2,
+      "selected_candidate_id": "cmp_679af35feb4dec5deadc6914@2026-01-05|cmp_a30bbc4ede652e0e6113fea5@2026-01-07",
+      "selected_independently_reachable_automatic": true,
+      "selection_status": "supported_dominance_selection",
+      "source_artifact": "RECOVERY_AWARE_DB_SEARCH_SCENARIO_B.json",
+      "supported_improvements": [
+        "recovery:flexible_complete_rest:r3:2026-01-05:2026-01-07",
+        "recovery:planned_complete_rest:r3:2026-01-05:2026-01-07:2026-01-06"
+      ],
+      "termination": "search_space_exhausted"
+    },
+    {
+      "affected_allocation_period_ids": [
+        "r3:2026-01-05:2026-01-07"
+      ],
+      "component_identity_conserved": true,
+      "configuration": {
+        "depth": 2,
+        "evaluations": 37,
+        "first_operations": 24,
+        "raw_attempts": 240,
+        "second_operations": 12
+      },
+      "distinct_evaluations": 6,
+      "duplicate_generation_attempts": 3,
+      "elapsed_search_ms": 2.9256249999999873,
+      "execution_classification": "automatic_only",
+      "first_operation_evaluations": 3,
+      "hard_ineligible_candidates": 0,
+      "independent_execution": true,
+      "instrumented_bytes": 85612,
+      "maximum_actual_operation_depth": 2,
+      "ordinary_bytes": 84160,
+      "r5_r6_called": false,
+      "raw_generation_attempts": 8,
+      "refreshed_after_path_counter_correction": false,
+      "remaining_material_findings": 3,
+      "scenario": "B",
+      "second_operation_evaluations": 2,
+      "selected_candidate_id": "cmp_679af35feb4dec5deadc6914@2026-01-05|cmp_a30bbc4ede652e0e6113fea5@2026-01-07",
+      "selected_independently_reachable_automatic": true,
+      "selection_status": "supported_dominance_selection",
+      "source_artifact": "RECOVERY_AWARE_DB_SEARCH_SCENARIO_B.json",
+      "supported_improvements": [
+        "recovery:flexible_complete_rest:r3:2026-01-05:2026-01-07",
+        "recovery:planned_complete_rest:r3:2026-01-05:2026-01-07:2026-01-06"
+      ],
+      "termination": "search_space_exhausted"
+    },
+    {
+      "affected_allocation_period_ids": [
+        "r3:2026-01-05:2026-01-07"
+      ],
+      "component_identity_conserved": true,
+      "configuration": {
+        "depth": 2,
+        "evaluations": 73,
+        "first_operations": 48,
+        "raw_attempts": 292,
+        "second_operations": 24
+      },
+      "distinct_evaluations": 6,
+      "duplicate_generation_attempts": 3,
+      "elapsed_search_ms": 2.942250000000035,
+      "execution_classification": "automatic_only",
+      "first_operation_evaluations": 3,
+      "hard_ineligible_candidates": 0,
+      "independent_execution": true,
+      "instrumented_bytes": 85610,
+      "maximum_actual_operation_depth": 2,
+      "ordinary_bytes": 84160,
+      "r5_r6_called": false,
+      "raw_generation_attempts": 8,
+      "refreshed_after_path_counter_correction": false,
+      "remaining_material_findings": 3,
+      "scenario": "B",
+      "second_operation_evaluations": 2,
+      "selected_candidate_id": "cmp_679af35feb4dec5deadc6914@2026-01-05|cmp_a30bbc4ede652e0e6113fea5@2026-01-07",
+      "selected_independently_reachable_automatic": true,
+      "selection_status": "supported_dominance_selection",
+      "source_artifact": "RECOVERY_AWARE_DB_SEARCH_SCENARIO_B.json",
+      "supported_improvements": [
+        "recovery:flexible_complete_rest:r3:2026-01-05:2026-01-07",
+        "recovery:planned_complete_rest:r3:2026-01-05:2026-01-07:2026-01-06"
+      ],
+      "termination": "search_space_exhausted"
+    },
+    {
+      "affected_allocation_period_ids": [
+        "r3:2026-01-05:2026-01-07"
+      ],
+      "component_identity_conserved": true,
+      "configuration": {
+        "depth": 2,
+        "evaluations": 145,
+        "first_operations": 96,
+        "raw_attempts": 580,
+        "second_operations": 48
+      },
+      "distinct_evaluations": 6,
+      "duplicate_generation_attempts": 3,
+      "elapsed_search_ms": 2.7792090000000047,
+      "execution_classification": "automatic_only",
+      "first_operation_evaluations": 3,
+      "hard_ineligible_candidates": 0,
+      "independent_execution": true,
+      "instrumented_bytes": 85614,
+      "maximum_actual_operation_depth": 2,
+      "ordinary_bytes": 84162,
+      "r5_r6_called": false,
+      "raw_generation_attempts": 8,
+      "refreshed_after_path_counter_correction": false,
+      "remaining_material_findings": 3,
+      "scenario": "B",
+      "second_operation_evaluations": 2,
+      "selected_candidate_id": "cmp_679af35feb4dec5deadc6914@2026-01-05|cmp_a30bbc4ede652e0e6113fea5@2026-01-07",
+      "selected_independently_reachable_automatic": true,
+      "selection_status": "supported_dominance_selection",
+      "source_artifact": "RECOVERY_AWARE_DB_SEARCH_SCENARIO_B.json",
+      "supported_improvements": [
+        "recovery:flexible_complete_rest:r3:2026-01-05:2026-01-07",
+        "recovery:planned_complete_rest:r3:2026-01-05:2026-01-07:2026-01-06"
+      ],
+      "termination": "search_space_exhausted"
+    },
+    {
+      "affected_allocation_period_ids": [
+        "r3:2026-01-05:2026-01-11"
+      ],
+      "component_identity_conserved": true,
+      "configuration": {
+        "depth": 2,
+        "evaluations": 13,
+        "first_operations": 8,
+        "raw_attempts": 52,
+        "second_operations": 4
+      },
+      "distinct_evaluations": 7,
+      "duplicate_generation_attempts": 1,
+      "elapsed_search_ms": 3.611916999999992,
+      "execution_classification": "explicit_path_and_automatic",
+      "first_operation_evaluations": 6,
+      "hard_ineligible_candidates": 0,
+      "independent_execution": true,
+      "instrumented_bytes": 131892,
+      "maximum_actual_operation_depth": 1,
+      "ordinary_bytes": 130510,
+      "r5_r6_called": false,
+      "raw_generation_attempts": 7,
+      "refreshed_after_path_counter_correction": true,
+      "remaining_material_findings": 1,
+      "scenario": "D",
+      "second_operation_evaluations": 0,
+      "selected_candidate_id": "cmp_ab39242784abf11581c5ced8@2026-01-06",
+      "selected_independently_reachable_automatic": true,
+      "selection_status": "supported_dominance_selection",
+      "source_artifact": "RECOVERY_AWARE_DB_SEARCH_SCENARIO_D.json",
+      "supported_improvements": [
+        "recovery:flexible_complete_rest:r3:2026-01-05:2026-01-11",
+        "recovery:planned_complete_rest:r3:2026-01-05:2026-01-11:2026-01-05"
+      ],
+      "termination": "search_space_exhausted"
+    },
+    {
+      "affected_allocation_period_ids": [
+        "r3:2026-01-05:2026-01-11"
+      ],
+      "component_identity_conserved": true,
+      "configuration": {
+        "depth": 2,
+        "evaluations": 37,
+        "first_operations": 24,
+        "raw_attempts": 240,
+        "second_operations": 12
+      },
+      "distinct_evaluations": 7,
+      "duplicate_generation_attempts": 1,
+      "elapsed_search_ms": 3.1187089999999973,
+      "execution_classification": "explicit_path_and_automatic",
+      "first_operation_evaluations": 6,
+      "hard_ineligible_candidates": 0,
+      "independent_execution": true,
+      "instrumented_bytes": 131900,
+      "maximum_actual_operation_depth": 1,
+      "ordinary_bytes": 130516,
+      "r5_r6_called": false,
+      "raw_generation_attempts": 7,
+      "refreshed_after_path_counter_correction": true,
+      "remaining_material_findings": 1,
+      "scenario": "D",
+      "second_operation_evaluations": 0,
+      "selected_candidate_id": "cmp_ab39242784abf11581c5ced8@2026-01-06",
+      "selected_independently_reachable_automatic": true,
+      "selection_status": "supported_dominance_selection",
+      "source_artifact": "RECOVERY_AWARE_DB_SEARCH_SCENARIO_D.json",
+      "supported_improvements": [
+        "recovery:flexible_complete_rest:r3:2026-01-05:2026-01-11",
+        "recovery:planned_complete_rest:r3:2026-01-05:2026-01-11:2026-01-05"
+      ],
+      "termination": "search_space_exhausted"
+    },
+    {
+      "affected_allocation_period_ids": [
+        "r3:2026-01-05:2026-01-11"
+      ],
+      "component_identity_conserved": true,
+      "configuration": {
+        "depth": 2,
+        "evaluations": 73,
+        "first_operations": 48,
+        "raw_attempts": 292,
+        "second_operations": 24
+      },
+      "distinct_evaluations": 7,
+      "duplicate_generation_attempts": 1,
+      "elapsed_search_ms": 3.5555840000000005,
+      "execution_classification": "explicit_path_and_automatic",
+      "first_operation_evaluations": 6,
+      "hard_ineligible_candidates": 0,
+      "independent_execution": true,
+      "instrumented_bytes": 131900,
+      "maximum_actual_operation_depth": 1,
+      "ordinary_bytes": 130516,
+      "r5_r6_called": false,
+      "raw_generation_attempts": 7,
+      "refreshed_after_path_counter_correction": true,
+      "remaining_material_findings": 1,
+      "scenario": "D",
+      "second_operation_evaluations": 0,
+      "selected_candidate_id": "cmp_ab39242784abf11581c5ced8@2026-01-06",
+      "selected_independently_reachable_automatic": true,
+      "selection_status": "supported_dominance_selection",
+      "source_artifact": "RECOVERY_AWARE_DB_SEARCH_SCENARIO_D.json",
+      "supported_improvements": [
+        "recovery:flexible_complete_rest:r3:2026-01-05:2026-01-11",
+        "recovery:planned_complete_rest:r3:2026-01-05:2026-01-11:2026-01-05"
+      ],
+      "termination": "search_space_exhausted"
+    },
+    {
+      "affected_allocation_period_ids": [
+        "r3:2026-01-05:2026-01-11"
+      ],
+      "component_identity_conserved": true,
+      "configuration": {
+        "depth": 2,
+        "evaluations": 145,
+        "first_operations": 96,
+        "raw_attempts": 580,
+        "second_operations": 48
+      },
+      "distinct_evaluations": 7,
+      "duplicate_generation_attempts": 1,
+      "elapsed_search_ms": 3.150291999999999,
+      "execution_classification": "explicit_path_and_automatic",
+      "first_operation_evaluations": 6,
+      "hard_ineligible_candidates": 0,
+      "independent_execution": true,
+      "instrumented_bytes": 131900,
+      "maximum_actual_operation_depth": 1,
+      "ordinary_bytes": 130518,
+      "r5_r6_called": false,
+      "raw_generation_attempts": 7,
+      "refreshed_after_path_counter_correction": true,
+      "remaining_material_findings": 1,
+      "scenario": "D",
+      "second_operation_evaluations": 0,
+      "selected_candidate_id": "cmp_ab39242784abf11581c5ced8@2026-01-06",
+      "selected_independently_reachable_automatic": true,
+      "selection_status": "supported_dominance_selection",
+      "source_artifact": "RECOVERY_AWARE_DB_SEARCH_SCENARIO_D.json",
+      "supported_improvements": [
+        "recovery:flexible_complete_rest:r3:2026-01-05:2026-01-11",
+        "recovery:planned_complete_rest:r3:2026-01-05:2026-01-11:2026-01-05"
+      ],
+      "termination": "search_space_exhausted"
+    },
+    {
+      "affected_allocation_period_ids": [],
+      "component_identity_conserved": true,
+      "configuration": {
+        "depth": 2,
+        "evaluations": 13,
+        "first_operations": 8,
+        "raw_attempts": 52,
+        "second_operations": 4
+      },
+      "distinct_evaluations": 1,
+      "duplicate_generation_attempts": 0,
+      "elapsed_search_ms": 2.5420830000000008,
+      "execution_classification": "automatic_only",
+      "first_operation_evaluations": 0,
+      "hard_ineligible_candidates": 42,
+      "independent_execution": true,
+      "instrumented_bytes": 57080,
+      "maximum_actual_operation_depth": 0,
+      "ordinary_bytes": 55830,
+      "r5_r6_called": false,
+      "raw_generation_attempts": 42,
+      "refreshed_after_path_counter_correction": false,
+      "remaining_material_findings": 7,
+      "scenario": "E",
+      "second_operation_evaluations": 0,
+      "selected_candidate_id": "original",
+      "selected_independently_reachable_automatic": true,
+      "selection_status": "original_candidate_retained",
+      "source_artifact": "RECOVERY_AWARE_DB_SEARCH_SCENARIO_E.json",
+      "supported_improvements": [],
+      "termination": "search_space_exhausted"
+    },
+    {
+      "affected_allocation_period_ids": [],
+      "component_identity_conserved": true,
+      "configuration": {
+        "depth": 2,
+        "evaluations": 37,
+        "first_operations": 24,
+        "raw_attempts": 240,
+        "second_operations": 12
+      },
+      "distinct_evaluations": 1,
+      "duplicate_generation_attempts": 0,
+      "elapsed_search_ms": 2.4985419999999925,
+      "execution_classification": "automatic_only",
+      "first_operation_evaluations": 0,
+      "hard_ineligible_candidates": 42,
+      "independent_execution": true,
+      "instrumented_bytes": 57086,
+      "maximum_actual_operation_depth": 0,
+      "ordinary_bytes": 55836,
+      "r5_r6_called": false,
+      "raw_generation_attempts": 42,
+      "refreshed_after_path_counter_correction": false,
+      "remaining_material_findings": 7,
+      "scenario": "E",
+      "second_operation_evaluations": 0,
+      "selected_candidate_id": "original",
+      "selected_independently_reachable_automatic": true,
+      "selection_status": "original_candidate_retained",
+      "source_artifact": "RECOVERY_AWARE_DB_SEARCH_SCENARIO_E.json",
+      "supported_improvements": [],
+      "termination": "search_space_exhausted"
+    },
+    {
+      "affected_allocation_period_ids": [],
+      "component_identity_conserved": true,
+      "configuration": {
+        "depth": 2,
+        "evaluations": 73,
+        "first_operations": 48,
+        "raw_attempts": 292,
+        "second_operations": 24
+      },
+      "distinct_evaluations": 1,
+      "duplicate_generation_attempts": 0,
+      "elapsed_search_ms": 2.528792000000002,
+      "execution_classification": "automatic_only",
+      "first_operation_evaluations": 0,
+      "hard_ineligible_candidates": 42,
+      "independent_execution": true,
+      "instrumented_bytes": 57084,
+      "maximum_actual_operation_depth": 0,
+      "ordinary_bytes": 55836,
+      "r5_r6_called": false,
+      "raw_generation_attempts": 42,
+      "refreshed_after_path_counter_correction": false,
+      "remaining_material_findings": 7,
+      "scenario": "E",
+      "second_operation_evaluations": 0,
+      "selected_candidate_id": "original",
+      "selected_independently_reachable_automatic": true,
+      "selection_status": "original_candidate_retained",
+      "source_artifact": "RECOVERY_AWARE_DB_SEARCH_SCENARIO_E.json",
+      "supported_improvements": [],
+      "termination": "search_space_exhausted"
+    },
+    {
+      "affected_allocation_period_ids": [],
+      "component_identity_conserved": true,
+      "configuration": {
+        "depth": 2,
+        "evaluations": 145,
+        "first_operations": 96,
+        "raw_attempts": 580,
+        "second_operations": 48
+      },
+      "distinct_evaluations": 1,
+      "duplicate_generation_attempts": 0,
+      "elapsed_search_ms": 2.5515839999999956,
+      "execution_classification": "automatic_only",
+      "first_operation_evaluations": 0,
+      "hard_ineligible_candidates": 42,
+      "independent_execution": true,
+      "instrumented_bytes": 57088,
+      "maximum_actual_operation_depth": 0,
+      "ordinary_bytes": 55838,
+      "r5_r6_called": false,
+      "raw_generation_attempts": 42,
+      "refreshed_after_path_counter_correction": false,
+      "remaining_material_findings": 7,
+      "scenario": "E",
+      "second_operation_evaluations": 0,
+      "selected_candidate_id": "original",
+      "selected_independently_reachable_automatic": true,
+      "selection_status": "original_candidate_retained",
+      "source_artifact": "RECOVERY_AWARE_DB_SEARCH_SCENARIO_E.json",
+      "supported_improvements": [],
+      "termination": "search_space_exhausted"
+    },
+    {
+      "affected_allocation_period_ids": [
+        "r3:2026-01-05:2026-01-11"
+      ],
+      "component_identity_conserved": true,
+      "configuration": {
+        "depth": 2,
+        "evaluations": 13,
+        "first_operations": 8,
+        "raw_attempts": 52,
+        "second_operations": 4
+      },
+      "distinct_evaluations": 13,
+      "duplicate_generation_attempts": 0,
+      "elapsed_search_ms": 4.752375000000003,
+      "execution_classification": "automatic_only",
+      "first_operation_evaluations": 8,
+      "hard_ineligible_candidates": 6,
+      "independent_execution": true,
+      "instrumented_bytes": 207697,
+      "maximum_actual_operation_depth": 2,
+      "ordinary_bytes": 206237,
+      "r5_r6_called": false,
+      "raw_generation_attempts": 18,
+      "refreshed_after_path_counter_correction": false,
+      "remaining_material_findings": 2,
+      "scenario": "F",
+      "second_operation_evaluations": 4,
+      "selected_candidate_id": "original",
+      "selected_independently_reachable_automatic": true,
+      "selection_status": "original_candidate_retained",
+      "source_artifact": "RECOVERY_AWARE_DB_SEARCH_SCENARIO_F.json",
+      "supported_improvements": [],
+      "termination": "evaluation_cap"
+    },
+    {
+      "affected_allocation_period_ids": [
+        "r3:2026-01-05:2026-01-11"
+      ],
+      "component_identity_conserved": true,
+      "configuration": {
+        "depth": 2,
+        "evaluations": 37,
+        "first_operations": 24,
+        "raw_attempts": 240,
+        "second_operations": 12
+      },
+      "distinct_evaluations": 37,
+      "duplicate_generation_attempts": 0,
+      "elapsed_search_ms": 22.702625000000033,
+      "execution_classification": "automatic_only",
+      "first_operation_evaluations": 20,
+      "hard_ineligible_candidates": 17,
+      "independent_execution": true,
+      "instrumented_bytes": 568235,
+      "maximum_actual_operation_depth": 2,
+      "ordinary_bytes": 566761,
+      "r5_r6_called": false,
+      "raw_generation_attempts": 53,
+      "refreshed_after_path_counter_correction": false,
+      "remaining_material_findings": 2,
+      "scenario": "F",
+      "second_operation_evaluations": 16,
+      "selected_candidate_id": "original",
+      "selected_independently_reachable_automatic": true,
+      "selection_status": "original_candidate_retained",
+      "source_artifact": "RECOVERY_AWARE_DB_SEARCH_SCENARIO_F.json",
+      "supported_improvements": [],
+      "termination": "evaluation_cap"
+    },
+    {
+      "affected_allocation_period_ids": [
+        "r3:2026-01-05:2026-01-11"
+      ],
+      "component_identity_conserved": true,
+      "configuration": {
+        "depth": 2,
+        "evaluations": 73,
+        "first_operations": 48,
+        "raw_attempts": 292,
+        "second_operations": 24
+      },
+      "distinct_evaluations": 73,
+      "duplicate_generation_attempts": 0,
+      "elapsed_search_ms": 79.04554200000003,
+      "execution_classification": "automatic_only",
+      "first_operation_evaluations": 20,
+      "hard_ineligible_candidates": 33,
+      "independent_execution": true,
+      "instrumented_bytes": 1117026,
+      "maximum_actual_operation_depth": 2,
+      "ordinary_bytes": 1115550,
+      "r5_r6_called": false,
+      "raw_generation_attempts": 105,
+      "refreshed_after_path_counter_correction": false,
+      "remaining_material_findings": 2,
+      "scenario": "F",
+      "second_operation_evaluations": 52,
+      "selected_candidate_id": "original",
+      "selected_independently_reachable_automatic": true,
+      "selection_status": "original_candidate_retained",
+      "source_artifact": "RECOVERY_AWARE_DB_SEARCH_SCENARIO_F.json",
+      "supported_improvements": [],
+      "termination": "evaluation_cap"
+    },
+    {
+      "affected_allocation_period_ids": [
+        "r3:2026-01-05:2026-01-11"
+      ],
+      "component_identity_conserved": true,
+      "configuration": {
+        "depth": 2,
+        "evaluations": 145,
+        "first_operations": 96,
+        "raw_attempts": 580,
+        "second_operations": 48
+      },
+      "distinct_evaluations": 145,
+      "duplicate_generation_attempts": 24,
+      "elapsed_search_ms": 266.44887499999993,
+      "execution_classification": "automatic_only",
+      "first_operation_evaluations": 20,
+      "hard_ineligible_candidates": 71,
+      "independent_execution": true,
+      "instrumented_bytes": 2218103,
+      "maximum_actual_operation_depth": 2,
+      "ordinary_bytes": 2216613,
+      "r5_r6_called": false,
+      "raw_generation_attempts": 239,
+      "refreshed_after_path_counter_correction": false,
+      "remaining_material_findings": 2,
+      "scenario": "F",
+      "second_operation_evaluations": 124,
+      "selected_candidate_id": "original",
+      "selected_independently_reachable_automatic": true,
+      "selection_status": "original_candidate_retained",
+      "source_artifact": "RECOVERY_AWARE_DB_SEARCH_SCENARIO_F.json",
+      "supported_improvements": [],
+      "termination": "evaluation_cap"
+    },
+    {
+      "affected_allocation_period_ids": [
+        "r3:2026-01-05:2026-01-07"
+      ],
+      "component_identity_conserved": true,
+      "configuration": {
+        "depth": 2,
+        "evaluations": 13,
+        "first_operations": 8,
+        "raw_attempts": 52,
+        "second_operations": 4
+      },
+      "distinct_evaluations": 9,
+      "duplicate_generation_attempts": 5,
+      "elapsed_search_ms": 6.883083000000012,
+      "execution_classification": "explicit_path_and_automatic",
+      "first_operation_evaluations": 4,
+      "hard_ineligible_candidates": 0,
+      "independent_execution": true,
+      "instrumented_bytes": 165516,
+      "maximum_actual_operation_depth": 2,
+      "ordinary_bytes": 164062,
+      "r5_r6_called": false,
+      "raw_generation_attempts": 13,
+      "refreshed_after_path_counter_correction": true,
+      "remaining_material_findings": 10,
+      "scenario": "G",
+      "second_operation_evaluations": 4,
+      "selected_candidate_id": "original",
+      "selected_independently_reachable_automatic": true,
+      "selection_status": "original_candidate_retained",
+      "source_artifact": "RECOVERY_AWARE_DB_SEARCH_SCENARIO_G.json",
+      "supported_improvements": [],
+      "termination": "search_space_exhausted"
+    },
+    {
+      "affected_allocation_period_ids": [
+        "r3:2026-01-05:2026-01-07"
+      ],
+      "component_identity_conserved": true,
+      "configuration": {
+        "depth": 2,
+        "evaluations": 37,
+        "first_operations": 24,
+        "raw_attempts": 240,
+        "second_operations": 12
+      },
+      "distinct_evaluations": 9,
+      "duplicate_generation_attempts": 5,
+      "elapsed_search_ms": 6.923208000000014,
+      "execution_classification": "explicit_path_and_automatic",
+      "first_operation_evaluations": 4,
+      "hard_ineligible_candidates": 0,
+      "independent_execution": true,
+      "instrumented_bytes": 165522,
+      "maximum_actual_operation_depth": 2,
+      "ordinary_bytes": 164068,
+      "r5_r6_called": false,
+      "raw_generation_attempts": 13,
+      "refreshed_after_path_counter_correction": true,
+      "remaining_material_findings": 10,
+      "scenario": "G",
+      "second_operation_evaluations": 4,
+      "selected_candidate_id": "original",
+      "selected_independently_reachable_automatic": true,
+      "selection_status": "original_candidate_retained",
+      "source_artifact": "RECOVERY_AWARE_DB_SEARCH_SCENARIO_G.json",
+      "supported_improvements": [],
+      "termination": "search_space_exhausted"
+    },
+    {
+      "affected_allocation_period_ids": [
+        "r3:2026-01-05:2026-01-07"
+      ],
+      "component_identity_conserved": true,
+      "configuration": {
+        "depth": 2,
+        "evaluations": 73,
+        "first_operations": 48,
+        "raw_attempts": 292,
+        "second_operations": 24
+      },
+      "distinct_evaluations": 9,
+      "duplicate_generation_attempts": 5,
+      "elapsed_search_ms": 6.3903339999999975,
+      "execution_classification": "explicit_path_and_automatic",
+      "first_operation_evaluations": 4,
+      "hard_ineligible_candidates": 0,
+      "independent_execution": true,
+      "instrumented_bytes": 165524,
+      "maximum_actual_operation_depth": 2,
+      "ordinary_bytes": 164068,
+      "r5_r6_called": false,
+      "raw_generation_attempts": 13,
+      "refreshed_after_path_counter_correction": true,
+      "remaining_material_findings": 10,
+      "scenario": "G",
+      "second_operation_evaluations": 4,
+      "selected_candidate_id": "original",
+      "selected_independently_reachable_automatic": true,
+      "selection_status": "original_candidate_retained",
+      "source_artifact": "RECOVERY_AWARE_DB_SEARCH_SCENARIO_G.json",
+      "supported_improvements": [],
+      "termination": "search_space_exhausted"
+    },
+    {
+      "affected_allocation_period_ids": [
+        "r3:2026-01-05:2026-01-07"
+      ],
+      "component_identity_conserved": true,
+      "configuration": {
+        "depth": 2,
+        "evaluations": 145,
+        "first_operations": 96,
+        "raw_attempts": 580,
+        "second_operations": 48
+      },
+      "distinct_evaluations": 9,
+      "duplicate_generation_attempts": 5,
+      "elapsed_search_ms": 6.823458999999977,
+      "execution_classification": "explicit_path_and_automatic",
+      "first_operation_evaluations": 4,
+      "hard_ineligible_candidates": 0,
+      "independent_execution": true,
+      "instrumented_bytes": 165524,
+      "maximum_actual_operation_depth": 2,
+      "ordinary_bytes": 164070,
+      "r5_r6_called": false,
+      "raw_generation_attempts": 13,
+      "refreshed_after_path_counter_correction": true,
+      "remaining_material_findings": 10,
+      "scenario": "G",
+      "second_operation_evaluations": 4,
+      "selected_candidate_id": "original",
+      "selected_independently_reachable_automatic": true,
+      "selection_status": "original_candidate_retained",
+      "source_artifact": "RECOVERY_AWARE_DB_SEARCH_SCENARIO_G.json",
+      "supported_improvements": [],
+      "termination": "search_space_exhausted"
+    },
+    {
+      "affected_allocation_period_ids": [
+        "r3:2026-01-05:2026-01-07"
+      ],
+      "component_identity_conserved": true,
+      "configuration": {
+        "depth": 2,
+        "evaluations": 13,
+        "first_operations": 8,
+        "raw_attempts": 52,
+        "second_operations": 4
+      },
+      "distinct_evaluations": 9,
+      "duplicate_generation_attempts": 5,
+      "elapsed_search_ms": 9.509250000000025,
+      "execution_classification": "explicit_path_and_automatic",
+      "first_operation_evaluations": 4,
+      "hard_ineligible_candidates": 0,
+      "independent_execution": true,
+      "instrumented_bytes": 123029,
+      "maximum_actual_operation_depth": 2,
+      "ordinary_bytes": 121575,
+      "r5_r6_called": false,
+      "raw_generation_attempts": 13,
+      "refreshed_after_path_counter_correction": true,
+      "remaining_material_findings": 3,
+      "scenario": "H",
+      "second_operation_evaluations": 4,
+      "selected_candidate_id": "cmp_679af35feb4dec5deadc6914@2026-01-05|cmp_a30bbc4ede652e0e6113fea5@2026-01-07",
+      "selected_independently_reachable_automatic": true,
+      "selection_status": "supported_dominance_selection",
+      "source_artifact": "RECOVERY_AWARE_DB_SEARCH_SCENARIO_H.json",
+      "supported_improvements": [
+        "recovery:flexible_complete_rest:r3:2026-01-05:2026-01-07",
+        "recovery:planned_complete_rest:r3:2026-01-05:2026-01-07:2026-01-06"
+      ],
+      "termination": "search_space_exhausted"
+    },
+    {
+      "affected_allocation_period_ids": [
+        "r3:2026-01-05:2026-01-07"
+      ],
+      "component_identity_conserved": true,
+      "configuration": {
+        "depth": 2,
+        "evaluations": 37,
+        "first_operations": 24,
+        "raw_attempts": 240,
+        "second_operations": 12
+      },
+      "distinct_evaluations": 9,
+      "duplicate_generation_attempts": 5,
+      "elapsed_search_ms": 4.689999999999972,
+      "execution_classification": "explicit_path_and_automatic",
+      "first_operation_evaluations": 4,
+      "hard_ineligible_candidates": 0,
+      "independent_execution": true,
+      "instrumented_bytes": 123035,
+      "maximum_actual_operation_depth": 2,
+      "ordinary_bytes": 121581,
+      "r5_r6_called": false,
+      "raw_generation_attempts": 13,
+      "refreshed_after_path_counter_correction": true,
+      "remaining_material_findings": 3,
+      "scenario": "H",
+      "second_operation_evaluations": 4,
+      "selected_candidate_id": "cmp_679af35feb4dec5deadc6914@2026-01-05|cmp_a30bbc4ede652e0e6113fea5@2026-01-07",
+      "selected_independently_reachable_automatic": true,
+      "selection_status": "supported_dominance_selection",
+      "source_artifact": "RECOVERY_AWARE_DB_SEARCH_SCENARIO_H.json",
+      "supported_improvements": [
+        "recovery:flexible_complete_rest:r3:2026-01-05:2026-01-07",
+        "recovery:planned_complete_rest:r3:2026-01-05:2026-01-07:2026-01-06"
+      ],
+      "termination": "search_space_exhausted"
+    },
+    {
+      "affected_allocation_period_ids": [
+        "r3:2026-01-05:2026-01-07"
+      ],
+      "component_identity_conserved": true,
+      "configuration": {
+        "depth": 2,
+        "evaluations": 73,
+        "first_operations": 48,
+        "raw_attempts": 292,
+        "second_operations": 24
+      },
+      "distinct_evaluations": 9,
+      "duplicate_generation_attempts": 5,
+      "elapsed_search_ms": 4.770041000000003,
+      "execution_classification": "explicit_path_and_automatic",
+      "first_operation_evaluations": 4,
+      "hard_ineligible_candidates": 0,
+      "independent_execution": true,
+      "instrumented_bytes": 123035,
+      "maximum_actual_operation_depth": 2,
+      "ordinary_bytes": 121581,
+      "r5_r6_called": false,
+      "raw_generation_attempts": 13,
+      "refreshed_after_path_counter_correction": true,
+      "remaining_material_findings": 3,
+      "scenario": "H",
+      "second_operation_evaluations": 4,
+      "selected_candidate_id": "cmp_679af35feb4dec5deadc6914@2026-01-05|cmp_a30bbc4ede652e0e6113fea5@2026-01-07",
+      "selected_independently_reachable_automatic": true,
+      "selection_status": "supported_dominance_selection",
+      "source_artifact": "RECOVERY_AWARE_DB_SEARCH_SCENARIO_H.json",
+      "supported_improvements": [
+        "recovery:flexible_complete_rest:r3:2026-01-05:2026-01-07",
+        "recovery:planned_complete_rest:r3:2026-01-05:2026-01-07:2026-01-06"
+      ],
+      "termination": "search_space_exhausted"
+    },
+    {
+      "affected_allocation_period_ids": [
+        "r3:2026-01-05:2026-01-07"
+      ],
+      "component_identity_conserved": true,
+      "configuration": {
+        "depth": 2,
+        "evaluations": 145,
+        "first_operations": 96,
+        "raw_attempts": 580,
+        "second_operations": 48
+      },
+      "distinct_evaluations": 9,
+      "duplicate_generation_attempts": 5,
+      "elapsed_search_ms": 4.690874999999983,
+      "execution_classification": "explicit_path_and_automatic",
+      "first_operation_evaluations": 4,
+      "hard_ineligible_candidates": 0,
+      "independent_execution": true,
+      "instrumented_bytes": 123037,
+      "maximum_actual_operation_depth": 2,
+      "ordinary_bytes": 121583,
+      "r5_r6_called": false,
+      "raw_generation_attempts": 13,
+      "refreshed_after_path_counter_correction": true,
+      "remaining_material_findings": 3,
+      "scenario": "H",
+      "second_operation_evaluations": 4,
+      "selected_candidate_id": "cmp_679af35feb4dec5deadc6914@2026-01-05|cmp_a30bbc4ede652e0e6113fea5@2026-01-07",
+      "selected_independently_reachable_automatic": true,
+      "selection_status": "supported_dominance_selection",
+      "source_artifact": "RECOVERY_AWARE_DB_SEARCH_SCENARIO_H.json",
+      "supported_improvements": [
+        "recovery:flexible_complete_rest:r3:2026-01-05:2026-01-07",
+        "recovery:planned_complete_rest:r3:2026-01-05:2026-01-07:2026-01-06"
+      ],
+      "termination": "search_space_exhausted"
+    },
+    {
+      "affected_allocation_period_ids": null,
+      "component_identity_conserved": null,
+      "configuration": {
+        "depth": 2,
+        "evaluations": 13,
+        "first_operations": 8,
+        "raw_attempts": 52,
+        "second_operations": 4
+      },
+      "distinct_evaluations": 4,
+      "duplicate_generation_attempts": 1,
+      "elapsed_search_ms": null,
+      "execution_classification": "automatic_only_preexpanded_control",
+      "first_operation_evaluations": null,
+      "hard_ineligible_candidates": 0,
+      "independent_execution": true,
+      "instrumented_bytes": 37402,
+      "maximum_actual_operation_depth": null,
+      "ordinary_bytes": 35950,
+      "r5_r6_called": false,
+      "raw_generation_attempts": 4,
+      "refreshed_after_path_counter_correction": false,
+      "remaining_material_findings": null,
+      "scenario": "I",
+      "second_operation_evaluations": null,
+      "selected_candidate_id": "original",
+      "selected_independently_reachable_automatic": true,
+      "selection_status": "original_candidate_retained",
+      "source_artifact": "RECOVERY_AWARE_DB_SEARCH_BENCHMARK_CONTROL.json",
+      "supported_improvements": null,
+      "termination": "search_space_exhausted"
+    },
+    {
+      "affected_allocation_period_ids": null,
+      "component_identity_conserved": null,
+      "configuration": {
+        "depth": 2,
+        "evaluations": 37,
+        "first_operations": 24,
+        "raw_attempts": 240,
+        "second_operations": 12
+      },
+      "distinct_evaluations": 4,
+      "duplicate_generation_attempts": 1,
+      "elapsed_search_ms": null,
+      "execution_classification": "automatic_only_preexpanded_control",
+      "first_operation_evaluations": null,
+      "hard_ineligible_candidates": 0,
+      "independent_execution": true,
+      "instrumented_bytes": 37408,
+      "maximum_actual_operation_depth": null,
+      "ordinary_bytes": 35956,
+      "r5_r6_called": false,
+      "raw_generation_attempts": 4,
+      "refreshed_after_path_counter_correction": false,
+      "remaining_material_findings": null,
+      "scenario": "I",
+      "second_operation_evaluations": null,
+      "selected_candidate_id": "original",
+      "selected_independently_reachable_automatic": true,
+      "selection_status": "original_candidate_retained",
+      "source_artifact": "RECOVERY_AWARE_DB_SEARCH_BENCHMARK_CONTROL.json",
+      "supported_improvements": null,
+      "termination": "search_space_exhausted"
+    },
+    {
+      "affected_allocation_period_ids": null,
+      "component_identity_conserved": null,
+      "configuration": {
+        "depth": 2,
+        "evaluations": 73,
+        "first_operations": 48,
+        "raw_attempts": 292,
+        "second_operations": 24
+      },
+      "distinct_evaluations": 4,
+      "duplicate_generation_attempts": 1,
+      "elapsed_search_ms": null,
+      "execution_classification": "automatic_only_preexpanded_control",
+      "first_operation_evaluations": null,
+      "hard_ineligible_candidates": 0,
+      "independent_execution": true,
+      "instrumented_bytes": 37408,
+      "maximum_actual_operation_depth": null,
+      "ordinary_bytes": 35956,
+      "r5_r6_called": false,
+      "raw_generation_attempts": 4,
+      "refreshed_after_path_counter_correction": false,
+      "remaining_material_findings": null,
+      "scenario": "I",
+      "second_operation_evaluations": null,
+      "selected_candidate_id": "original",
+      "selected_independently_reachable_automatic": true,
+      "selection_status": "original_candidate_retained",
+      "source_artifact": "RECOVERY_AWARE_DB_SEARCH_BENCHMARK_CONTROL.json",
+      "supported_improvements": null,
+      "termination": "search_space_exhausted"
+    },
+    {
+      "affected_allocation_period_ids": null,
+      "component_identity_conserved": null,
+      "configuration": {
+        "depth": 2,
+        "evaluations": 145,
+        "first_operations": 96,
+        "raw_attempts": 580,
+        "second_operations": 48
+      },
+      "distinct_evaluations": 4,
+      "duplicate_generation_attempts": 1,
+      "elapsed_search_ms": null,
+      "execution_classification": "automatic_only_preexpanded_control",
+      "first_operation_evaluations": null,
+      "hard_ineligible_candidates": 0,
+      "independent_execution": true,
+      "instrumented_bytes": 37410,
+      "maximum_actual_operation_depth": null,
+      "ordinary_bytes": 35958,
+      "r5_r6_called": false,
+      "raw_generation_attempts": 4,
+      "refreshed_after_path_counter_correction": false,
+      "remaining_material_findings": null,
+      "scenario": "I",
+      "second_operation_evaluations": null,
+      "selected_candidate_id": "original",
+      "selected_independently_reachable_automatic": true,
+      "selection_status": "original_candidate_retained",
+      "source_artifact": "RECOVERY_AWARE_DB_SEARCH_BENCHMARK_CONTROL.json",
+      "supported_improvements": null,
+      "termination": "search_space_exhausted"
+    }
+  ],
+  "supplementary_measurements": [
+    {
+      "kind": "automatic_discovery_verification",
+      "records": [
+        {
+          "authority_evidence": {
+            "cmp_679af35feb4dec5deadc6914@2026-01-05": {
+              "active_physical_minutes_complete": {
+                "2026-01-05": true,
+                "2026-01-06": true,
+                "2026-01-07": true
+              },
+              "fixed_commitment_exposure_ids": [],
+              "historical_uncompleted_audit_ids": [],
+              "unknown_duration_physical_dates": []
+            },
+            "cmp_679af35feb4dec5deadc6914@2026-01-05|cmp_a30bbc4ede652e0e6113fea5@2026-01-06": {
+              "active_physical_minutes_complete": {
+                "2026-01-05": true,
+                "2026-01-06": true,
+                "2026-01-07": true
+              },
+              "fixed_commitment_exposure_ids": [],
+              "historical_uncompleted_audit_ids": [],
+              "unknown_duration_physical_dates": []
+            },
+            "cmp_679af35feb4dec5deadc6914@2026-01-05|cmp_a30bbc4ede652e0e6113fea5@2026-01-07": {
+              "active_physical_minutes_complete": {
+                "2026-01-05": true,
+                "2026-01-06": true,
+                "2026-01-07": true
+              },
+              "fixed_commitment_exposure_ids": [],
+              "historical_uncompleted_audit_ids": [],
+              "unknown_duration_physical_dates": []
+            },
+            "cmp_a30bbc4ede652e0e6113fea5@2026-01-06": {
+              "active_physical_minutes_complete": {
+                "2026-01-05": true,
+                "2026-01-06": true,
+                "2026-01-07": true
+              },
+              "fixed_commitment_exposure_ids": [],
+              "historical_uncompleted_audit_ids": [],
+              "unknown_duration_physical_dates": []
+            },
+            "cmp_a30bbc4ede652e0e6113fea5@2026-01-07": {
+              "active_physical_minutes_complete": {
+                "2026-01-05": true,
+                "2026-01-06": true,
+                "2026-01-07": true
+              },
+              "fixed_commitment_exposure_ids": [],
+              "historical_uncompleted_audit_ids": [],
+              "unknown_duration_physical_dates": []
+            },
+            "original": {
+              "active_physical_minutes_complete": {
+                "2026-01-05": true,
+                "2026-01-06": true,
+                "2026-01-07": true
+              },
+              "fixed_commitment_exposure_ids": [],
+              "historical_uncompleted_audit_ids": [],
+              "unknown_duration_physical_dates": []
+            }
+          },
+          "candidate_comparisons": {
+            "cmp_679af35feb4dec5deadc6914@2026-01-05": {
+              "incomparable": [],
+              "limitations": [
+                "no_universal_evidence_state_ordering",
+                "bounded_candidate_set_not_global_optimum"
+              ],
+              "material_unknowns": [],
+              "supported_disadvantages": [],
+              "supported_dominance": false,
+              "supported_improvements": [
+                "recovery:flexible_complete_rest:r3:2026-01-05:2026-01-07",
+                "recovery:planned_complete_rest:r3:2026-01-05:2026-01-07:2026-01-06"
+              ],
+              "unmatched_material": [
+                "protection:interaction:r3:2026-01-05:2026-01-07:rowing_specific:1:r3:2026-01-05:2026-01-07:strength:1:same_day_combined_training"
+              ]
+            },
+            "cmp_679af35feb4dec5deadc6914@2026-01-05|cmp_a30bbc4ede652e0e6113fea5@2026-01-06": {
+              "incomparable": [],
+              "limitations": [
+                "no_universal_evidence_state_ordering",
+                "bounded_candidate_set_not_global_optimum"
+              ],
+              "material_unknowns": [],
+              "supported_disadvantages": [],
+              "supported_dominance": false,
+              "supported_improvements": [],
+              "unmatched_material": []
+            },
+            "cmp_679af35feb4dec5deadc6914@2026-01-05|cmp_a30bbc4ede652e0e6113fea5@2026-01-07": {
+              "incomparable": [],
+              "limitations": [
+                "no_universal_evidence_state_ordering",
+                "bounded_candidate_set_not_global_optimum"
+              ],
+              "material_unknowns": [],
+              "supported_disadvantages": [],
+              "supported_dominance": true,
+              "supported_improvements": [
+                "recovery:flexible_complete_rest:r3:2026-01-05:2026-01-07",
+                "recovery:planned_complete_rest:r3:2026-01-05:2026-01-07:2026-01-06"
+              ],
+              "unmatched_material": []
+            },
+            "cmp_a30bbc4ede652e0e6113fea5@2026-01-06": {
+              "incomparable": [],
+              "limitations": [
+                "no_universal_evidence_state_ordering",
+                "bounded_candidate_set_not_global_optimum"
+              ],
+              "material_unknowns": [],
+              "supported_disadvantages": [],
+              "supported_dominance": false,
+              "supported_improvements": [],
+              "unmatched_material": [
+                "protection:interaction:r3:2026-01-05:2026-01-07:rowing_specific:1:r3:2026-01-05:2026-01-07:strength:1:same_day_combined_training"
+              ]
+            },
+            "cmp_a30bbc4ede652e0e6113fea5@2026-01-07": {
+              "incomparable": [],
+              "limitations": [
+                "no_universal_evidence_state_ordering",
+                "bounded_candidate_set_not_global_optimum"
+              ],
+              "material_unknowns": [],
+              "supported_disadvantages": [],
+              "supported_dominance": false,
+              "supported_improvements": [],
+              "unmatched_material": []
+            }
+          },
+          "candidate_path_observations": [],
+          "comparison": {
+            "incomparable": [],
+            "limitations": [
+              "no_universal_evidence_state_ordering",
+              "bounded_candidate_set_not_global_optimum"
+            ],
+            "material_unknowns": [],
+            "supported_disadvantages": [],
+            "supported_dominance": true,
+            "supported_improvements": [
+              "recovery:flexible_complete_rest:r3:2026-01-05:2026-01-07",
+              "recovery:planned_complete_rest:r3:2026-01-05:2026-01-07:2026-01-06"
+            ],
+            "unmatched_material": []
+          },
+          "complete_rest_capacity_proof": {
+            "candidate_id": "cmp_679af35feb4dec5deadc6914@2026-01-05|cmp_a30bbc4ede652e0e6113fea5@2026-01-07",
+            "periods": [
+              {
+                "accounting_basis": "generated_workload_vs_effective_daily_capacity",
+                "additional_flexible_rest_required": 0,
+                "aggregate_capacity_before_additional_rest_minutes": 195,
+                "allocation_period_id": "r3:2026-01-05:2026-01-07",
+                "authorized_generated_workload_minutes": 65,
+                "candidate_id": "cmp_679af35feb4dec5deadc6914@2026-01-05|cmp_a30bbc4ede652e0e6113fea5@2026-01-07",
+                "classification": "supported_rest_preference_satisfied",
+                "eligible_rest_dates": [
+                  "2026-01-05",
+                  "2026-01-06",
+                  "2026-01-07"
+                ],
+                "evidence_complete": true,
+                "excluded_rest_dates": [],
+                "fixed_complete_rest_dates": [],
+                "limitations": [
+                  "empty_history_does_not_establish_actual_rest",
+                  "flexible_preference_is_not_hard_eligibility"
+                ],
+                "optimistic_capacity_loss_minutes": 0,
+                "optimistic_reserved_rest_dates": [],
+                "proven_shortfall_minutes": 0,
+                "rationale": "optimistic_bound_is_not_calendar_selection_or_recovery_feasibility",
+                "remaining_capacity_upper_bound_minutes": 195
+              }
+            ]
+          },
+          "config": {
+            "depth": 2,
+            "evaluations": 13,
+            "first_operations": 8,
+            "raw_attempts": 52,
+            "second_operations": 4
+          },
+          "conservation": {
+            "allocation_segments_original": [
+              "r3:2026-01-05:2026-01-07",
+              "r3:2026-01-05:2026-01-07"
+            ],
+            "allocation_segments_selected": [
+              "r3:2026-01-05:2026-01-07",
+              "r3:2026-01-05:2026-01-07"
+            ],
+            "component_identity_conserved": true,
+            "physical_minutes_original": 65,
+            "physical_minutes_selected": 65
+          },
+          "execution_classification": "automatic_only",
+          "fixture": "depth_two_rest_and_primary_easy_resolution",
+          "hard_ineligible_representative_reasons": {},
+          "instrumented_bytes": 85450,
+          "matched_selected_findings": [
+            {
+              "affected_dates": [
+                "2026-01-05",
+                "2026-01-07"
+              ],
+              "applicability": "applicable",
+              "component_lineage": [],
+              "consideration": "flexible_complete_rest_preference",
+              "evidence_status": "supported_favorable",
+              "finding_id": "recovery:flexible_complete_rest:r3:2026-01-05:2026-01-07",
+              "materiality": "contextual",
+              "provenance": [
+                "complete_rest_period_accounting",
+                "recovery_intent"
+              ],
+              "rationale": [
+                "calendar_level_opportunity_not_physiological_feasibility",
+                "supported_flexible_rest_preference_satisfied"
+              ],
+              "relationship": "allocation_period_complete_rest"
+            },
+            {
+              "affected_dates": [
+                "2026-01-06"
+              ],
+              "applicability": "applicable",
+              "component_lineage": [],
+              "consideration": "supported_planned_complete_rest_opportunity",
+              "evidence_status": "supported_favorable",
+              "finding_id": "recovery:planned_complete_rest:r3:2026-01-05:2026-01-07:2026-01-06",
+              "materiality": "contextual",
+              "provenance": [
+                "complete_rest_period_accounting",
+                "dated_constraints"
+              ],
+              "rationale": [
+                "planned_date_supported_in_this_candidate",
+                "planned_opportunity_is_not_physiological_feasibility"
+              ],
+              "relationship": "planned_complete_rest_opportunity"
+            }
+          ],
+          "moved_component_id": "cmp_679af35feb4dec5deadc6914",
+          "ordinary_bytes": 83998,
+          "ordinary_output_has_benchmark_measurement": false,
+          "original_candidate_id": "original",
+          "original_component_dates": [
+            [
+              "cmp_679af35feb4dec5deadc6914",
+              "r3:2026-01-05:2026-01-07:strength:1",
+              "2026-01-06"
+            ],
+            [
+              "cmp_a30bbc4ede652e0e6113fea5",
+              "r3:2026-01-05:2026-01-07:rowing_specific:1",
+              "2026-01-05"
+            ]
+          ],
+          "original_concerns": [
+            {
+              "affected_dates": [
+                "2026-01-05",
+                "2026-01-07"
+              ],
+              "applicability": "applicable",
+              "component_lineage": [],
+              "consideration": "flexible_complete_rest_preference",
+              "evidence_status": "supported_concern",
+              "finding_id": "recovery:flexible_complete_rest:r3:2026-01-05:2026-01-07",
+              "materiality": "contextual",
+              "provenance": [
+                "complete_rest_period_accounting",
+                "recovery_intent"
+              ],
+              "rationale": [
+                "flexible_preference_is_not_hard_eligibility",
+                "supported_flexible_rest_preference_unsatisfied"
+              ],
+              "relationship": "allocation_period_complete_rest"
+            },
+            {
+              "affected_dates": [
+                "2026-01-06"
+              ],
+              "applicability": "applicable",
+              "component_lineage": [],
+              "consideration": "supported_planned_complete_rest_opportunity",
+              "evidence_status": "supported_concern",
+              "finding_id": "recovery:planned_complete_rest:r3:2026-01-05:2026-01-07:2026-01-06",
+              "materiality": "contextual",
+              "provenance": [
+                "complete_rest_period_accounting",
+                "dated_constraints"
+              ],
+              "rationale": [
+                "planned_date_not_complete_rest_in_this_candidate",
+                "planned_opportunity_is_not_physiological_feasibility"
+              ],
+              "relationship": "planned_complete_rest_opportunity"
+            }
+          ],
+          "r5_r6_called": false,
+          "remaining_material_findings": [
+            {
+              "affected_dates": [
+                "2026-01-07"
+              ],
+              "applicability": "applicable",
+              "component_lineage": [
+                "r3:2026-01-05:2026-01-07:rowing_specific:1"
+              ],
+              "consideration": "primary_easy_endurance_requires_contextual_protection",
+              "evidence_status": "not_evaluated",
+              "finding_id": "component:r3:2026-01-05:2026-01-07:rowing_specific:1:developmental_protection",
+              "materiality": "material",
+              "provenance": [
+                "r4_component"
+              ],
+              "rationale": [
+                "date_recomputed_from_candidate",
+                "generated_role_not_invented",
+                "role_identification_is_not_placement_suitability"
+              ],
+              "relationship": "component_placement"
+            },
+            {
+              "affected_dates": [
+                "2026-01-07"
+              ],
+              "applicability": "applicable",
+              "component_lineage": [
+                "r3:2026-01-05:2026-01-07:rowing_specific:1"
+              ],
+              "consideration": "protect_key_developmental_stimulus",
+              "evidence_status": "not_evaluated",
+              "finding_id": "protection:developmental:r3:2026-01-05:2026-01-07:rowing_specific:1:protect_key_developmental_stimulus",
+              "materiality": "material",
+              "provenance": [
+                "cmp_679af35feb4dec5deadc6914@2026-01-05|cmp_a30bbc4ede652e0e6113fea5@2026-01-07",
+                "protection_requirements",
+                "r4_candidate_projection"
+              ],
+              "rationale": [
+                "date_only_does_not_establish_separation",
+                "developmental_importance_is_not_placement_suitability",
+                "existing_guards_remain_authoritative",
+                "no_new_spacing_or_acceptance_gate",
+                "op18_is_advisory_shadow_guidance",
+                "post_materialization_is_prospective_not_completed",
+                "production_role_and_race_demand_fields_may_be_unavailable"
+              ],
+              "relationship": "developmental_protection"
+            },
+            {
+              "affected_dates": [
+                "2026-01-05"
+              ],
+              "applicability": "applicable",
+              "component_lineage": [
+                "r3:2026-01-05:2026-01-07:strength:1"
+              ],
+              "consideration": "role_unknown_not_invented",
+              "evidence_status": "material_unknown",
+              "finding_id": "protection:developmental:r3:2026-01-05:2026-01-07:strength:1:role_unknown_not_invented",
+              "materiality": "material",
+              "provenance": [
+                "cmp_679af35feb4dec5deadc6914@2026-01-05|cmp_a30bbc4ede652e0e6113fea5@2026-01-07",
+                "protection_requirements",
+                "r4_candidate_projection"
+              ],
+              "rationale": [
+                "date_only_does_not_establish_separation",
+                "developmental_importance_is_not_placement_suitability",
+                "existing_guards_remain_authoritative",
+                "no_new_spacing_or_acceptance_gate",
+                "op18_is_advisory_shadow_guidance",
+                "post_materialization_is_prospective_not_completed",
+                "production_role_and_race_demand_fields_may_be_unavailable"
+              ],
+              "relationship": "developmental_protection"
+            }
+          ],
+          "scenario": "B",
+          "search": {
+            "candidate_projection_count": 5,
+            "deduplicated": true,
+            "evaluations": 6,
+            "max_depth": 2,
+            "max_evaluations": 13,
+            "max_first_operation_alternatives": 8,
+            "max_raw_generation_attempts": 52,
+            "max_second_operation_alternatives": 4,
+            "measurement": {
+              "attempted_allocation_period_ids": [
+                "r3:2026-01-05:2026-01-07"
+              ],
+              "distinct_evaluated_candidates": 6,
+              "distinct_evaluations_by_allocation_period": {
+                "r3:2026-01-05:2026-01-07": 7
+              },
+              "duplicate_generation_attempts": 2,
+              "elapsed_search_ms": 2.3419159999999994,
+              "eligible_evaluated_candidates": 6,
+              "evaluated_allocation_period_ids": [
+                "r3:2026-01-05:2026-01-07"
+              ],
+              "first_operation_evaluations": 3,
+              "generation_attempts_by_allocation_period": {
+                "r3:2026-01-05:2026-01-07": 7
+              },
+              "hard_ineligible_candidates": 0,
+              "maximum_actual_operation_depth": 2,
+              "operation_types_attempted": {
+                "move_depth_1": 3,
+                "move_depth_2": 4
+              },
+              "operation_types_evaluated": {
+                "move_depth_1": 3,
+                "move_depth_2": 2
+              },
+              "original_candidate_evaluations": 1,
+              "second_operation_evaluations": 2
+            },
+            "r5_r6_called": false,
+            "raw_generation_attempts": 7,
+            "rejection_counts": {},
+            "termination": "search_space_exhausted"
+          },
+          "selected_candidate_id": "cmp_679af35feb4dec5deadc6914@2026-01-05|cmp_a30bbc4ede652e0e6113fea5@2026-01-07",
+          "selected_component_dates": [
+            [
+              "cmp_679af35feb4dec5deadc6914",
+              "r3:2026-01-05:2026-01-07:strength:1",
+              "2026-01-05"
+            ],
+            [
+              "cmp_a30bbc4ede652e0e6113fea5",
+              "r3:2026-01-05:2026-01-07:rowing_specific:1",
+              "2026-01-07"
+            ]
+          ],
+          "selection_rationale": {
+            "comparison": {
+              "incomparable": [],
+              "limitations": [
+                "no_universal_evidence_state_ordering",
+                "bounded_candidate_set_not_global_optimum"
+              ],
+              "material_unknowns": [],
+              "supported_disadvantages": [],
+              "supported_dominance": true,
+              "supported_improvements": [
+                "recovery:flexible_complete_rest:r3:2026-01-05:2026-01-07",
+                "recovery:planned_complete_rest:r3:2026-01-05:2026-01-07:2026-01-06"
+              ],
+              "unmatched_material": []
+            },
+            "evidence_limitations": [
+              "selection_is_not_physiological_recovery_feasibility",
+              "selection_is_not_prescription_acceptance"
+            ],
+            "selection_status": "supported_dominance_selection"
+          },
+          "selection_status": "supported_dominance_selection",
+          "unresolved_tradeoffs": []
+        },
+        {
+          "authority_evidence": {
+            "cmp_679af35feb4dec5deadc6914@2026-01-05": {
+              "active_physical_minutes_complete": {
+                "2026-01-05": true,
+                "2026-01-06": true,
+                "2026-01-07": true
+              },
+              "fixed_commitment_exposure_ids": [],
+              "historical_uncompleted_audit_ids": [],
+              "unknown_duration_physical_dates": []
+            },
+            "cmp_679af35feb4dec5deadc6914@2026-01-05|cmp_a30bbc4ede652e0e6113fea5@2026-01-06": {
+              "active_physical_minutes_complete": {
+                "2026-01-05": true,
+                "2026-01-06": true,
+                "2026-01-07": true
+              },
+              "fixed_commitment_exposure_ids": [],
+              "historical_uncompleted_audit_ids": [],
+              "unknown_duration_physical_dates": []
+            },
+            "cmp_679af35feb4dec5deadc6914@2026-01-05|cmp_a30bbc4ede652e0e6113fea5@2026-01-07": {
+              "active_physical_minutes_complete": {
+                "2026-01-05": true,
+                "2026-01-06": true,
+                "2026-01-07": true
+              },
+              "fixed_commitment_exposure_ids": [],
+              "historical_uncompleted_audit_ids": [],
+              "unknown_duration_physical_dates": []
+            },
+            "cmp_a30bbc4ede652e0e6113fea5@2026-01-06": {
+              "active_physical_minutes_complete": {
+                "2026-01-05": true,
+                "2026-01-06": true,
+                "2026-01-07": true
+              },
+              "fixed_commitment_exposure_ids": [],
+              "historical_uncompleted_audit_ids": [],
+              "unknown_duration_physical_dates": []
+            },
+            "cmp_a30bbc4ede652e0e6113fea5@2026-01-07": {
+              "active_physical_minutes_complete": {
+                "2026-01-05": true,
+                "2026-01-06": true,
+                "2026-01-07": true
+              },
+              "fixed_commitment_exposure_ids": [],
+              "historical_uncompleted_audit_ids": [],
+              "unknown_duration_physical_dates": []
+            },
+            "original": {
+              "active_physical_minutes_complete": {
+                "2026-01-05": true,
+                "2026-01-06": true,
+                "2026-01-07": true
+              },
+              "fixed_commitment_exposure_ids": [],
+              "historical_uncompleted_audit_ids": [],
+              "unknown_duration_physical_dates": []
+            }
+          },
+          "candidate_comparisons": {
+            "cmp_679af35feb4dec5deadc6914@2026-01-05": {
+              "incomparable": [],
+              "limitations": [
+                "no_universal_evidence_state_ordering",
+                "bounded_candidate_set_not_global_optimum"
+              ],
+              "material_unknowns": [],
+              "supported_disadvantages": [],
+              "supported_dominance": false,
+              "supported_improvements": [
+                "recovery:flexible_complete_rest:r3:2026-01-05:2026-01-07",
+                "recovery:planned_complete_rest:r3:2026-01-05:2026-01-07:2026-01-06"
+              ],
+              "unmatched_material": [
+                "protection:interaction:r3:2026-01-05:2026-01-07:rowing_specific:1:r3:2026-01-05:2026-01-07:strength:1:same_day_combined_training"
+              ]
+            },
+            "cmp_679af35feb4dec5deadc6914@2026-01-05|cmp_a30bbc4ede652e0e6113fea5@2026-01-06": {
+              "incomparable": [],
+              "limitations": [
+                "no_universal_evidence_state_ordering",
+                "bounded_candidate_set_not_global_optimum"
+              ],
+              "material_unknowns": [],
+              "supported_disadvantages": [],
+              "supported_dominance": false,
+              "supported_improvements": [],
+              "unmatched_material": []
+            },
+            "cmp_679af35feb4dec5deadc6914@2026-01-05|cmp_a30bbc4ede652e0e6113fea5@2026-01-07": {
+              "incomparable": [],
+              "limitations": [
+                "no_universal_evidence_state_ordering",
+                "bounded_candidate_set_not_global_optimum"
+              ],
+              "material_unknowns": [],
+              "supported_disadvantages": [],
+              "supported_dominance": true,
+              "supported_improvements": [
+                "recovery:flexible_complete_rest:r3:2026-01-05:2026-01-07",
+                "recovery:planned_complete_rest:r3:2026-01-05:2026-01-07:2026-01-06"
+              ],
+              "unmatched_material": []
+            },
+            "cmp_a30bbc4ede652e0e6113fea5@2026-01-06": {
+              "incomparable": [],
+              "limitations": [
+                "no_universal_evidence_state_ordering",
+                "bounded_candidate_set_not_global_optimum"
+              ],
+              "material_unknowns": [],
+              "supported_disadvantages": [],
+              "supported_dominance": false,
+              "supported_improvements": [],
+              "unmatched_material": [
+                "protection:interaction:r3:2026-01-05:2026-01-07:rowing_specific:1:r3:2026-01-05:2026-01-07:strength:1:same_day_combined_training"
+              ]
+            },
+            "cmp_a30bbc4ede652e0e6113fea5@2026-01-07": {
+              "incomparable": [],
+              "limitations": [
+                "no_universal_evidence_state_ordering",
+                "bounded_candidate_set_not_global_optimum"
+              ],
+              "material_unknowns": [],
+              "supported_disadvantages": [],
+              "supported_dominance": false,
+              "supported_improvements": [],
+              "unmatched_material": []
+            }
+          },
+          "candidate_path_observations": [],
+          "comparison": {
+            "incomparable": [],
+            "limitations": [
+              "no_universal_evidence_state_ordering",
+              "bounded_candidate_set_not_global_optimum"
+            ],
+            "material_unknowns": [],
+            "supported_disadvantages": [],
+            "supported_dominance": true,
+            "supported_improvements": [
+              "recovery:flexible_complete_rest:r3:2026-01-05:2026-01-07",
+              "recovery:planned_complete_rest:r3:2026-01-05:2026-01-07:2026-01-06"
+            ],
+            "unmatched_material": []
+          },
+          "complete_rest_capacity_proof": {
+            "candidate_id": "cmp_679af35feb4dec5deadc6914@2026-01-05|cmp_a30bbc4ede652e0e6113fea5@2026-01-07",
+            "periods": [
+              {
+                "accounting_basis": "generated_workload_vs_effective_daily_capacity",
+                "additional_flexible_rest_required": 0,
+                "aggregate_capacity_before_additional_rest_minutes": 195,
+                "allocation_period_id": "r3:2026-01-05:2026-01-07",
+                "authorized_generated_workload_minutes": 65,
+                "candidate_id": "cmp_679af35feb4dec5deadc6914@2026-01-05|cmp_a30bbc4ede652e0e6113fea5@2026-01-07",
+                "classification": "supported_rest_preference_satisfied",
+                "eligible_rest_dates": [
+                  "2026-01-05",
+                  "2026-01-06",
+                  "2026-01-07"
+                ],
+                "evidence_complete": true,
+                "excluded_rest_dates": [],
+                "fixed_complete_rest_dates": [],
+                "limitations": [
+                  "empty_history_does_not_establish_actual_rest",
+                  "flexible_preference_is_not_hard_eligibility"
+                ],
+                "optimistic_capacity_loss_minutes": 0,
+                "optimistic_reserved_rest_dates": [],
+                "proven_shortfall_minutes": 0,
+                "rationale": "optimistic_bound_is_not_calendar_selection_or_recovery_feasibility",
+                "remaining_capacity_upper_bound_minutes": 195
+              }
+            ]
+          },
+          "config": {
+            "depth": 2,
+            "evaluations": 37,
+            "first_operations": 24,
+            "raw_attempts": 240,
+            "second_operations": 12
+          },
+          "conservation": {
+            "allocation_segments_original": [
+              "r3:2026-01-05:2026-01-07",
+              "r3:2026-01-05:2026-01-07"
+            ],
+            "allocation_segments_selected": [
+              "r3:2026-01-05:2026-01-07",
+              "r3:2026-01-05:2026-01-07"
+            ],
+            "component_identity_conserved": true,
+            "physical_minutes_original": 65,
+            "physical_minutes_selected": 65
+          },
+          "execution_classification": "automatic_only",
+          "fixture": "depth_two_rest_and_primary_easy_resolution",
+          "hard_ineligible_representative_reasons": {},
+          "instrumented_bytes": 85456,
+          "matched_selected_findings": [
+            {
+              "affected_dates": [
+                "2026-01-05",
+                "2026-01-07"
+              ],
+              "applicability": "applicable",
+              "component_lineage": [],
+              "consideration": "flexible_complete_rest_preference",
+              "evidence_status": "supported_favorable",
+              "finding_id": "recovery:flexible_complete_rest:r3:2026-01-05:2026-01-07",
+              "materiality": "contextual",
+              "provenance": [
+                "complete_rest_period_accounting",
+                "recovery_intent"
+              ],
+              "rationale": [
+                "calendar_level_opportunity_not_physiological_feasibility",
+                "supported_flexible_rest_preference_satisfied"
+              ],
+              "relationship": "allocation_period_complete_rest"
+            },
+            {
+              "affected_dates": [
+                "2026-01-06"
+              ],
+              "applicability": "applicable",
+              "component_lineage": [],
+              "consideration": "supported_planned_complete_rest_opportunity",
+              "evidence_status": "supported_favorable",
+              "finding_id": "recovery:planned_complete_rest:r3:2026-01-05:2026-01-07:2026-01-06",
+              "materiality": "contextual",
+              "provenance": [
+                "complete_rest_period_accounting",
+                "dated_constraints"
+              ],
+              "rationale": [
+                "planned_date_supported_in_this_candidate",
+                "planned_opportunity_is_not_physiological_feasibility"
+              ],
+              "relationship": "planned_complete_rest_opportunity"
+            }
+          ],
+          "moved_component_id": "cmp_679af35feb4dec5deadc6914",
+          "ordinary_bytes": 84004,
+          "ordinary_output_has_benchmark_measurement": false,
+          "original_candidate_id": "original",
+          "original_component_dates": [
+            [
+              "cmp_679af35feb4dec5deadc6914",
+              "r3:2026-01-05:2026-01-07:strength:1",
+              "2026-01-06"
+            ],
+            [
+              "cmp_a30bbc4ede652e0e6113fea5",
+              "r3:2026-01-05:2026-01-07:rowing_specific:1",
+              "2026-01-05"
+            ]
+          ],
+          "original_concerns": [
+            {
+              "affected_dates": [
+                "2026-01-05",
+                "2026-01-07"
+              ],
+              "applicability": "applicable",
+              "component_lineage": [],
+              "consideration": "flexible_complete_rest_preference",
+              "evidence_status": "supported_concern",
+              "finding_id": "recovery:flexible_complete_rest:r3:2026-01-05:2026-01-07",
+              "materiality": "contextual",
+              "provenance": [
+                "complete_rest_period_accounting",
+                "recovery_intent"
+              ],
+              "rationale": [
+                "flexible_preference_is_not_hard_eligibility",
+                "supported_flexible_rest_preference_unsatisfied"
+              ],
+              "relationship": "allocation_period_complete_rest"
+            },
+            {
+              "affected_dates": [
+                "2026-01-06"
+              ],
+              "applicability": "applicable",
+              "component_lineage": [],
+              "consideration": "supported_planned_complete_rest_opportunity",
+              "evidence_status": "supported_concern",
+              "finding_id": "recovery:planned_complete_rest:r3:2026-01-05:2026-01-07:2026-01-06",
+              "materiality": "contextual",
+              "provenance": [
+                "complete_rest_period_accounting",
+                "dated_constraints"
+              ],
+              "rationale": [
+                "planned_date_not_complete_rest_in_this_candidate",
+                "planned_opportunity_is_not_physiological_feasibility"
+              ],
+              "relationship": "planned_complete_rest_opportunity"
+            }
+          ],
+          "r5_r6_called": false,
+          "remaining_material_findings": [
+            {
+              "affected_dates": [
+                "2026-01-07"
+              ],
+              "applicability": "applicable",
+              "component_lineage": [
+                "r3:2026-01-05:2026-01-07:rowing_specific:1"
+              ],
+              "consideration": "primary_easy_endurance_requires_contextual_protection",
+              "evidence_status": "not_evaluated",
+              "finding_id": "component:r3:2026-01-05:2026-01-07:rowing_specific:1:developmental_protection",
+              "materiality": "material",
+              "provenance": [
+                "r4_component"
+              ],
+              "rationale": [
+                "date_recomputed_from_candidate",
+                "generated_role_not_invented",
+                "role_identification_is_not_placement_suitability"
+              ],
+              "relationship": "component_placement"
+            },
+            {
+              "affected_dates": [
+                "2026-01-07"
+              ],
+              "applicability": "applicable",
+              "component_lineage": [
+                "r3:2026-01-05:2026-01-07:rowing_specific:1"
+              ],
+              "consideration": "protect_key_developmental_stimulus",
+              "evidence_status": "not_evaluated",
+              "finding_id": "protection:developmental:r3:2026-01-05:2026-01-07:rowing_specific:1:protect_key_developmental_stimulus",
+              "materiality": "material",
+              "provenance": [
+                "cmp_679af35feb4dec5deadc6914@2026-01-05|cmp_a30bbc4ede652e0e6113fea5@2026-01-07",
+                "protection_requirements",
+                "r4_candidate_projection"
+              ],
+              "rationale": [
+                "date_only_does_not_establish_separation",
+                "developmental_importance_is_not_placement_suitability",
+                "existing_guards_remain_authoritative",
+                "no_new_spacing_or_acceptance_gate",
+                "op18_is_advisory_shadow_guidance",
+                "post_materialization_is_prospective_not_completed",
+                "production_role_and_race_demand_fields_may_be_unavailable"
+              ],
+              "relationship": "developmental_protection"
+            },
+            {
+              "affected_dates": [
+                "2026-01-05"
+              ],
+              "applicability": "applicable",
+              "component_lineage": [
+                "r3:2026-01-05:2026-01-07:strength:1"
+              ],
+              "consideration": "role_unknown_not_invented",
+              "evidence_status": "material_unknown",
+              "finding_id": "protection:developmental:r3:2026-01-05:2026-01-07:strength:1:role_unknown_not_invented",
+              "materiality": "material",
+              "provenance": [
+                "cmp_679af35feb4dec5deadc6914@2026-01-05|cmp_a30bbc4ede652e0e6113fea5@2026-01-07",
+                "protection_requirements",
+                "r4_candidate_projection"
+              ],
+              "rationale": [
+                "date_only_does_not_establish_separation",
+                "developmental_importance_is_not_placement_suitability",
+                "existing_guards_remain_authoritative",
+                "no_new_spacing_or_acceptance_gate",
+                "op18_is_advisory_shadow_guidance",
+                "post_materialization_is_prospective_not_completed",
+                "production_role_and_race_demand_fields_may_be_unavailable"
+              ],
+              "relationship": "developmental_protection"
+            }
+          ],
+          "scenario": "B",
+          "search": {
+            "candidate_projection_count": 5,
+            "deduplicated": true,
+            "evaluations": 6,
+            "max_depth": 2,
+            "max_evaluations": 37,
+            "max_first_operation_alternatives": 24,
+            "max_raw_generation_attempts": 240,
+            "max_second_operation_alternatives": 12,
+            "measurement": {
+              "attempted_allocation_period_ids": [
+                "r3:2026-01-05:2026-01-07"
+              ],
+              "distinct_evaluated_candidates": 6,
+              "distinct_evaluations_by_allocation_period": {
+                "r3:2026-01-05:2026-01-07": 7
+              },
+              "duplicate_generation_attempts": 2,
+              "elapsed_search_ms": 2.3660409999999854,
+              "eligible_evaluated_candidates": 6,
+              "evaluated_allocation_period_ids": [
+                "r3:2026-01-05:2026-01-07"
+              ],
+              "first_operation_evaluations": 3,
+              "generation_attempts_by_allocation_period": {
+                "r3:2026-01-05:2026-01-07": 7
+              },
+              "hard_ineligible_candidates": 0,
+              "maximum_actual_operation_depth": 2,
+              "operation_types_attempted": {
+                "move_depth_1": 3,
+                "move_depth_2": 4
+              },
+              "operation_types_evaluated": {
+                "move_depth_1": 3,
+                "move_depth_2": 2
+              },
+              "original_candidate_evaluations": 1,
+              "second_operation_evaluations": 2
+            },
+            "r5_r6_called": false,
+            "raw_generation_attempts": 7,
+            "rejection_counts": {},
+            "termination": "search_space_exhausted"
+          },
+          "selected_candidate_id": "cmp_679af35feb4dec5deadc6914@2026-01-05|cmp_a30bbc4ede652e0e6113fea5@2026-01-07",
+          "selected_component_dates": [
+            [
+              "cmp_679af35feb4dec5deadc6914",
+              "r3:2026-01-05:2026-01-07:strength:1",
+              "2026-01-05"
+            ],
+            [
+              "cmp_a30bbc4ede652e0e6113fea5",
+              "r3:2026-01-05:2026-01-07:rowing_specific:1",
+              "2026-01-07"
+            ]
+          ],
+          "selection_rationale": {
+            "comparison": {
+              "incomparable": [],
+              "limitations": [
+                "no_universal_evidence_state_ordering",
+                "bounded_candidate_set_not_global_optimum"
+              ],
+              "material_unknowns": [],
+              "supported_disadvantages": [],
+              "supported_dominance": true,
+              "supported_improvements": [
+                "recovery:flexible_complete_rest:r3:2026-01-05:2026-01-07",
+                "recovery:planned_complete_rest:r3:2026-01-05:2026-01-07:2026-01-06"
+              ],
+              "unmatched_material": []
+            },
+            "evidence_limitations": [
+              "selection_is_not_physiological_recovery_feasibility",
+              "selection_is_not_prescription_acceptance"
+            ],
+            "selection_status": "supported_dominance_selection"
+          },
+          "selection_status": "supported_dominance_selection",
+          "unresolved_tradeoffs": []
+        },
+        {
+          "authority_evidence": {
+            "cmp_679af35feb4dec5deadc6914@2026-01-05": {
+              "active_physical_minutes_complete": {
+                "2026-01-05": true,
+                "2026-01-06": true,
+                "2026-01-07": true
+              },
+              "fixed_commitment_exposure_ids": [],
+              "historical_uncompleted_audit_ids": [],
+              "unknown_duration_physical_dates": []
+            },
+            "cmp_679af35feb4dec5deadc6914@2026-01-05|cmp_a30bbc4ede652e0e6113fea5@2026-01-06": {
+              "active_physical_minutes_complete": {
+                "2026-01-05": true,
+                "2026-01-06": true,
+                "2026-01-07": true
+              },
+              "fixed_commitment_exposure_ids": [],
+              "historical_uncompleted_audit_ids": [],
+              "unknown_duration_physical_dates": []
+            },
+            "cmp_679af35feb4dec5deadc6914@2026-01-05|cmp_a30bbc4ede652e0e6113fea5@2026-01-07": {
+              "active_physical_minutes_complete": {
+                "2026-01-05": true,
+                "2026-01-06": true,
+                "2026-01-07": true
+              },
+              "fixed_commitment_exposure_ids": [],
+              "historical_uncompleted_audit_ids": [],
+              "unknown_duration_physical_dates": []
+            },
+            "cmp_a30bbc4ede652e0e6113fea5@2026-01-06": {
+              "active_physical_minutes_complete": {
+                "2026-01-05": true,
+                "2026-01-06": true,
+                "2026-01-07": true
+              },
+              "fixed_commitment_exposure_ids": [],
+              "historical_uncompleted_audit_ids": [],
+              "unknown_duration_physical_dates": []
+            },
+            "cmp_a30bbc4ede652e0e6113fea5@2026-01-07": {
+              "active_physical_minutes_complete": {
+                "2026-01-05": true,
+                "2026-01-06": true,
+                "2026-01-07": true
+              },
+              "fixed_commitment_exposure_ids": [],
+              "historical_uncompleted_audit_ids": [],
+              "unknown_duration_physical_dates": []
+            },
+            "original": {
+              "active_physical_minutes_complete": {
+                "2026-01-05": true,
+                "2026-01-06": true,
+                "2026-01-07": true
+              },
+              "fixed_commitment_exposure_ids": [],
+              "historical_uncompleted_audit_ids": [],
+              "unknown_duration_physical_dates": []
+            }
+          },
+          "candidate_comparisons": {
+            "cmp_679af35feb4dec5deadc6914@2026-01-05": {
+              "incomparable": [],
+              "limitations": [
+                "no_universal_evidence_state_ordering",
+                "bounded_candidate_set_not_global_optimum"
+              ],
+              "material_unknowns": [],
+              "supported_disadvantages": [],
+              "supported_dominance": false,
+              "supported_improvements": [
+                "recovery:flexible_complete_rest:r3:2026-01-05:2026-01-07",
+                "recovery:planned_complete_rest:r3:2026-01-05:2026-01-07:2026-01-06"
+              ],
+              "unmatched_material": [
+                "protection:interaction:r3:2026-01-05:2026-01-07:rowing_specific:1:r3:2026-01-05:2026-01-07:strength:1:same_day_combined_training"
+              ]
+            },
+            "cmp_679af35feb4dec5deadc6914@2026-01-05|cmp_a30bbc4ede652e0e6113fea5@2026-01-06": {
+              "incomparable": [],
+              "limitations": [
+                "no_universal_evidence_state_ordering",
+                "bounded_candidate_set_not_global_optimum"
+              ],
+              "material_unknowns": [],
+              "supported_disadvantages": [],
+              "supported_dominance": false,
+              "supported_improvements": [],
+              "unmatched_material": []
+            },
+            "cmp_679af35feb4dec5deadc6914@2026-01-05|cmp_a30bbc4ede652e0e6113fea5@2026-01-07": {
+              "incomparable": [],
+              "limitations": [
+                "no_universal_evidence_state_ordering",
+                "bounded_candidate_set_not_global_optimum"
+              ],
+              "material_unknowns": [],
+              "supported_disadvantages": [],
+              "supported_dominance": true,
+              "supported_improvements": [
+                "recovery:flexible_complete_rest:r3:2026-01-05:2026-01-07",
+                "recovery:planned_complete_rest:r3:2026-01-05:2026-01-07:2026-01-06"
+              ],
+              "unmatched_material": []
+            },
+            "cmp_a30bbc4ede652e0e6113fea5@2026-01-06": {
+              "incomparable": [],
+              "limitations": [
+                "no_universal_evidence_state_ordering",
+                "bounded_candidate_set_not_global_optimum"
+              ],
+              "material_unknowns": [],
+              "supported_disadvantages": [],
+              "supported_dominance": false,
+              "supported_improvements": [],
+              "unmatched_material": [
+                "protection:interaction:r3:2026-01-05:2026-01-07:rowing_specific:1:r3:2026-01-05:2026-01-07:strength:1:same_day_combined_training"
+              ]
+            },
+            "cmp_a30bbc4ede652e0e6113fea5@2026-01-07": {
+              "incomparable": [],
+              "limitations": [
+                "no_universal_evidence_state_ordering",
+                "bounded_candidate_set_not_global_optimum"
+              ],
+              "material_unknowns": [],
+              "supported_disadvantages": [],
+              "supported_dominance": false,
+              "supported_improvements": [],
+              "unmatched_material": []
+            }
+          },
+          "candidate_path_observations": [],
+          "comparison": {
+            "incomparable": [],
+            "limitations": [
+              "no_universal_evidence_state_ordering",
+              "bounded_candidate_set_not_global_optimum"
+            ],
+            "material_unknowns": [],
+            "supported_disadvantages": [],
+            "supported_dominance": true,
+            "supported_improvements": [
+              "recovery:flexible_complete_rest:r3:2026-01-05:2026-01-07",
+              "recovery:planned_complete_rest:r3:2026-01-05:2026-01-07:2026-01-06"
+            ],
+            "unmatched_material": []
+          },
+          "complete_rest_capacity_proof": {
+            "candidate_id": "cmp_679af35feb4dec5deadc6914@2026-01-05|cmp_a30bbc4ede652e0e6113fea5@2026-01-07",
+            "periods": [
+              {
+                "accounting_basis": "generated_workload_vs_effective_daily_capacity",
+                "additional_flexible_rest_required": 0,
+                "aggregate_capacity_before_additional_rest_minutes": 195,
+                "allocation_period_id": "r3:2026-01-05:2026-01-07",
+                "authorized_generated_workload_minutes": 65,
+                "candidate_id": "cmp_679af35feb4dec5deadc6914@2026-01-05|cmp_a30bbc4ede652e0e6113fea5@2026-01-07",
+                "classification": "supported_rest_preference_satisfied",
+                "eligible_rest_dates": [
+                  "2026-01-05",
+                  "2026-01-06",
+                  "2026-01-07"
+                ],
+                "evidence_complete": true,
+                "excluded_rest_dates": [],
+                "fixed_complete_rest_dates": [],
+                "limitations": [
+                  "empty_history_does_not_establish_actual_rest",
+                  "flexible_preference_is_not_hard_eligibility"
+                ],
+                "optimistic_capacity_loss_minutes": 0,
+                "optimistic_reserved_rest_dates": [],
+                "proven_shortfall_minutes": 0,
+                "rationale": "optimistic_bound_is_not_calendar_selection_or_recovery_feasibility",
+                "remaining_capacity_upper_bound_minutes": 195
+              }
+            ]
+          },
+          "config": {
+            "depth": 2,
+            "evaluations": 73,
+            "first_operations": 48,
+            "raw_attempts": 292,
+            "second_operations": 24
+          },
+          "conservation": {
+            "allocation_segments_original": [
+              "r3:2026-01-05:2026-01-07",
+              "r3:2026-01-05:2026-01-07"
+            ],
+            "allocation_segments_selected": [
+              "r3:2026-01-05:2026-01-07",
+              "r3:2026-01-05:2026-01-07"
+            ],
+            "component_identity_conserved": true,
+            "physical_minutes_original": 65,
+            "physical_minutes_selected": 65
+          },
+          "execution_classification": "automatic_only",
+          "fixture": "depth_two_rest_and_primary_easy_resolution",
+          "hard_ineligible_representative_reasons": {},
+          "instrumented_bytes": 85454,
+          "matched_selected_findings": [
+            {
+              "affected_dates": [
+                "2026-01-05",
+                "2026-01-07"
+              ],
+              "applicability": "applicable",
+              "component_lineage": [],
+              "consideration": "flexible_complete_rest_preference",
+              "evidence_status": "supported_favorable",
+              "finding_id": "recovery:flexible_complete_rest:r3:2026-01-05:2026-01-07",
+              "materiality": "contextual",
+              "provenance": [
+                "complete_rest_period_accounting",
+                "recovery_intent"
+              ],
+              "rationale": [
+                "calendar_level_opportunity_not_physiological_feasibility",
+                "supported_flexible_rest_preference_satisfied"
+              ],
+              "relationship": "allocation_period_complete_rest"
+            },
+            {
+              "affected_dates": [
+                "2026-01-06"
+              ],
+              "applicability": "applicable",
+              "component_lineage": [],
+              "consideration": "supported_planned_complete_rest_opportunity",
+              "evidence_status": "supported_favorable",
+              "finding_id": "recovery:planned_complete_rest:r3:2026-01-05:2026-01-07:2026-01-06",
+              "materiality": "contextual",
+              "provenance": [
+                "complete_rest_period_accounting",
+                "dated_constraints"
+              ],
+              "rationale": [
+                "planned_date_supported_in_this_candidate",
+                "planned_opportunity_is_not_physiological_feasibility"
+              ],
+              "relationship": "planned_complete_rest_opportunity"
+            }
+          ],
+          "moved_component_id": "cmp_679af35feb4dec5deadc6914",
+          "ordinary_bytes": 84004,
+          "ordinary_output_has_benchmark_measurement": false,
+          "original_candidate_id": "original",
+          "original_component_dates": [
+            [
+              "cmp_679af35feb4dec5deadc6914",
+              "r3:2026-01-05:2026-01-07:strength:1",
+              "2026-01-06"
+            ],
+            [
+              "cmp_a30bbc4ede652e0e6113fea5",
+              "r3:2026-01-05:2026-01-07:rowing_specific:1",
+              "2026-01-05"
+            ]
+          ],
+          "original_concerns": [
+            {
+              "affected_dates": [
+                "2026-01-05",
+                "2026-01-07"
+              ],
+              "applicability": "applicable",
+              "component_lineage": [],
+              "consideration": "flexible_complete_rest_preference",
+              "evidence_status": "supported_concern",
+              "finding_id": "recovery:flexible_complete_rest:r3:2026-01-05:2026-01-07",
+              "materiality": "contextual",
+              "provenance": [
+                "complete_rest_period_accounting",
+                "recovery_intent"
+              ],
+              "rationale": [
+                "flexible_preference_is_not_hard_eligibility",
+                "supported_flexible_rest_preference_unsatisfied"
+              ],
+              "relationship": "allocation_period_complete_rest"
+            },
+            {
+              "affected_dates": [
+                "2026-01-06"
+              ],
+              "applicability": "applicable",
+              "component_lineage": [],
+              "consideration": "supported_planned_complete_rest_opportunity",
+              "evidence_status": "supported_concern",
+              "finding_id": "recovery:planned_complete_rest:r3:2026-01-05:2026-01-07:2026-01-06",
+              "materiality": "contextual",
+              "provenance": [
+                "complete_rest_period_accounting",
+                "dated_constraints"
+              ],
+              "rationale": [
+                "planned_date_not_complete_rest_in_this_candidate",
+                "planned_opportunity_is_not_physiological_feasibility"
+              ],
+              "relationship": "planned_complete_rest_opportunity"
+            }
+          ],
+          "r5_r6_called": false,
+          "remaining_material_findings": [
+            {
+              "affected_dates": [
+                "2026-01-07"
+              ],
+              "applicability": "applicable",
+              "component_lineage": [
+                "r3:2026-01-05:2026-01-07:rowing_specific:1"
+              ],
+              "consideration": "primary_easy_endurance_requires_contextual_protection",
+              "evidence_status": "not_evaluated",
+              "finding_id": "component:r3:2026-01-05:2026-01-07:rowing_specific:1:developmental_protection",
+              "materiality": "material",
+              "provenance": [
+                "r4_component"
+              ],
+              "rationale": [
+                "date_recomputed_from_candidate",
+                "generated_role_not_invented",
+                "role_identification_is_not_placement_suitability"
+              ],
+              "relationship": "component_placement"
+            },
+            {
+              "affected_dates": [
+                "2026-01-07"
+              ],
+              "applicability": "applicable",
+              "component_lineage": [
+                "r3:2026-01-05:2026-01-07:rowing_specific:1"
+              ],
+              "consideration": "protect_key_developmental_stimulus",
+              "evidence_status": "not_evaluated",
+              "finding_id": "protection:developmental:r3:2026-01-05:2026-01-07:rowing_specific:1:protect_key_developmental_stimulus",
+              "materiality": "material",
+              "provenance": [
+                "cmp_679af35feb4dec5deadc6914@2026-01-05|cmp_a30bbc4ede652e0e6113fea5@2026-01-07",
+                "protection_requirements",
+                "r4_candidate_projection"
+              ],
+              "rationale": [
+                "date_only_does_not_establish_separation",
+                "developmental_importance_is_not_placement_suitability",
+                "existing_guards_remain_authoritative",
+                "no_new_spacing_or_acceptance_gate",
+                "op18_is_advisory_shadow_guidance",
+                "post_materialization_is_prospective_not_completed",
+                "production_role_and_race_demand_fields_may_be_unavailable"
+              ],
+              "relationship": "developmental_protection"
+            },
+            {
+              "affected_dates": [
+                "2026-01-05"
+              ],
+              "applicability": "applicable",
+              "component_lineage": [
+                "r3:2026-01-05:2026-01-07:strength:1"
+              ],
+              "consideration": "role_unknown_not_invented",
+              "evidence_status": "material_unknown",
+              "finding_id": "protection:developmental:r3:2026-01-05:2026-01-07:strength:1:role_unknown_not_invented",
+              "materiality": "material",
+              "provenance": [
+                "cmp_679af35feb4dec5deadc6914@2026-01-05|cmp_a30bbc4ede652e0e6113fea5@2026-01-07",
+                "protection_requirements",
+                "r4_candidate_projection"
+              ],
+              "rationale": [
+                "date_only_does_not_establish_separation",
+                "developmental_importance_is_not_placement_suitability",
+                "existing_guards_remain_authoritative",
+                "no_new_spacing_or_acceptance_gate",
+                "op18_is_advisory_shadow_guidance",
+                "post_materialization_is_prospective_not_completed",
+                "production_role_and_race_demand_fields_may_be_unavailable"
+              ],
+              "relationship": "developmental_protection"
+            }
+          ],
+          "scenario": "B",
+          "search": {
+            "candidate_projection_count": 5,
+            "deduplicated": true,
+            "evaluations": 6,
+            "max_depth": 2,
+            "max_evaluations": 73,
+            "max_first_operation_alternatives": 48,
+            "max_raw_generation_attempts": 292,
+            "max_second_operation_alternatives": 24,
+            "measurement": {
+              "attempted_allocation_period_ids": [
+                "r3:2026-01-05:2026-01-07"
+              ],
+              "distinct_evaluated_candidates": 6,
+              "distinct_evaluations_by_allocation_period": {
+                "r3:2026-01-05:2026-01-07": 7
+              },
+              "duplicate_generation_attempts": 2,
+              "elapsed_search_ms": 2.597834000000021,
+              "eligible_evaluated_candidates": 6,
+              "evaluated_allocation_period_ids": [
+                "r3:2026-01-05:2026-01-07"
+              ],
+              "first_operation_evaluations": 3,
+              "generation_attempts_by_allocation_period": {
+                "r3:2026-01-05:2026-01-07": 7
+              },
+              "hard_ineligible_candidates": 0,
+              "maximum_actual_operation_depth": 2,
+              "operation_types_attempted": {
+                "move_depth_1": 3,
+                "move_depth_2": 4
+              },
+              "operation_types_evaluated": {
+                "move_depth_1": 3,
+                "move_depth_2": 2
+              },
+              "original_candidate_evaluations": 1,
+              "second_operation_evaluations": 2
+            },
+            "r5_r6_called": false,
+            "raw_generation_attempts": 7,
+            "rejection_counts": {},
+            "termination": "search_space_exhausted"
+          },
+          "selected_candidate_id": "cmp_679af35feb4dec5deadc6914@2026-01-05|cmp_a30bbc4ede652e0e6113fea5@2026-01-07",
+          "selected_component_dates": [
+            [
+              "cmp_679af35feb4dec5deadc6914",
+              "r3:2026-01-05:2026-01-07:strength:1",
+              "2026-01-05"
+            ],
+            [
+              "cmp_a30bbc4ede652e0e6113fea5",
+              "r3:2026-01-05:2026-01-07:rowing_specific:1",
+              "2026-01-07"
+            ]
+          ],
+          "selection_rationale": {
+            "comparison": {
+              "incomparable": [],
+              "limitations": [
+                "no_universal_evidence_state_ordering",
+                "bounded_candidate_set_not_global_optimum"
+              ],
+              "material_unknowns": [],
+              "supported_disadvantages": [],
+              "supported_dominance": true,
+              "supported_improvements": [
+                "recovery:flexible_complete_rest:r3:2026-01-05:2026-01-07",
+                "recovery:planned_complete_rest:r3:2026-01-05:2026-01-07:2026-01-06"
+              ],
+              "unmatched_material": []
+            },
+            "evidence_limitations": [
+              "selection_is_not_physiological_recovery_feasibility",
+              "selection_is_not_prescription_acceptance"
+            ],
+            "selection_status": "supported_dominance_selection"
+          },
+          "selection_status": "supported_dominance_selection",
+          "unresolved_tradeoffs": []
+        },
+        {
+          "authority_evidence": {
+            "cmp_679af35feb4dec5deadc6914@2026-01-05": {
+              "active_physical_minutes_complete": {
+                "2026-01-05": true,
+                "2026-01-06": true,
+                "2026-01-07": true
+              },
+              "fixed_commitment_exposure_ids": [],
+              "historical_uncompleted_audit_ids": [],
+              "unknown_duration_physical_dates": []
+            },
+            "cmp_679af35feb4dec5deadc6914@2026-01-05|cmp_a30bbc4ede652e0e6113fea5@2026-01-06": {
+              "active_physical_minutes_complete": {
+                "2026-01-05": true,
+                "2026-01-06": true,
+                "2026-01-07": true
+              },
+              "fixed_commitment_exposure_ids": [],
+              "historical_uncompleted_audit_ids": [],
+              "unknown_duration_physical_dates": []
+            },
+            "cmp_679af35feb4dec5deadc6914@2026-01-05|cmp_a30bbc4ede652e0e6113fea5@2026-01-07": {
+              "active_physical_minutes_complete": {
+                "2026-01-05": true,
+                "2026-01-06": true,
+                "2026-01-07": true
+              },
+              "fixed_commitment_exposure_ids": [],
+              "historical_uncompleted_audit_ids": [],
+              "unknown_duration_physical_dates": []
+            },
+            "cmp_a30bbc4ede652e0e6113fea5@2026-01-06": {
+              "active_physical_minutes_complete": {
+                "2026-01-05": true,
+                "2026-01-06": true,
+                "2026-01-07": true
+              },
+              "fixed_commitment_exposure_ids": [],
+              "historical_uncompleted_audit_ids": [],
+              "unknown_duration_physical_dates": []
+            },
+            "cmp_a30bbc4ede652e0e6113fea5@2026-01-07": {
+              "active_physical_minutes_complete": {
+                "2026-01-05": true,
+                "2026-01-06": true,
+                "2026-01-07": true
+              },
+              "fixed_commitment_exposure_ids": [],
+              "historical_uncompleted_audit_ids": [],
+              "unknown_duration_physical_dates": []
+            },
+            "original": {
+              "active_physical_minutes_complete": {
+                "2026-01-05": true,
+                "2026-01-06": true,
+                "2026-01-07": true
+              },
+              "fixed_commitment_exposure_ids": [],
+              "historical_uncompleted_audit_ids": [],
+              "unknown_duration_physical_dates": []
+            }
+          },
+          "candidate_comparisons": {
+            "cmp_679af35feb4dec5deadc6914@2026-01-05": {
+              "incomparable": [],
+              "limitations": [
+                "no_universal_evidence_state_ordering",
+                "bounded_candidate_set_not_global_optimum"
+              ],
+              "material_unknowns": [],
+              "supported_disadvantages": [],
+              "supported_dominance": false,
+              "supported_improvements": [
+                "recovery:flexible_complete_rest:r3:2026-01-05:2026-01-07",
+                "recovery:planned_complete_rest:r3:2026-01-05:2026-01-07:2026-01-06"
+              ],
+              "unmatched_material": [
+                "protection:interaction:r3:2026-01-05:2026-01-07:rowing_specific:1:r3:2026-01-05:2026-01-07:strength:1:same_day_combined_training"
+              ]
+            },
+            "cmp_679af35feb4dec5deadc6914@2026-01-05|cmp_a30bbc4ede652e0e6113fea5@2026-01-06": {
+              "incomparable": [],
+              "limitations": [
+                "no_universal_evidence_state_ordering",
+                "bounded_candidate_set_not_global_optimum"
+              ],
+              "material_unknowns": [],
+              "supported_disadvantages": [],
+              "supported_dominance": false,
+              "supported_improvements": [],
+              "unmatched_material": []
+            },
+            "cmp_679af35feb4dec5deadc6914@2026-01-05|cmp_a30bbc4ede652e0e6113fea5@2026-01-07": {
+              "incomparable": [],
+              "limitations": [
+                "no_universal_evidence_state_ordering",
+                "bounded_candidate_set_not_global_optimum"
+              ],
+              "material_unknowns": [],
+              "supported_disadvantages": [],
+              "supported_dominance": true,
+              "supported_improvements": [
+                "recovery:flexible_complete_rest:r3:2026-01-05:2026-01-07",
+                "recovery:planned_complete_rest:r3:2026-01-05:2026-01-07:2026-01-06"
+              ],
+              "unmatched_material": []
+            },
+            "cmp_a30bbc4ede652e0e6113fea5@2026-01-06": {
+              "incomparable": [],
+              "limitations": [
+                "no_universal_evidence_state_ordering",
+                "bounded_candidate_set_not_global_optimum"
+              ],
+              "material_unknowns": [],
+              "supported_disadvantages": [],
+              "supported_dominance": false,
+              "supported_improvements": [],
+              "unmatched_material": [
+                "protection:interaction:r3:2026-01-05:2026-01-07:rowing_specific:1:r3:2026-01-05:2026-01-07:strength:1:same_day_combined_training"
+              ]
+            },
+            "cmp_a30bbc4ede652e0e6113fea5@2026-01-07": {
+              "incomparable": [],
+              "limitations": [
+                "no_universal_evidence_state_ordering",
+                "bounded_candidate_set_not_global_optimum"
+              ],
+              "material_unknowns": [],
+              "supported_disadvantages": [],
+              "supported_dominance": false,
+              "supported_improvements": [],
+              "unmatched_material": []
+            }
+          },
+          "candidate_path_observations": [],
+          "comparison": {
+            "incomparable": [],
+            "limitations": [
+              "no_universal_evidence_state_ordering",
+              "bounded_candidate_set_not_global_optimum"
+            ],
+            "material_unknowns": [],
+            "supported_disadvantages": [],
+            "supported_dominance": true,
+            "supported_improvements": [
+              "recovery:flexible_complete_rest:r3:2026-01-05:2026-01-07",
+              "recovery:planned_complete_rest:r3:2026-01-05:2026-01-07:2026-01-06"
+            ],
+            "unmatched_material": []
+          },
+          "complete_rest_capacity_proof": {
+            "candidate_id": "cmp_679af35feb4dec5deadc6914@2026-01-05|cmp_a30bbc4ede652e0e6113fea5@2026-01-07",
+            "periods": [
+              {
+                "accounting_basis": "generated_workload_vs_effective_daily_capacity",
+                "additional_flexible_rest_required": 0,
+                "aggregate_capacity_before_additional_rest_minutes": 195,
+                "allocation_period_id": "r3:2026-01-05:2026-01-07",
+                "authorized_generated_workload_minutes": 65,
+                "candidate_id": "cmp_679af35feb4dec5deadc6914@2026-01-05|cmp_a30bbc4ede652e0e6113fea5@2026-01-07",
+                "classification": "supported_rest_preference_satisfied",
+                "eligible_rest_dates": [
+                  "2026-01-05",
+                  "2026-01-06",
+                  "2026-01-07"
+                ],
+                "evidence_complete": true,
+                "excluded_rest_dates": [],
+                "fixed_complete_rest_dates": [],
+                "limitations": [
+                  "empty_history_does_not_establish_actual_rest",
+                  "flexible_preference_is_not_hard_eligibility"
+                ],
+                "optimistic_capacity_loss_minutes": 0,
+                "optimistic_reserved_rest_dates": [],
+                "proven_shortfall_minutes": 0,
+                "rationale": "optimistic_bound_is_not_calendar_selection_or_recovery_feasibility",
+                "remaining_capacity_upper_bound_minutes": 195
+              }
+            ]
+          },
+          "config": {
+            "depth": 2,
+            "evaluations": 145,
+            "first_operations": 96,
+            "raw_attempts": 580,
+            "second_operations": 48
+          },
+          "conservation": {
+            "allocation_segments_original": [
+              "r3:2026-01-05:2026-01-07",
+              "r3:2026-01-05:2026-01-07"
+            ],
+            "allocation_segments_selected": [
+              "r3:2026-01-05:2026-01-07",
+              "r3:2026-01-05:2026-01-07"
+            ],
+            "component_identity_conserved": true,
+            "physical_minutes_original": 65,
+            "physical_minutes_selected": 65
+          },
+          "execution_classification": "automatic_only",
+          "fixture": "depth_two_rest_and_primary_easy_resolution",
+          "hard_ineligible_representative_reasons": {},
+          "instrumented_bytes": 85458,
+          "matched_selected_findings": [
+            {
+              "affected_dates": [
+                "2026-01-05",
+                "2026-01-07"
+              ],
+              "applicability": "applicable",
+              "component_lineage": [],
+              "consideration": "flexible_complete_rest_preference",
+              "evidence_status": "supported_favorable",
+              "finding_id": "recovery:flexible_complete_rest:r3:2026-01-05:2026-01-07",
+              "materiality": "contextual",
+              "provenance": [
+                "complete_rest_period_accounting",
+                "recovery_intent"
+              ],
+              "rationale": [
+                "calendar_level_opportunity_not_physiological_feasibility",
+                "supported_flexible_rest_preference_satisfied"
+              ],
+              "relationship": "allocation_period_complete_rest"
+            },
+            {
+              "affected_dates": [
+                "2026-01-06"
+              ],
+              "applicability": "applicable",
+              "component_lineage": [],
+              "consideration": "supported_planned_complete_rest_opportunity",
+              "evidence_status": "supported_favorable",
+              "finding_id": "recovery:planned_complete_rest:r3:2026-01-05:2026-01-07:2026-01-06",
+              "materiality": "contextual",
+              "provenance": [
+                "complete_rest_period_accounting",
+                "dated_constraints"
+              ],
+              "rationale": [
+                "planned_date_supported_in_this_candidate",
+                "planned_opportunity_is_not_physiological_feasibility"
+              ],
+              "relationship": "planned_complete_rest_opportunity"
+            }
+          ],
+          "moved_component_id": "cmp_679af35feb4dec5deadc6914",
+          "ordinary_bytes": 84006,
+          "ordinary_output_has_benchmark_measurement": false,
+          "original_candidate_id": "original",
+          "original_component_dates": [
+            [
+              "cmp_679af35feb4dec5deadc6914",
+              "r3:2026-01-05:2026-01-07:strength:1",
+              "2026-01-06"
+            ],
+            [
+              "cmp_a30bbc4ede652e0e6113fea5",
+              "r3:2026-01-05:2026-01-07:rowing_specific:1",
+              "2026-01-05"
+            ]
+          ],
+          "original_concerns": [
+            {
+              "affected_dates": [
+                "2026-01-05",
+                "2026-01-07"
+              ],
+              "applicability": "applicable",
+              "component_lineage": [],
+              "consideration": "flexible_complete_rest_preference",
+              "evidence_status": "supported_concern",
+              "finding_id": "recovery:flexible_complete_rest:r3:2026-01-05:2026-01-07",
+              "materiality": "contextual",
+              "provenance": [
+                "complete_rest_period_accounting",
+                "recovery_intent"
+              ],
+              "rationale": [
+                "flexible_preference_is_not_hard_eligibility",
+                "supported_flexible_rest_preference_unsatisfied"
+              ],
+              "relationship": "allocation_period_complete_rest"
+            },
+            {
+              "affected_dates": [
+                "2026-01-06"
+              ],
+              "applicability": "applicable",
+              "component_lineage": [],
+              "consideration": "supported_planned_complete_rest_opportunity",
+              "evidence_status": "supported_concern",
+              "finding_id": "recovery:planned_complete_rest:r3:2026-01-05:2026-01-07:2026-01-06",
+              "materiality": "contextual",
+              "provenance": [
+                "complete_rest_period_accounting",
+                "dated_constraints"
+              ],
+              "rationale": [
+                "planned_date_not_complete_rest_in_this_candidate",
+                "planned_opportunity_is_not_physiological_feasibility"
+              ],
+              "relationship": "planned_complete_rest_opportunity"
+            }
+          ],
+          "r5_r6_called": false,
+          "remaining_material_findings": [
+            {
+              "affected_dates": [
+                "2026-01-07"
+              ],
+              "applicability": "applicable",
+              "component_lineage": [
+                "r3:2026-01-05:2026-01-07:rowing_specific:1"
+              ],
+              "consideration": "primary_easy_endurance_requires_contextual_protection",
+              "evidence_status": "not_evaluated",
+              "finding_id": "component:r3:2026-01-05:2026-01-07:rowing_specific:1:developmental_protection",
+              "materiality": "material",
+              "provenance": [
+                "r4_component"
+              ],
+              "rationale": [
+                "date_recomputed_from_candidate",
+                "generated_role_not_invented",
+                "role_identification_is_not_placement_suitability"
+              ],
+              "relationship": "component_placement"
+            },
+            {
+              "affected_dates": [
+                "2026-01-07"
+              ],
+              "applicability": "applicable",
+              "component_lineage": [
+                "r3:2026-01-05:2026-01-07:rowing_specific:1"
+              ],
+              "consideration": "protect_key_developmental_stimulus",
+              "evidence_status": "not_evaluated",
+              "finding_id": "protection:developmental:r3:2026-01-05:2026-01-07:rowing_specific:1:protect_key_developmental_stimulus",
+              "materiality": "material",
+              "provenance": [
+                "cmp_679af35feb4dec5deadc6914@2026-01-05|cmp_a30bbc4ede652e0e6113fea5@2026-01-07",
+                "protection_requirements",
+                "r4_candidate_projection"
+              ],
+              "rationale": [
+                "date_only_does_not_establish_separation",
+                "developmental_importance_is_not_placement_suitability",
+                "existing_guards_remain_authoritative",
+                "no_new_spacing_or_acceptance_gate",
+                "op18_is_advisory_shadow_guidance",
+                "post_materialization_is_prospective_not_completed",
+                "production_role_and_race_demand_fields_may_be_unavailable"
+              ],
+              "relationship": "developmental_protection"
+            },
+            {
+              "affected_dates": [
+                "2026-01-05"
+              ],
+              "applicability": "applicable",
+              "component_lineage": [
+                "r3:2026-01-05:2026-01-07:strength:1"
+              ],
+              "consideration": "role_unknown_not_invented",
+              "evidence_status": "material_unknown",
+              "finding_id": "protection:developmental:r3:2026-01-05:2026-01-07:strength:1:role_unknown_not_invented",
+              "materiality": "material",
+              "provenance": [
+                "cmp_679af35feb4dec5deadc6914@2026-01-05|cmp_a30bbc4ede652e0e6113fea5@2026-01-07",
+                "protection_requirements",
+                "r4_candidate_projection"
+              ],
+              "rationale": [
+                "date_only_does_not_establish_separation",
+                "developmental_importance_is_not_placement_suitability",
+                "existing_guards_remain_authoritative",
+                "no_new_spacing_or_acceptance_gate",
+                "op18_is_advisory_shadow_guidance",
+                "post_materialization_is_prospective_not_completed",
+                "production_role_and_race_demand_fields_may_be_unavailable"
+              ],
+              "relationship": "developmental_protection"
+            }
+          ],
+          "scenario": "B",
+          "search": {
+            "candidate_projection_count": 5,
+            "deduplicated": true,
+            "evaluations": 6,
+            "max_depth": 2,
+            "max_evaluations": 145,
+            "max_first_operation_alternatives": 96,
+            "max_raw_generation_attempts": 580,
+            "max_second_operation_alternatives": 48,
+            "measurement": {
+              "attempted_allocation_period_ids": [
+                "r3:2026-01-05:2026-01-07"
+              ],
+              "distinct_evaluated_candidates": 6,
+              "distinct_evaluations_by_allocation_period": {
+                "r3:2026-01-05:2026-01-07": 7
+              },
+              "duplicate_generation_attempts": 2,
+              "elapsed_search_ms": 2.9214169999999817,
+              "eligible_evaluated_candidates": 6,
+              "evaluated_allocation_period_ids": [
+                "r3:2026-01-05:2026-01-07"
+              ],
+              "first_operation_evaluations": 3,
+              "generation_attempts_by_allocation_period": {
+                "r3:2026-01-05:2026-01-07": 7
+              },
+              "hard_ineligible_candidates": 0,
+              "maximum_actual_operation_depth": 2,
+              "operation_types_attempted": {
+                "move_depth_1": 3,
+                "move_depth_2": 4
+              },
+              "operation_types_evaluated": {
+                "move_depth_1": 3,
+                "move_depth_2": 2
+              },
+              "original_candidate_evaluations": 1,
+              "second_operation_evaluations": 2
+            },
+            "r5_r6_called": false,
+            "raw_generation_attempts": 7,
+            "rejection_counts": {},
+            "termination": "search_space_exhausted"
+          },
+          "selected_candidate_id": "cmp_679af35feb4dec5deadc6914@2026-01-05|cmp_a30bbc4ede652e0e6113fea5@2026-01-07",
+          "selected_component_dates": [
+            [
+              "cmp_679af35feb4dec5deadc6914",
+              "r3:2026-01-05:2026-01-07:strength:1",
+              "2026-01-05"
+            ],
+            [
+              "cmp_a30bbc4ede652e0e6113fea5",
+              "r3:2026-01-05:2026-01-07:rowing_specific:1",
+              "2026-01-07"
+            ]
+          ],
+          "selection_rationale": {
+            "comparison": {
+              "incomparable": [],
+              "limitations": [
+                "no_universal_evidence_state_ordering",
+                "bounded_candidate_set_not_global_optimum"
+              ],
+              "material_unknowns": [],
+              "supported_disadvantages": [],
+              "supported_dominance": true,
+              "supported_improvements": [
+                "recovery:flexible_complete_rest:r3:2026-01-05:2026-01-07",
+                "recovery:planned_complete_rest:r3:2026-01-05:2026-01-07:2026-01-06"
+              ],
+              "unmatched_material": []
+            },
+            "evidence_limitations": [
+              "selection_is_not_physiological_recovery_feasibility",
+              "selection_is_not_prescription_acceptance"
+            ],
+            "selection_status": "supported_dominance_selection"
+          },
+          "selection_status": "supported_dominance_selection",
+          "unresolved_tradeoffs": []
+        }
+      ],
+      "scenario": "B",
+      "source_artifact": "RECOVERY_AWARE_DB_SEARCH_SCENARIO_B_AUTOMATIC.json"
+    },
+    {
+      "kind": "determinism_checks",
+      "note": "Not included in the 32 independent combinations."
+    },
+    {
+      "kind": "automatic_reachability_verification",
+      "result": "selected identity matched the primary record under all four configurations; not counted as independent corpus executions.",
+      "scenarios": [
+        "A",
+        "D",
+        "G",
+        "H"
+      ]
+    }
+  ],
+  "version": "r9f5cdb-representative-corpus-1"
+}

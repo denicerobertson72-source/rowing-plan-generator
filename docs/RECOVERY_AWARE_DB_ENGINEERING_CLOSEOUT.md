@@ -1,0 +1,104 @@
+# Recovery-aware calendar distribution — D.B engineering closeout
+
+## Status and scope
+
+D.B is complete as bounded, diagnostic-first recovery-aware calendar distribution.
+It implements candidate-local exposure and recovery evidence; stable contextual
+finding identity; hard eligibility before comparison; evidence-qualified
+developmental/recovery comparison, trade-offs, incomparability, and original-calendar
+retention; deterministic canonical candidate identity/deduplication; exact
+prescription/component conservation; authoritative and continuous-sequence protection;
+complete-rest accounting; a candidate-independent capacity proof; and a structured
+reconciliation handoff consumed by the existing sole acceptance authority.
+
+This does not establish independent physiological recovery feasibility, revise R2/R3
+workload, create a second acceptance authority, or change live routing/persistence.
+Those boundaries remain F.5c.E and F.5d responsibilities.
+
+## Accepted production configuration
+
+Ordinary generation retains 37 total evaluations, 240 raw attempts, 24 first-operation
+alternatives, 12 second-operation alternatives, and maximum operation depth two.
+Private experimental limits and benchmark instrumentation are not public-generation or
+athlete-facing inputs. Operation ordering, eligibility, comparison, selection, and
+acceptance contracts remain unchanged by this closeout.
+
+## Evidence record
+
+Existing accepted artifacts contain 32 representative and 20 multi-period primary
+scenario/configuration combinations (52 total), 16 repeated performance combinations
+(160 measured repetitions), ten R4 component analyses, and five complete-V3 fixtures
+(25 measured repetitions). They preserve the distinction among automatic discovery,
+explicit-path evidence, warm-ups, unwarmed observations, repeated verification, and
+supplementary observations.
+
+The final local evidence is bounded: the 28-day public diagnostic was 528,376 bytes;
+actual local endpoint `JSONResponse` construction was 527,753 bytes; median complete
+V3 construction was about 14.49 seconds; one matched construction observation was
+14,138.547 ms, with R4 11,184.774 ms and R3 2,791.486 ms. The repository sets API
+`maxDuration` to 30 seconds. These values do not establish hosted latency, effective
+timeout, memory safety, concurrency, or a phase percentage from unrelated fixtures.
+The public payload excludes raw internal planner objects and benchmark-only fields.
+
+## Accepted limitations and deferred opportunities
+
+Some supported improvements are not reached with production bounds; expanded bounds
+can find dominance that the production configuration misses; depth two cannot encode
+three-or-more independent relocations; and internal diagnostic representation grows
+with candidate/calendar complexity. Further phase decomposition is warranted only if
+an operational performance problem appears. Search-breadth/depth increases,
+conflict-directed prioritization, iterative/global or per-period refinement, internal
+diagnostic restructuring, public-payload changes, and performance optimization are
+deferred through D.C and the supervised pilot. No demonstrated response-size blocker
+exists; memory and hosted performance are unmeasured risks, not established blockers.
+
+## D.C verification and hosted prerequisites
+
+D.C must run the full Python and applicable frontend/browser regressions; structural
+and prescription conservation; recovery selection/reconciliation; sole-acceptance
+authority/precedence; diagnostic-only/private-data isolation; developer allowlist and
+authenticated read-only API behavior; selective task-relevant staging preparation;
+deployment verification; hosted authorized diagnostic execution; and comparison with
+the accepted C.2 production diagnostic where applicable. It must distinguish intended
+output changes from regressions.
+
+### D.C.1b browser-observation correction
+
+The D.C.1a focused browser diagnosis established a test-observation timing-margin
+limitation: isolated live V2 profile save and generation with no preferred long-session
+day succeeded twice, while the matching generation response arrived near the former
+15-second observer boundary. The original failed request trace was unavailable, so its
+exact failure mechanism cannot be reconstructed. No production regression was
+established. D.C.1b therefore changes only the matching browser-test response observer
+from 15 to 30 seconds; request observation remains five seconds, the exact HTTP 200
+assertion remains required, and no retry, delay, production timeout, or application
+behavior changes. Complete Python and browser regression remains required. The browser
+test correction is separate from the D.B recovery-aware placement implementation.
+
+### D.C.1 final regression acceptance
+
+The owner completed the full local regressions in the normal macOS Terminal:
+`PYTHONDONTWRITEBYTECODE=1 python3 -m pytest -q` completed with 855 passed in
+750.83 seconds, and `npm run test:e2e` completed with 30 passed and two skipped in
+36.9 seconds (all 32 browser entries processed). No test failure was reported, and
+the empty preferred-long-session-day browser test passed in the complete suite.
+The terminal wrapper subsequently attempted to assign zsh's reserved `status`
+parameter, so its exit-status capture failed after the successful summaries; this
+is a wrapper limitation, not a regression failure. The owner accepts the completed
+summaries. Remaining steps are selective staging review, commit authorization,
+deployment, and hosted acceptance verification; neither has been performed here.
+
+Before production acceptance, the owner/engineering workflow must verify the Vercel
+project plan, Fluid Compute state, effective deployed duration, memory allocation,
+and whether `maxDuration: 30` is effective. It must then make one existing-authorized
+hosted diagnostic request and record response success, execution duration, response
+delivery/size, allowlist enforcement, no plan/live-state mutation, and diagnostic-only
+and private-data protections. Dashboard facts are not inferred from repository files.
+
+## Ownership boundaries
+
+F.5c.E owns independent recovery feasibility; F.5d owns upstream prescription
+reconsideration/reconciliation; F.6–F.9 own the remaining developmental, intensity,
+target, and longitudinal evidence; and R9H owns remaining athlete-facing, timing,
+competition, and related controls. RD01–RD74, EC-01–EC-10, and approved coaching
+specifications remain unchanged.

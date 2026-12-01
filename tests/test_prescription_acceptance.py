@@ -13,11 +13,12 @@ def _category(*decisions):
     return {"original_proposal": {"physical_minutes": 500, "rowing_specific_minutes": 300, "strength_minutes": 150, "general_aerobic_minutes": 50}, "restriction_evidence": {"global_hard_restriction": False}, "decisions": list(decisions)}
 
 
-def _build(*, dose=None, category=None, scheduling=None, materialization=None, proposal_context=None):
+def _build(*, dose=None, category=None, scheduling=None, materialization=None, proposal_context=None, recovery_handoff=None):
     return build_prescription_acceptance_decision(
         sustainable_dose=dose or _dose(), category_progression=category or _category(_decision()),
         scheduling_feasibility=scheduling, workout_materialization_feasibility=materialization,
         proposal_context=proposal_context,
+        recovery_reconciliation_handoff=recovery_handoff,
     ).to_dict()
 
 
@@ -77,6 +78,42 @@ def test_nonapplicable_capability_gaps_do_not_influence_acceptance_and_original_
     assert first["original_proposal"] == category["original_proposal"]
     assert first == second
     assert first["diagnostic_only"] is True and first["prescription_unchanged"] is True
+
+
+def test_recovery_reconciliation_evidence_uses_existing_acceptance_materiality_pathway():
+    material = {"records": ({
+        "problem_id": "recovery:authority", "classification": "material_unresolved_evidence",
+        "materiality": "material", "applicability": "selected_candidate_evidence",
+        "acceptance_requirement": "required_demanding_double_authorization",
+        "provenance": ("fixture",), "limitations": ("authorization_unknown",),
+    },)}
+    result = _build(recovery_handoff=material)
+    assert result["acceptance_status"] == "review_required"
+    assert "recovery_reconciliation_review:required_demanding_double_authorization" in result["material_unresolved_requirements"]
+    assert "applicable_material_recovery_reconciliation_evidence_requires_review" in result["rationale_codes"]
+
+
+def test_recovery_shortfall_preference_and_search_evidence_are_informational_to_acceptance():
+    handoff = {"records": (
+        {"problem_id": "recovery:shortfall", "classification": "proven_aggregate_capacity_shortfall", "materiality": "material", "applicability": "selected_candidate_evidence"},
+        {"problem_id": "recovery:search", "classification": "bounded_search_limitation", "materiality": "contextual", "applicability": "selected_candidate_evidence"},
+        {"problem_id": "recovery:optional", "classification": "nonessential_uncertainty", "materiality": "nonessential", "applicability": "selected_candidate_evidence"},
+    )}
+    result = _build(recovery_handoff=handoff)
+    assert result["acceptance_status"] == "provisional"
+    assert not result["material_unresolved_requirements"]
+    assert {item["problem_id"] for item in result["nonapplicable_evidence_gaps"] if "problem_id" in item} == {"recovery:shortfall", "recovery:search", "recovery:optional"}
+
+
+def test_comparative_material_uncertainty_requires_an_established_acceptance_requirement():
+    handoff = {"records": ({
+        "problem_id": "recovery:comparative", "classification": "material_unresolved_comparative_evidence",
+        "materiality": "material", "applicability": "selected_candidate_evidence",
+    },)}
+    result = _build(recovery_handoff=handoff)
+    assert result["acceptance_status"] == "provisional"
+    assert not result["material_unresolved_requirements"]
+    assert result["nonapplicable_evidence_gaps"][0]["problem_id"] == "recovery:comparative"
 
 
 def test_private_readiness_and_assessment_are_explicitly_excluded():

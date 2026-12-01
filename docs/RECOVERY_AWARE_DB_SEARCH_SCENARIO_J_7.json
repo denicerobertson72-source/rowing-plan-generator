@@ -1,0 +1,3697 @@
+[
+  {
+    "authority_evidence": {
+      "cmp_ab39242784abf11581c5ced8@2026-01-06": {
+        "active_physical_minutes_complete": {
+          "2026-01-05": true,
+          "2026-01-06": true,
+          "2026-01-07": true,
+          "2026-01-08": true,
+          "2026-01-09": true,
+          "2026-01-10": true,
+          "2026-01-11": true
+        },
+        "fixed_commitment_exposure_ids": [],
+        "historical_uncompleted_audit_ids": [],
+        "unknown_duration_physical_dates": []
+      },
+      "cmp_ab39242784abf11581c5ced8@2026-01-06|cmp_c936ebb9eac69b91071827b6@2026-01-06": {
+        "active_physical_minutes_complete": {
+          "2026-01-05": true,
+          "2026-01-06": true,
+          "2026-01-07": true,
+          "2026-01-08": true,
+          "2026-01-09": true,
+          "2026-01-10": true,
+          "2026-01-11": true
+        },
+        "fixed_commitment_exposure_ids": [],
+        "historical_uncompleted_audit_ids": [],
+        "unknown_duration_physical_dates": []
+      },
+      "cmp_ab39242784abf11581c5ced8@2026-01-06|cmp_c936ebb9eac69b91071827b6@2026-01-07": {
+        "active_physical_minutes_complete": {
+          "2026-01-05": true,
+          "2026-01-06": true,
+          "2026-01-07": true,
+          "2026-01-08": true,
+          "2026-01-09": true,
+          "2026-01-10": true,
+          "2026-01-11": true
+        },
+        "fixed_commitment_exposure_ids": [],
+        "historical_uncompleted_audit_ids": [],
+        "unknown_duration_physical_dates": []
+      },
+      "cmp_ab39242784abf11581c5ced8@2026-01-06|cmp_c936ebb9eac69b91071827b6@2026-01-08": {
+        "active_physical_minutes_complete": {
+          "2026-01-05": true,
+          "2026-01-06": true,
+          "2026-01-07": true,
+          "2026-01-08": true,
+          "2026-01-09": true,
+          "2026-01-10": true,
+          "2026-01-11": true
+        },
+        "fixed_commitment_exposure_ids": [],
+        "historical_uncompleted_audit_ids": [],
+        "unknown_duration_physical_dates": []
+      },
+      "cmp_ab39242784abf11581c5ced8@2026-01-06|cmp_c936ebb9eac69b91071827b6@2026-01-09": {
+        "active_physical_minutes_complete": {
+          "2026-01-05": true,
+          "2026-01-06": true,
+          "2026-01-07": true,
+          "2026-01-08": true,
+          "2026-01-09": true,
+          "2026-01-10": true,
+          "2026-01-11": true
+        },
+        "fixed_commitment_exposure_ids": [],
+        "historical_uncompleted_audit_ids": [],
+        "unknown_duration_physical_dates": []
+      },
+      "cmp_ab39242784abf11581c5ced8@2026-01-07": {
+        "active_physical_minutes_complete": {
+          "2026-01-05": true,
+          "2026-01-06": true,
+          "2026-01-07": true,
+          "2026-01-08": true,
+          "2026-01-09": true,
+          "2026-01-10": true,
+          "2026-01-11": true
+        },
+        "fixed_commitment_exposure_ids": [],
+        "historical_uncompleted_audit_ids": [],
+        "unknown_duration_physical_dates": []
+      },
+      "cmp_ab39242784abf11581c5ced8@2026-01-08": {
+        "active_physical_minutes_complete": {
+          "2026-01-05": true,
+          "2026-01-06": true,
+          "2026-01-07": true,
+          "2026-01-08": true,
+          "2026-01-09": true,
+          "2026-01-10": true,
+          "2026-01-11": true
+        },
+        "fixed_commitment_exposure_ids": [],
+        "historical_uncompleted_audit_ids": [],
+        "unknown_duration_physical_dates": []
+      },
+      "cmp_ab39242784abf11581c5ced8@2026-01-09": {
+        "active_physical_minutes_complete": {
+          "2026-01-05": true,
+          "2026-01-06": true,
+          "2026-01-07": true,
+          "2026-01-08": true,
+          "2026-01-09": true,
+          "2026-01-10": true,
+          "2026-01-11": true
+        },
+        "fixed_commitment_exposure_ids": [],
+        "historical_uncompleted_audit_ids": [],
+        "unknown_duration_physical_dates": []
+      },
+      "cmp_ab39242784abf11581c5ced8@2026-01-10": {
+        "active_physical_minutes_complete": {
+          "2026-01-05": true,
+          "2026-01-06": true,
+          "2026-01-07": true,
+          "2026-01-08": true,
+          "2026-01-09": true,
+          "2026-01-10": true,
+          "2026-01-11": true
+        },
+        "fixed_commitment_exposure_ids": [],
+        "historical_uncompleted_audit_ids": [],
+        "unknown_duration_physical_dates": []
+      },
+      "cmp_ab39242784abf11581c5ced8@2026-01-11": {
+        "active_physical_minutes_complete": {
+          "2026-01-05": true,
+          "2026-01-06": true,
+          "2026-01-07": true,
+          "2026-01-08": true,
+          "2026-01-09": true,
+          "2026-01-10": true,
+          "2026-01-11": true
+        },
+        "fixed_commitment_exposure_ids": [],
+        "historical_uncompleted_audit_ids": [],
+        "unknown_duration_physical_dates": []
+      },
+      "cmp_c936ebb9eac69b91071827b6@2026-01-06": {
+        "active_physical_minutes_complete": {
+          "2026-01-05": true,
+          "2026-01-06": true,
+          "2026-01-07": true,
+          "2026-01-08": true,
+          "2026-01-09": true,
+          "2026-01-10": true,
+          "2026-01-11": true
+        },
+        "fixed_commitment_exposure_ids": [],
+        "historical_uncompleted_audit_ids": [],
+        "unknown_duration_physical_dates": []
+      },
+      "cmp_c936ebb9eac69b91071827b6@2026-01-07": {
+        "active_physical_minutes_complete": {
+          "2026-01-05": true,
+          "2026-01-06": true,
+          "2026-01-07": true,
+          "2026-01-08": true,
+          "2026-01-09": true,
+          "2026-01-10": true,
+          "2026-01-11": true
+        },
+        "fixed_commitment_exposure_ids": [],
+        "historical_uncompleted_audit_ids": [],
+        "unknown_duration_physical_dates": []
+      },
+      "original": {
+        "active_physical_minutes_complete": {
+          "2026-01-05": true,
+          "2026-01-06": true,
+          "2026-01-07": true,
+          "2026-01-08": true,
+          "2026-01-09": true,
+          "2026-01-10": true,
+          "2026-01-11": true
+        },
+        "fixed_commitment_exposure_ids": [],
+        "historical_uncompleted_audit_ids": [],
+        "unknown_duration_physical_dates": []
+      }
+    },
+    "calendar_structure": {
+      "allocation_period_count": 1,
+      "allocation_period_ids": [
+        "r3:2026-01-05:2026-01-11"
+      ],
+      "calendar_days": 7,
+      "generated_component_count": 2
+    },
+    "candidate_comparisons": null,
+    "candidate_path_observations": [],
+    "comparison": {
+      "incomparable": [],
+      "limitations": [
+        "no_universal_evidence_state_ordering",
+        "bounded_candidate_set_not_global_optimum"
+      ],
+      "material_unknowns": [],
+      "supported_disadvantages": [],
+      "supported_dominance": true,
+      "supported_improvements": [
+        "protection:interaction:r3:2026-01-05:2026-01-11:rowing_specific:1:r3:2026-01-05:2026-01-11:strength:1:same_day_combined_training"
+      ],
+      "unmatched_material": []
+    },
+    "complete_rest_capacity_proof": {
+      "candidate_id": "cmp_ab39242784abf11581c5ced8@2026-01-06|cmp_c936ebb9eac69b91071827b6@2026-01-08",
+      "periods": [
+        {
+          "accounting_basis": "generated_workload_vs_effective_daily_capacity",
+          "additional_flexible_rest_required": null,
+          "aggregate_capacity_before_additional_rest_minutes": 455,
+          "allocation_period_id": "r3:2026-01-05:2026-01-11",
+          "authorized_generated_workload_minutes": 65,
+          "candidate_id": "cmp_ab39242784abf11581c5ced8@2026-01-06|cmp_c936ebb9eac69b91071827b6@2026-01-08",
+          "classification": "unresolved_capacity_or_rest_preference_evidence",
+          "eligible_rest_dates": [
+            "2026-01-05",
+            "2026-01-06",
+            "2026-01-07",
+            "2026-01-08",
+            "2026-01-09",
+            "2026-01-10",
+            "2026-01-11"
+          ],
+          "evidence_complete": false,
+          "excluded_rest_dates": [],
+          "fixed_complete_rest_dates": [],
+          "limitations": [
+            "empty_history_does_not_establish_actual_rest",
+            "flexible_preference_is_not_hard_eligibility"
+          ],
+          "optimistic_capacity_loss_minutes": 0,
+          "optimistic_reserved_rest_dates": [],
+          "proven_shortfall_minutes": 0,
+          "rationale": "optimistic_bound_is_not_calendar_selection_or_recovery_feasibility",
+          "remaining_capacity_upper_bound_minutes": 455
+        }
+      ]
+    },
+    "concern_coverage": [
+      {
+        "allocation_period_ids": [
+          "r3:2026-01-05:2026-01-11"
+        ],
+        "distinct_evaluation_events_in_concern_period": 16,
+        "evaluated_candidate_ids": [
+          "cmp_ab39242784abf11581c5ced8@2026-01-06",
+          "cmp_ab39242784abf11581c5ced8@2026-01-06|cmp_c936ebb9eac69b91071827b6@2026-01-06",
+          "cmp_ab39242784abf11581c5ced8@2026-01-06|cmp_c936ebb9eac69b91071827b6@2026-01-07",
+          "cmp_ab39242784abf11581c5ced8@2026-01-06|cmp_c936ebb9eac69b91071827b6@2026-01-08",
+          "cmp_ab39242784abf11581c5ced8@2026-01-06|cmp_c936ebb9eac69b91071827b6@2026-01-09",
+          "cmp_ab39242784abf11581c5ced8@2026-01-07",
+          "cmp_ab39242784abf11581c5ced8@2026-01-08",
+          "cmp_ab39242784abf11581c5ced8@2026-01-09",
+          "cmp_ab39242784abf11581c5ced8@2026-01-10",
+          "cmp_ab39242784abf11581c5ced8@2026-01-11",
+          "cmp_c936ebb9eac69b91071827b6@2026-01-06",
+          "cmp_c936ebb9eac69b91071827b6@2026-01-07"
+        ],
+        "finding_id": "protection:interaction:r3:2026-01-05:2026-01-11:rowing_specific:1:r3:2026-01-05:2026-01-11:strength:1:same_day_combined_training",
+        "generation_attempts_in_concern_period": 12,
+        "original_state": "supported_concern",
+        "resolved_by_evaluated_candidate_ids": [
+          "cmp_ab39242784abf11581c5ced8@2026-01-06",
+          "cmp_ab39242784abf11581c5ced8@2026-01-06|cmp_c936ebb9eac69b91071827b6@2026-01-07",
+          "cmp_ab39242784abf11581c5ced8@2026-01-06|cmp_c936ebb9eac69b91071827b6@2026-01-08",
+          "cmp_ab39242784abf11581c5ced8@2026-01-06|cmp_c936ebb9eac69b91071827b6@2026-01-09",
+          "cmp_ab39242784abf11581c5ced8@2026-01-07",
+          "cmp_ab39242784abf11581c5ced8@2026-01-08",
+          "cmp_ab39242784abf11581c5ced8@2026-01-09",
+          "cmp_ab39242784abf11581c5ced8@2026-01-10",
+          "cmp_ab39242784abf11581c5ced8@2026-01-11",
+          "cmp_c936ebb9eac69b91071827b6@2026-01-06",
+          "cmp_c936ebb9eac69b91071827b6@2026-01-07"
+        ],
+        "resolved_in_selected_candidate": true,
+        "selected_state": "supported_not_applicable"
+      }
+    ],
+    "config": {
+      "depth": 2,
+      "evaluations": 13,
+      "first_operations": 8,
+      "raw_attempts": 52,
+      "second_operations": 4
+    },
+    "conservation": {
+      "allocation_segments_original": [
+        "r3:2026-01-05:2026-01-11",
+        "r3:2026-01-05:2026-01-11"
+      ],
+      "allocation_segments_selected": [
+        "r3:2026-01-05:2026-01-11",
+        "r3:2026-01-05:2026-01-11"
+      ],
+      "component_identity_conserved": true,
+      "physical_minutes_original": 65,
+      "physical_minutes_selected": 65
+    },
+    "execution_classification": "automatic_only",
+    "fixture": "horizon_scaled_multi_period_peak_power_reference",
+    "hard_ineligible_representative_reasons": {},
+    "instrumented_bytes": 262211,
+    "matched_selected_findings": [
+      {
+        "affected_dates": [
+          "2026-01-06",
+          "2026-01-08"
+        ],
+        "applicability": "not_applicable_after_candidate_evaluation",
+        "component_lineage": [
+          "r3:2026-01-05:2026-01-11:rowing_specific:1",
+          "r3:2026-01-05:2026-01-11:strength:1"
+        ],
+        "consideration": "peak_power_with_explosive_strength_neuromuscular_overlap",
+        "evidence_status": "supported_not_applicable",
+        "finding_id": "protection:interaction:r3:2026-01-05:2026-01-11:rowing_specific:1:r3:2026-01-05:2026-01-11:strength:1:same_day_combined_training",
+        "materiality": "contextual",
+        "provenance": [
+          "OP-08",
+          "OP-09",
+          "benchmark_coach",
+          "protection_requirements"
+        ],
+        "rationale": [
+          "candidate_specific_protection_recomputed",
+          "relationship_conditions_not_present"
+        ],
+        "relationship": "same_day_combined_training"
+      }
+    ],
+    "moved_component_id": "cmp_c936ebb9eac69b91071827b6",
+    "ordinary_bytes": 260753,
+    "ordinary_output_has_benchmark_measurement": false,
+    "original_candidate_id": "original",
+    "original_component_dates": [
+      [
+        "cmp_ab39242784abf11581c5ced8",
+        "r3:2026-01-05:2026-01-11:rowing_specific:1",
+        "2026-01-05"
+      ],
+      [
+        "cmp_c936ebb9eac69b91071827b6",
+        "r3:2026-01-05:2026-01-11:strength:1",
+        "2026-01-05"
+      ]
+    ],
+    "original_concerns": [
+      {
+        "affected_dates": [
+          "2026-01-05"
+        ],
+        "applicability": "applicable",
+        "component_lineage": [
+          "r3:2026-01-05:2026-01-11:rowing_specific:1",
+          "r3:2026-01-05:2026-01-11:strength:1"
+        ],
+        "consideration": "peak_power_with_explosive_strength_neuromuscular_overlap",
+        "evidence_status": "supported_concern",
+        "finding_id": "protection:interaction:r3:2026-01-05:2026-01-11:rowing_specific:1:r3:2026-01-05:2026-01-11:strength:1:same_day_combined_training",
+        "materiality": "material",
+        "provenance": [
+          "OP-08",
+          "OP-09",
+          "benchmark_coach",
+          "protection_requirements"
+        ],
+        "rationale": [
+          "candidate_specific_protection_recomputed",
+          "protect_key_stimulus_and_review_order"
+        ],
+        "relationship": "same_day_combined_training"
+      }
+    ],
+    "r5_r6_called": false,
+    "remaining_material_findings": [
+      {
+        "affected_dates": [
+          "2026-01-06"
+        ],
+        "applicability": "applicable",
+        "component_lineage": [
+          "r3:2026-01-05:2026-01-11:rowing_specific:1"
+        ],
+        "consideration": "role_unknown_not_invented",
+        "evidence_status": "material_unknown",
+        "finding_id": "protection:developmental:r3:2026-01-05:2026-01-11:rowing_specific:1:role_unknown_not_invented",
+        "materiality": "material",
+        "provenance": [
+          "cmp_ab39242784abf11581c5ced8@2026-01-06|cmp_c936ebb9eac69b91071827b6@2026-01-08",
+          "protection_requirements",
+          "r4_candidate_projection"
+        ],
+        "rationale": [
+          "date_only_does_not_establish_separation",
+          "developmental_importance_is_not_placement_suitability",
+          "existing_guards_remain_authoritative",
+          "no_new_spacing_or_acceptance_gate",
+          "op18_is_advisory_shadow_guidance",
+          "post_materialization_is_prospective_not_completed",
+          "production_role_and_race_demand_fields_may_be_unavailable"
+        ],
+        "relationship": "developmental_protection"
+      },
+      {
+        "affected_dates": [
+          "2026-01-08"
+        ],
+        "applicability": "applicable",
+        "component_lineage": [
+          "r3:2026-01-05:2026-01-11:strength:1"
+        ],
+        "consideration": "role_unknown_not_invented",
+        "evidence_status": "material_unknown",
+        "finding_id": "protection:developmental:r3:2026-01-05:2026-01-11:strength:1:role_unknown_not_invented",
+        "materiality": "material",
+        "provenance": [
+          "cmp_ab39242784abf11581c5ced8@2026-01-06|cmp_c936ebb9eac69b91071827b6@2026-01-08",
+          "protection_requirements",
+          "r4_candidate_projection"
+        ],
+        "rationale": [
+          "date_only_does_not_establish_separation",
+          "developmental_importance_is_not_placement_suitability",
+          "existing_guards_remain_authoritative",
+          "no_new_spacing_or_acceptance_gate",
+          "op18_is_advisory_shadow_guidance",
+          "post_materialization_is_prospective_not_completed",
+          "production_role_and_race_demand_fields_may_be_unavailable"
+        ],
+        "relationship": "developmental_protection"
+      },
+      {
+        "affected_dates": [
+          "2026-01-05",
+          "2026-01-11"
+        ],
+        "applicability": "applicable",
+        "component_lineage": [],
+        "consideration": "unresolved_capacity_or_rest_preference_evidence",
+        "evidence_status": "material_unknown",
+        "finding_id": "recovery:capacity_proof:r3:2026-01-05:2026-01-11",
+        "materiality": "material",
+        "provenance": [
+          "complete_rest_capacity_proof",
+          "complete_rest_period_accounting",
+          "recovery_daily_placement_context"
+        ],
+        "rationale": [
+          "capacity_or_rest_evidence_unresolved"
+        ],
+        "relationship": "allocation_period_capacity_proof"
+      }
+    ],
+    "scenario": "J",
+    "search": {
+      "candidate_projection_count": 12,
+      "deduplicated": true,
+      "evaluations": 13,
+      "max_depth": 2,
+      "max_evaluations": 13,
+      "max_first_operation_alternatives": 8,
+      "max_raw_generation_attempts": 52,
+      "max_second_operation_alternatives": 4,
+      "measurement": {
+        "attempted_allocation_period_ids": [
+          "r3:2026-01-05:2026-01-11"
+        ],
+        "distinct_evaluated_candidates": 13,
+        "distinct_evaluations_by_allocation_period": {
+          "r3:2026-01-05:2026-01-11": 16
+        },
+        "duplicate_generation_attempts": 0,
+        "elapsed_search_ms": 6.744417000000002,
+        "eligible_evaluated_candidates": 13,
+        "evaluated_allocation_period_ids": [
+          "r3:2026-01-05:2026-01-11"
+        ],
+        "first_operation_evaluations": 8,
+        "generation_attempts_by_allocation_period": {
+          "r3:2026-01-05:2026-01-11": 12
+        },
+        "hard_ineligible_candidates": 0,
+        "maximum_actual_operation_depth": 2,
+        "operation_types_attempted": {
+          "move_depth_1": 8,
+          "move_depth_2": 4
+        },
+        "operation_types_evaluated": {
+          "move_depth_1": 8,
+          "move_depth_2": 4
+        },
+        "original_candidate_evaluations": 1,
+        "second_operation_evaluations": 4
+      },
+      "r5_r6_called": false,
+      "raw_generation_attempts": 12,
+      "rejection_counts": {},
+      "termination": "evaluation_cap"
+    },
+    "selected_candidate_id": "cmp_ab39242784abf11581c5ced8@2026-01-06|cmp_c936ebb9eac69b91071827b6@2026-01-08",
+    "selected_component_dates": [
+      [
+        "cmp_ab39242784abf11581c5ced8",
+        "r3:2026-01-05:2026-01-11:rowing_specific:1",
+        "2026-01-06"
+      ],
+      [
+        "cmp_c936ebb9eac69b91071827b6",
+        "r3:2026-01-05:2026-01-11:strength:1",
+        "2026-01-08"
+      ]
+    ],
+    "selection_rationale": {
+      "comparison": {
+        "incomparable": [],
+        "limitations": [
+          "no_universal_evidence_state_ordering",
+          "bounded_candidate_set_not_global_optimum"
+        ],
+        "material_unknowns": [],
+        "supported_disadvantages": [],
+        "supported_dominance": true,
+        "supported_improvements": [
+          "protection:interaction:r3:2026-01-05:2026-01-11:rowing_specific:1:r3:2026-01-05:2026-01-11:strength:1:same_day_combined_training"
+        ],
+        "unmatched_material": []
+      },
+      "evidence_limitations": [
+        "selection_is_not_physiological_recovery_feasibility",
+        "selection_is_not_prescription_acceptance"
+      ],
+      "selection_status": "supported_dominance_selection"
+    },
+    "selection_status": "supported_dominance_selection",
+    "subcase": "7_days",
+    "unresolved_tradeoffs": []
+  },
+  {
+    "authority_evidence": {
+      "cmp_ab39242784abf11581c5ced8@2026-01-06": {
+        "active_physical_minutes_complete": {
+          "2026-01-05": true,
+          "2026-01-06": true,
+          "2026-01-07": true,
+          "2026-01-08": true,
+          "2026-01-09": true,
+          "2026-01-10": true,
+          "2026-01-11": true
+        },
+        "fixed_commitment_exposure_ids": [],
+        "historical_uncompleted_audit_ids": [],
+        "unknown_duration_physical_dates": []
+      },
+      "cmp_ab39242784abf11581c5ced8@2026-01-06|cmp_c936ebb9eac69b91071827b6@2026-01-06": {
+        "active_physical_minutes_complete": {
+          "2026-01-05": true,
+          "2026-01-06": true,
+          "2026-01-07": true,
+          "2026-01-08": true,
+          "2026-01-09": true,
+          "2026-01-10": true,
+          "2026-01-11": true
+        },
+        "fixed_commitment_exposure_ids": [],
+        "historical_uncompleted_audit_ids": [],
+        "unknown_duration_physical_dates": []
+      },
+      "cmp_ab39242784abf11581c5ced8@2026-01-06|cmp_c936ebb9eac69b91071827b6@2026-01-07": {
+        "active_physical_minutes_complete": {
+          "2026-01-05": true,
+          "2026-01-06": true,
+          "2026-01-07": true,
+          "2026-01-08": true,
+          "2026-01-09": true,
+          "2026-01-10": true,
+          "2026-01-11": true
+        },
+        "fixed_commitment_exposure_ids": [],
+        "historical_uncompleted_audit_ids": [],
+        "unknown_duration_physical_dates": []
+      },
+      "cmp_ab39242784abf11581c5ced8@2026-01-06|cmp_c936ebb9eac69b91071827b6@2026-01-08": {
+        "active_physical_minutes_complete": {
+          "2026-01-05": true,
+          "2026-01-06": true,
+          "2026-01-07": true,
+          "2026-01-08": true,
+          "2026-01-09": true,
+          "2026-01-10": true,
+          "2026-01-11": true
+        },
+        "fixed_commitment_exposure_ids": [],
+        "historical_uncompleted_audit_ids": [],
+        "unknown_duration_physical_dates": []
+      },
+      "cmp_ab39242784abf11581c5ced8@2026-01-06|cmp_c936ebb9eac69b91071827b6@2026-01-09": {
+        "active_physical_minutes_complete": {
+          "2026-01-05": true,
+          "2026-01-06": true,
+          "2026-01-07": true,
+          "2026-01-08": true,
+          "2026-01-09": true,
+          "2026-01-10": true,
+          "2026-01-11": true
+        },
+        "fixed_commitment_exposure_ids": [],
+        "historical_uncompleted_audit_ids": [],
+        "unknown_duration_physical_dates": []
+      },
+      "cmp_ab39242784abf11581c5ced8@2026-01-06|cmp_c936ebb9eac69b91071827b6@2026-01-10": {
+        "active_physical_minutes_complete": {
+          "2026-01-05": true,
+          "2026-01-06": true,
+          "2026-01-07": true,
+          "2026-01-08": true,
+          "2026-01-09": true,
+          "2026-01-10": true,
+          "2026-01-11": true
+        },
+        "fixed_commitment_exposure_ids": [],
+        "historical_uncompleted_audit_ids": [],
+        "unknown_duration_physical_dates": []
+      },
+      "cmp_ab39242784abf11581c5ced8@2026-01-06|cmp_c936ebb9eac69b91071827b6@2026-01-11": {
+        "active_physical_minutes_complete": {
+          "2026-01-05": true,
+          "2026-01-06": true,
+          "2026-01-07": true,
+          "2026-01-08": true,
+          "2026-01-09": true,
+          "2026-01-10": true,
+          "2026-01-11": true
+        },
+        "fixed_commitment_exposure_ids": [],
+        "historical_uncompleted_audit_ids": [],
+        "unknown_duration_physical_dates": []
+      },
+      "cmp_ab39242784abf11581c5ced8@2026-01-07": {
+        "active_physical_minutes_complete": {
+          "2026-01-05": true,
+          "2026-01-06": true,
+          "2026-01-07": true,
+          "2026-01-08": true,
+          "2026-01-09": true,
+          "2026-01-10": true,
+          "2026-01-11": true
+        },
+        "fixed_commitment_exposure_ids": [],
+        "historical_uncompleted_audit_ids": [],
+        "unknown_duration_physical_dates": []
+      },
+      "cmp_ab39242784abf11581c5ced8@2026-01-07|cmp_c936ebb9eac69b91071827b6@2026-01-06": {
+        "active_physical_minutes_complete": {
+          "2026-01-05": true,
+          "2026-01-06": true,
+          "2026-01-07": true,
+          "2026-01-08": true,
+          "2026-01-09": true,
+          "2026-01-10": true,
+          "2026-01-11": true
+        },
+        "fixed_commitment_exposure_ids": [],
+        "historical_uncompleted_audit_ids": [],
+        "unknown_duration_physical_dates": []
+      },
+      "cmp_ab39242784abf11581c5ced8@2026-01-07|cmp_c936ebb9eac69b91071827b6@2026-01-07": {
+        "active_physical_minutes_complete": {
+          "2026-01-05": true,
+          "2026-01-06": true,
+          "2026-01-07": true,
+          "2026-01-08": true,
+          "2026-01-09": true,
+          "2026-01-10": true,
+          "2026-01-11": true
+        },
+        "fixed_commitment_exposure_ids": [],
+        "historical_uncompleted_audit_ids": [],
+        "unknown_duration_physical_dates": []
+      },
+      "cmp_ab39242784abf11581c5ced8@2026-01-07|cmp_c936ebb9eac69b91071827b6@2026-01-08": {
+        "active_physical_minutes_complete": {
+          "2026-01-05": true,
+          "2026-01-06": true,
+          "2026-01-07": true,
+          "2026-01-08": true,
+          "2026-01-09": true,
+          "2026-01-10": true,
+          "2026-01-11": true
+        },
+        "fixed_commitment_exposure_ids": [],
+        "historical_uncompleted_audit_ids": [],
+        "unknown_duration_physical_dates": []
+      },
+      "cmp_ab39242784abf11581c5ced8@2026-01-07|cmp_c936ebb9eac69b91071827b6@2026-01-09": {
+        "active_physical_minutes_complete": {
+          "2026-01-05": true,
+          "2026-01-06": true,
+          "2026-01-07": true,
+          "2026-01-08": true,
+          "2026-01-09": true,
+          "2026-01-10": true,
+          "2026-01-11": true
+        },
+        "fixed_commitment_exposure_ids": [],
+        "historical_uncompleted_audit_ids": [],
+        "unknown_duration_physical_dates": []
+      },
+      "cmp_ab39242784abf11581c5ced8@2026-01-07|cmp_c936ebb9eac69b91071827b6@2026-01-10": {
+        "active_physical_minutes_complete": {
+          "2026-01-05": true,
+          "2026-01-06": true,
+          "2026-01-07": true,
+          "2026-01-08": true,
+          "2026-01-09": true,
+          "2026-01-10": true,
+          "2026-01-11": true
+        },
+        "fixed_commitment_exposure_ids": [],
+        "historical_uncompleted_audit_ids": [],
+        "unknown_duration_physical_dates": []
+      },
+      "cmp_ab39242784abf11581c5ced8@2026-01-07|cmp_c936ebb9eac69b91071827b6@2026-01-11": {
+        "active_physical_minutes_complete": {
+          "2026-01-05": true,
+          "2026-01-06": true,
+          "2026-01-07": true,
+          "2026-01-08": true,
+          "2026-01-09": true,
+          "2026-01-10": true,
+          "2026-01-11": true
+        },
+        "fixed_commitment_exposure_ids": [],
+        "historical_uncompleted_audit_ids": [],
+        "unknown_duration_physical_dates": []
+      },
+      "cmp_ab39242784abf11581c5ced8@2026-01-08": {
+        "active_physical_minutes_complete": {
+          "2026-01-05": true,
+          "2026-01-06": true,
+          "2026-01-07": true,
+          "2026-01-08": true,
+          "2026-01-09": true,
+          "2026-01-10": true,
+          "2026-01-11": true
+        },
+        "fixed_commitment_exposure_ids": [],
+        "historical_uncompleted_audit_ids": [],
+        "unknown_duration_physical_dates": []
+      },
+      "cmp_ab39242784abf11581c5ced8@2026-01-08|cmp_c936ebb9eac69b91071827b6@2026-01-06": {
+        "active_physical_minutes_complete": {
+          "2026-01-05": true,
+          "2026-01-06": true,
+          "2026-01-07": true,
+          "2026-01-08": true,
+          "2026-01-09": true,
+          "2026-01-10": true,
+          "2026-01-11": true
+        },
+        "fixed_commitment_exposure_ids": [],
+        "historical_uncompleted_audit_ids": [],
+        "unknown_duration_physical_dates": []
+      },
+      "cmp_ab39242784abf11581c5ced8@2026-01-08|cmp_c936ebb9eac69b91071827b6@2026-01-07": {
+        "active_physical_minutes_complete": {
+          "2026-01-05": true,
+          "2026-01-06": true,
+          "2026-01-07": true,
+          "2026-01-08": true,
+          "2026-01-09": true,
+          "2026-01-10": true,
+          "2026-01-11": true
+        },
+        "fixed_commitment_exposure_ids": [],
+        "historical_uncompleted_audit_ids": [],
+        "unknown_duration_physical_dates": []
+      },
+      "cmp_ab39242784abf11581c5ced8@2026-01-08|cmp_c936ebb9eac69b91071827b6@2026-01-08": {
+        "active_physical_minutes_complete": {
+          "2026-01-05": true,
+          "2026-01-06": true,
+          "2026-01-07": true,
+          "2026-01-08": true,
+          "2026-01-09": true,
+          "2026-01-10": true,
+          "2026-01-11": true
+        },
+        "fixed_commitment_exposure_ids": [],
+        "historical_uncompleted_audit_ids": [],
+        "unknown_duration_physical_dates": []
+      },
+      "cmp_ab39242784abf11581c5ced8@2026-01-08|cmp_c936ebb9eac69b91071827b6@2026-01-09": {
+        "active_physical_minutes_complete": {
+          "2026-01-05": true,
+          "2026-01-06": true,
+          "2026-01-07": true,
+          "2026-01-08": true,
+          "2026-01-09": true,
+          "2026-01-10": true,
+          "2026-01-11": true
+        },
+        "fixed_commitment_exposure_ids": [],
+        "historical_uncompleted_audit_ids": [],
+        "unknown_duration_physical_dates": []
+      },
+      "cmp_ab39242784abf11581c5ced8@2026-01-08|cmp_c936ebb9eac69b91071827b6@2026-01-10": {
+        "active_physical_minutes_complete": {
+          "2026-01-05": true,
+          "2026-01-06": true,
+          "2026-01-07": true,
+          "2026-01-08": true,
+          "2026-01-09": true,
+          "2026-01-10": true,
+          "2026-01-11": true
+        },
+        "fixed_commitment_exposure_ids": [],
+        "historical_uncompleted_audit_ids": [],
+        "unknown_duration_physical_dates": []
+      },
+      "cmp_ab39242784abf11581c5ced8@2026-01-08|cmp_c936ebb9eac69b91071827b6@2026-01-11": {
+        "active_physical_minutes_complete": {
+          "2026-01-05": true,
+          "2026-01-06": true,
+          "2026-01-07": true,
+          "2026-01-08": true,
+          "2026-01-09": true,
+          "2026-01-10": true,
+          "2026-01-11": true
+        },
+        "fixed_commitment_exposure_ids": [],
+        "historical_uncompleted_audit_ids": [],
+        "unknown_duration_physical_dates": []
+      },
+      "cmp_ab39242784abf11581c5ced8@2026-01-09": {
+        "active_physical_minutes_complete": {
+          "2026-01-05": true,
+          "2026-01-06": true,
+          "2026-01-07": true,
+          "2026-01-08": true,
+          "2026-01-09": true,
+          "2026-01-10": true,
+          "2026-01-11": true
+        },
+        "fixed_commitment_exposure_ids": [],
+        "historical_uncompleted_audit_ids": [],
+        "unknown_duration_physical_dates": []
+      },
+      "cmp_ab39242784abf11581c5ced8@2026-01-09|cmp_c936ebb9eac69b91071827b6@2026-01-06": {
+        "active_physical_minutes_complete": {
+          "2026-01-05": true,
+          "2026-01-06": true,
+          "2026-01-07": true,
+          "2026-01-08": true,
+          "2026-01-09": true,
+          "2026-01-10": true,
+          "2026-01-11": true
+        },
+        "fixed_commitment_exposure_ids": [],
+        "historical_uncompleted_audit_ids": [],
+        "unknown_duration_physical_dates": []
+      },
+      "cmp_ab39242784abf11581c5ced8@2026-01-09|cmp_c936ebb9eac69b91071827b6@2026-01-07": {
+        "active_physical_minutes_complete": {
+          "2026-01-05": true,
+          "2026-01-06": true,
+          "2026-01-07": true,
+          "2026-01-08": true,
+          "2026-01-09": true,
+          "2026-01-10": true,
+          "2026-01-11": true
+        },
+        "fixed_commitment_exposure_ids": [],
+        "historical_uncompleted_audit_ids": [],
+        "unknown_duration_physical_dates": []
+      },
+      "cmp_ab39242784abf11581c5ced8@2026-01-09|cmp_c936ebb9eac69b91071827b6@2026-01-08": {
+        "active_physical_minutes_complete": {
+          "2026-01-05": true,
+          "2026-01-06": true,
+          "2026-01-07": true,
+          "2026-01-08": true,
+          "2026-01-09": true,
+          "2026-01-10": true,
+          "2026-01-11": true
+        },
+        "fixed_commitment_exposure_ids": [],
+        "historical_uncompleted_audit_ids": [],
+        "unknown_duration_physical_dates": []
+      },
+      "cmp_ab39242784abf11581c5ced8@2026-01-09|cmp_c936ebb9eac69b91071827b6@2026-01-09": {
+        "active_physical_minutes_complete": {
+          "2026-01-05": true,
+          "2026-01-06": true,
+          "2026-01-07": true,
+          "2026-01-08": true,
+          "2026-01-09": true,
+          "2026-01-10": true,
+          "2026-01-11": true
+        },
+        "fixed_commitment_exposure_ids": [],
+        "historical_uncompleted_audit_ids": [],
+        "unknown_duration_physical_dates": []
+      },
+      "cmp_ab39242784abf11581c5ced8@2026-01-09|cmp_c936ebb9eac69b91071827b6@2026-01-10": {
+        "active_physical_minutes_complete": {
+          "2026-01-05": true,
+          "2026-01-06": true,
+          "2026-01-07": true,
+          "2026-01-08": true,
+          "2026-01-09": true,
+          "2026-01-10": true,
+          "2026-01-11": true
+        },
+        "fixed_commitment_exposure_ids": [],
+        "historical_uncompleted_audit_ids": [],
+        "unknown_duration_physical_dates": []
+      },
+      "cmp_ab39242784abf11581c5ced8@2026-01-09|cmp_c936ebb9eac69b91071827b6@2026-01-11": {
+        "active_physical_minutes_complete": {
+          "2026-01-05": true,
+          "2026-01-06": true,
+          "2026-01-07": true,
+          "2026-01-08": true,
+          "2026-01-09": true,
+          "2026-01-10": true,
+          "2026-01-11": true
+        },
+        "fixed_commitment_exposure_ids": [],
+        "historical_uncompleted_audit_ids": [],
+        "unknown_duration_physical_dates": []
+      },
+      "cmp_ab39242784abf11581c5ced8@2026-01-10": {
+        "active_physical_minutes_complete": {
+          "2026-01-05": true,
+          "2026-01-06": true,
+          "2026-01-07": true,
+          "2026-01-08": true,
+          "2026-01-09": true,
+          "2026-01-10": true,
+          "2026-01-11": true
+        },
+        "fixed_commitment_exposure_ids": [],
+        "historical_uncompleted_audit_ids": [],
+        "unknown_duration_physical_dates": []
+      },
+      "cmp_ab39242784abf11581c5ced8@2026-01-11": {
+        "active_physical_minutes_complete": {
+          "2026-01-05": true,
+          "2026-01-06": true,
+          "2026-01-07": true,
+          "2026-01-08": true,
+          "2026-01-09": true,
+          "2026-01-10": true,
+          "2026-01-11": true
+        },
+        "fixed_commitment_exposure_ids": [],
+        "historical_uncompleted_audit_ids": [],
+        "unknown_duration_physical_dates": []
+      },
+      "cmp_c936ebb9eac69b91071827b6@2026-01-06": {
+        "active_physical_minutes_complete": {
+          "2026-01-05": true,
+          "2026-01-06": true,
+          "2026-01-07": true,
+          "2026-01-08": true,
+          "2026-01-09": true,
+          "2026-01-10": true,
+          "2026-01-11": true
+        },
+        "fixed_commitment_exposure_ids": [],
+        "historical_uncompleted_audit_ids": [],
+        "unknown_duration_physical_dates": []
+      },
+      "cmp_c936ebb9eac69b91071827b6@2026-01-07": {
+        "active_physical_minutes_complete": {
+          "2026-01-05": true,
+          "2026-01-06": true,
+          "2026-01-07": true,
+          "2026-01-08": true,
+          "2026-01-09": true,
+          "2026-01-10": true,
+          "2026-01-11": true
+        },
+        "fixed_commitment_exposure_ids": [],
+        "historical_uncompleted_audit_ids": [],
+        "unknown_duration_physical_dates": []
+      },
+      "cmp_c936ebb9eac69b91071827b6@2026-01-08": {
+        "active_physical_minutes_complete": {
+          "2026-01-05": true,
+          "2026-01-06": true,
+          "2026-01-07": true,
+          "2026-01-08": true,
+          "2026-01-09": true,
+          "2026-01-10": true,
+          "2026-01-11": true
+        },
+        "fixed_commitment_exposure_ids": [],
+        "historical_uncompleted_audit_ids": [],
+        "unknown_duration_physical_dates": []
+      },
+      "cmp_c936ebb9eac69b91071827b6@2026-01-09": {
+        "active_physical_minutes_complete": {
+          "2026-01-05": true,
+          "2026-01-06": true,
+          "2026-01-07": true,
+          "2026-01-08": true,
+          "2026-01-09": true,
+          "2026-01-10": true,
+          "2026-01-11": true
+        },
+        "fixed_commitment_exposure_ids": [],
+        "historical_uncompleted_audit_ids": [],
+        "unknown_duration_physical_dates": []
+      },
+      "cmp_c936ebb9eac69b91071827b6@2026-01-10": {
+        "active_physical_minutes_complete": {
+          "2026-01-05": true,
+          "2026-01-06": true,
+          "2026-01-07": true,
+          "2026-01-08": true,
+          "2026-01-09": true,
+          "2026-01-10": true,
+          "2026-01-11": true
+        },
+        "fixed_commitment_exposure_ids": [],
+        "historical_uncompleted_audit_ids": [],
+        "unknown_duration_physical_dates": []
+      },
+      "cmp_c936ebb9eac69b91071827b6@2026-01-11": {
+        "active_physical_minutes_complete": {
+          "2026-01-05": true,
+          "2026-01-06": true,
+          "2026-01-07": true,
+          "2026-01-08": true,
+          "2026-01-09": true,
+          "2026-01-10": true,
+          "2026-01-11": true
+        },
+        "fixed_commitment_exposure_ids": [],
+        "historical_uncompleted_audit_ids": [],
+        "unknown_duration_physical_dates": []
+      },
+      "original": {
+        "active_physical_minutes_complete": {
+          "2026-01-05": true,
+          "2026-01-06": true,
+          "2026-01-07": true,
+          "2026-01-08": true,
+          "2026-01-09": true,
+          "2026-01-10": true,
+          "2026-01-11": true
+        },
+        "fixed_commitment_exposure_ids": [],
+        "historical_uncompleted_audit_ids": [],
+        "unknown_duration_physical_dates": []
+      }
+    },
+    "calendar_structure": {
+      "allocation_period_count": 1,
+      "allocation_period_ids": [
+        "r3:2026-01-05:2026-01-11"
+      ],
+      "calendar_days": 7,
+      "generated_component_count": 2
+    },
+    "candidate_comparisons": null,
+    "candidate_path_observations": [],
+    "comparison": {
+      "incomparable": [],
+      "limitations": [
+        "no_universal_evidence_state_ordering",
+        "bounded_candidate_set_not_global_optimum"
+      ],
+      "material_unknowns": [],
+      "supported_disadvantages": [],
+      "supported_dominance": true,
+      "supported_improvements": [
+        "protection:interaction:r3:2026-01-05:2026-01-11:rowing_specific:1:r3:2026-01-05:2026-01-11:strength:1:same_day_combined_training"
+      ],
+      "unmatched_material": []
+    },
+    "complete_rest_capacity_proof": {
+      "candidate_id": "cmp_ab39242784abf11581c5ced8@2026-01-06|cmp_c936ebb9eac69b91071827b6@2026-01-08",
+      "periods": [
+        {
+          "accounting_basis": "generated_workload_vs_effective_daily_capacity",
+          "additional_flexible_rest_required": null,
+          "aggregate_capacity_before_additional_rest_minutes": 455,
+          "allocation_period_id": "r3:2026-01-05:2026-01-11",
+          "authorized_generated_workload_minutes": 65,
+          "candidate_id": "cmp_ab39242784abf11581c5ced8@2026-01-06|cmp_c936ebb9eac69b91071827b6@2026-01-08",
+          "classification": "unresolved_capacity_or_rest_preference_evidence",
+          "eligible_rest_dates": [
+            "2026-01-05",
+            "2026-01-06",
+            "2026-01-07",
+            "2026-01-08",
+            "2026-01-09",
+            "2026-01-10",
+            "2026-01-11"
+          ],
+          "evidence_complete": false,
+          "excluded_rest_dates": [],
+          "fixed_complete_rest_dates": [],
+          "limitations": [
+            "empty_history_does_not_establish_actual_rest",
+            "flexible_preference_is_not_hard_eligibility"
+          ],
+          "optimistic_capacity_loss_minutes": 0,
+          "optimistic_reserved_rest_dates": [],
+          "proven_shortfall_minutes": 0,
+          "rationale": "optimistic_bound_is_not_calendar_selection_or_recovery_feasibility",
+          "remaining_capacity_upper_bound_minutes": 455
+        }
+      ]
+    },
+    "concern_coverage": [
+      {
+        "allocation_period_ids": [
+          "r3:2026-01-05:2026-01-11"
+        ],
+        "distinct_evaluation_events_in_concern_period": 60,
+        "evaluated_candidate_ids": [
+          "cmp_ab39242784abf11581c5ced8@2026-01-06",
+          "cmp_ab39242784abf11581c5ced8@2026-01-06|cmp_c936ebb9eac69b91071827b6@2026-01-06",
+          "cmp_ab39242784abf11581c5ced8@2026-01-06|cmp_c936ebb9eac69b91071827b6@2026-01-07",
+          "cmp_ab39242784abf11581c5ced8@2026-01-06|cmp_c936ebb9eac69b91071827b6@2026-01-08",
+          "cmp_ab39242784abf11581c5ced8@2026-01-06|cmp_c936ebb9eac69b91071827b6@2026-01-09",
+          "cmp_ab39242784abf11581c5ced8@2026-01-06|cmp_c936ebb9eac69b91071827b6@2026-01-10",
+          "cmp_ab39242784abf11581c5ced8@2026-01-06|cmp_c936ebb9eac69b91071827b6@2026-01-11",
+          "cmp_ab39242784abf11581c5ced8@2026-01-07",
+          "cmp_ab39242784abf11581c5ced8@2026-01-07|cmp_c936ebb9eac69b91071827b6@2026-01-06",
+          "cmp_ab39242784abf11581c5ced8@2026-01-07|cmp_c936ebb9eac69b91071827b6@2026-01-07",
+          "cmp_ab39242784abf11581c5ced8@2026-01-07|cmp_c936ebb9eac69b91071827b6@2026-01-08",
+          "cmp_ab39242784abf11581c5ced8@2026-01-07|cmp_c936ebb9eac69b91071827b6@2026-01-09",
+          "cmp_ab39242784abf11581c5ced8@2026-01-07|cmp_c936ebb9eac69b91071827b6@2026-01-10",
+          "cmp_ab39242784abf11581c5ced8@2026-01-07|cmp_c936ebb9eac69b91071827b6@2026-01-11",
+          "cmp_ab39242784abf11581c5ced8@2026-01-08",
+          "cmp_ab39242784abf11581c5ced8@2026-01-08|cmp_c936ebb9eac69b91071827b6@2026-01-06",
+          "cmp_ab39242784abf11581c5ced8@2026-01-08|cmp_c936ebb9eac69b91071827b6@2026-01-07",
+          "cmp_ab39242784abf11581c5ced8@2026-01-08|cmp_c936ebb9eac69b91071827b6@2026-01-08",
+          "cmp_ab39242784abf11581c5ced8@2026-01-08|cmp_c936ebb9eac69b91071827b6@2026-01-09",
+          "cmp_ab39242784abf11581c5ced8@2026-01-08|cmp_c936ebb9eac69b91071827b6@2026-01-10",
+          "cmp_ab39242784abf11581c5ced8@2026-01-08|cmp_c936ebb9eac69b91071827b6@2026-01-11",
+          "cmp_ab39242784abf11581c5ced8@2026-01-09",
+          "cmp_ab39242784abf11581c5ced8@2026-01-09|cmp_c936ebb9eac69b91071827b6@2026-01-06",
+          "cmp_ab39242784abf11581c5ced8@2026-01-09|cmp_c936ebb9eac69b91071827b6@2026-01-07",
+          "cmp_ab39242784abf11581c5ced8@2026-01-09|cmp_c936ebb9eac69b91071827b6@2026-01-08",
+          "cmp_ab39242784abf11581c5ced8@2026-01-09|cmp_c936ebb9eac69b91071827b6@2026-01-09",
+          "cmp_ab39242784abf11581c5ced8@2026-01-09|cmp_c936ebb9eac69b91071827b6@2026-01-10",
+          "cmp_ab39242784abf11581c5ced8@2026-01-09|cmp_c936ebb9eac69b91071827b6@2026-01-11",
+          "cmp_ab39242784abf11581c5ced8@2026-01-10",
+          "cmp_ab39242784abf11581c5ced8@2026-01-11",
+          "cmp_c936ebb9eac69b91071827b6@2026-01-06",
+          "cmp_c936ebb9eac69b91071827b6@2026-01-07",
+          "cmp_c936ebb9eac69b91071827b6@2026-01-08",
+          "cmp_c936ebb9eac69b91071827b6@2026-01-09",
+          "cmp_c936ebb9eac69b91071827b6@2026-01-10",
+          "cmp_c936ebb9eac69b91071827b6@2026-01-11"
+        ],
+        "finding_id": "protection:interaction:r3:2026-01-05:2026-01-11:rowing_specific:1:r3:2026-01-05:2026-01-11:strength:1:same_day_combined_training",
+        "generation_attempts_in_concern_period": 36,
+        "original_state": "supported_concern",
+        "resolved_by_evaluated_candidate_ids": [
+          "cmp_ab39242784abf11581c5ced8@2026-01-06",
+          "cmp_ab39242784abf11581c5ced8@2026-01-06|cmp_c936ebb9eac69b91071827b6@2026-01-07",
+          "cmp_ab39242784abf11581c5ced8@2026-01-06|cmp_c936ebb9eac69b91071827b6@2026-01-08",
+          "cmp_ab39242784abf11581c5ced8@2026-01-06|cmp_c936ebb9eac69b91071827b6@2026-01-09",
+          "cmp_ab39242784abf11581c5ced8@2026-01-06|cmp_c936ebb9eac69b91071827b6@2026-01-10",
+          "cmp_ab39242784abf11581c5ced8@2026-01-06|cmp_c936ebb9eac69b91071827b6@2026-01-11",
+          "cmp_ab39242784abf11581c5ced8@2026-01-07",
+          "cmp_ab39242784abf11581c5ced8@2026-01-07|cmp_c936ebb9eac69b91071827b6@2026-01-06",
+          "cmp_ab39242784abf11581c5ced8@2026-01-07|cmp_c936ebb9eac69b91071827b6@2026-01-08",
+          "cmp_ab39242784abf11581c5ced8@2026-01-07|cmp_c936ebb9eac69b91071827b6@2026-01-09",
+          "cmp_ab39242784abf11581c5ced8@2026-01-07|cmp_c936ebb9eac69b91071827b6@2026-01-10",
+          "cmp_ab39242784abf11581c5ced8@2026-01-07|cmp_c936ebb9eac69b91071827b6@2026-01-11",
+          "cmp_ab39242784abf11581c5ced8@2026-01-08",
+          "cmp_ab39242784abf11581c5ced8@2026-01-08|cmp_c936ebb9eac69b91071827b6@2026-01-06",
+          "cmp_ab39242784abf11581c5ced8@2026-01-08|cmp_c936ebb9eac69b91071827b6@2026-01-07",
+          "cmp_ab39242784abf11581c5ced8@2026-01-08|cmp_c936ebb9eac69b91071827b6@2026-01-09",
+          "cmp_ab39242784abf11581c5ced8@2026-01-08|cmp_c936ebb9eac69b91071827b6@2026-01-10",
+          "cmp_ab39242784abf11581c5ced8@2026-01-08|cmp_c936ebb9eac69b91071827b6@2026-01-11",
+          "cmp_ab39242784abf11581c5ced8@2026-01-09",
+          "cmp_ab39242784abf11581c5ced8@2026-01-09|cmp_c936ebb9eac69b91071827b6@2026-01-06",
+          "cmp_ab39242784abf11581c5ced8@2026-01-09|cmp_c936ebb9eac69b91071827b6@2026-01-07",
+          "cmp_ab39242784abf11581c5ced8@2026-01-09|cmp_c936ebb9eac69b91071827b6@2026-01-08",
+          "cmp_ab39242784abf11581c5ced8@2026-01-09|cmp_c936ebb9eac69b91071827b6@2026-01-10",
+          "cmp_ab39242784abf11581c5ced8@2026-01-09|cmp_c936ebb9eac69b91071827b6@2026-01-11",
+          "cmp_ab39242784abf11581c5ced8@2026-01-10",
+          "cmp_ab39242784abf11581c5ced8@2026-01-11",
+          "cmp_c936ebb9eac69b91071827b6@2026-01-06",
+          "cmp_c936ebb9eac69b91071827b6@2026-01-07",
+          "cmp_c936ebb9eac69b91071827b6@2026-01-08",
+          "cmp_c936ebb9eac69b91071827b6@2026-01-09",
+          "cmp_c936ebb9eac69b91071827b6@2026-01-10",
+          "cmp_c936ebb9eac69b91071827b6@2026-01-11"
+        ],
+        "resolved_in_selected_candidate": true,
+        "selected_state": "supported_not_applicable"
+      }
+    ],
+    "config": {
+      "depth": 2,
+      "evaluations": 37,
+      "first_operations": 24,
+      "raw_attempts": 240,
+      "second_operations": 12
+    },
+    "conservation": {
+      "allocation_segments_original": [
+        "r3:2026-01-05:2026-01-11",
+        "r3:2026-01-05:2026-01-11"
+      ],
+      "allocation_segments_selected": [
+        "r3:2026-01-05:2026-01-11",
+        "r3:2026-01-05:2026-01-11"
+      ],
+      "component_identity_conserved": true,
+      "physical_minutes_original": 65,
+      "physical_minutes_selected": 65
+    },
+    "execution_classification": "automatic_only",
+    "fixture": "horizon_scaled_multi_period_peak_power_reference",
+    "hard_ineligible_representative_reasons": {},
+    "instrumented_bytes": 714766,
+    "matched_selected_findings": [
+      {
+        "affected_dates": [
+          "2026-01-06",
+          "2026-01-08"
+        ],
+        "applicability": "not_applicable_after_candidate_evaluation",
+        "component_lineage": [
+          "r3:2026-01-05:2026-01-11:rowing_specific:1",
+          "r3:2026-01-05:2026-01-11:strength:1"
+        ],
+        "consideration": "peak_power_with_explosive_strength_neuromuscular_overlap",
+        "evidence_status": "supported_not_applicable",
+        "finding_id": "protection:interaction:r3:2026-01-05:2026-01-11:rowing_specific:1:r3:2026-01-05:2026-01-11:strength:1:same_day_combined_training",
+        "materiality": "contextual",
+        "provenance": [
+          "OP-08",
+          "OP-09",
+          "benchmark_coach",
+          "protection_requirements"
+        ],
+        "rationale": [
+          "candidate_specific_protection_recomputed",
+          "relationship_conditions_not_present"
+        ],
+        "relationship": "same_day_combined_training"
+      }
+    ],
+    "moved_component_id": "cmp_c936ebb9eac69b91071827b6",
+    "ordinary_bytes": 713296,
+    "ordinary_output_has_benchmark_measurement": false,
+    "original_candidate_id": "original",
+    "original_component_dates": [
+      [
+        "cmp_ab39242784abf11581c5ced8",
+        "r3:2026-01-05:2026-01-11:rowing_specific:1",
+        "2026-01-05"
+      ],
+      [
+        "cmp_c936ebb9eac69b91071827b6",
+        "r3:2026-01-05:2026-01-11:strength:1",
+        "2026-01-05"
+      ]
+    ],
+    "original_concerns": [
+      {
+        "affected_dates": [
+          "2026-01-05"
+        ],
+        "applicability": "applicable",
+        "component_lineage": [
+          "r3:2026-01-05:2026-01-11:rowing_specific:1",
+          "r3:2026-01-05:2026-01-11:strength:1"
+        ],
+        "consideration": "peak_power_with_explosive_strength_neuromuscular_overlap",
+        "evidence_status": "supported_concern",
+        "finding_id": "protection:interaction:r3:2026-01-05:2026-01-11:rowing_specific:1:r3:2026-01-05:2026-01-11:strength:1:same_day_combined_training",
+        "materiality": "material",
+        "provenance": [
+          "OP-08",
+          "OP-09",
+          "benchmark_coach",
+          "protection_requirements"
+        ],
+        "rationale": [
+          "candidate_specific_protection_recomputed",
+          "protect_key_stimulus_and_review_order"
+        ],
+        "relationship": "same_day_combined_training"
+      }
+    ],
+    "r5_r6_called": false,
+    "remaining_material_findings": [
+      {
+        "affected_dates": [
+          "2026-01-06"
+        ],
+        "applicability": "applicable",
+        "component_lineage": [
+          "r3:2026-01-05:2026-01-11:rowing_specific:1"
+        ],
+        "consideration": "role_unknown_not_invented",
+        "evidence_status": "material_unknown",
+        "finding_id": "protection:developmental:r3:2026-01-05:2026-01-11:rowing_specific:1:role_unknown_not_invented",
+        "materiality": "material",
+        "provenance": [
+          "cmp_ab39242784abf11581c5ced8@2026-01-06|cmp_c936ebb9eac69b91071827b6@2026-01-08",
+          "protection_requirements",
+          "r4_candidate_projection"
+        ],
+        "rationale": [
+          "date_only_does_not_establish_separation",
+          "developmental_importance_is_not_placement_suitability",
+          "existing_guards_remain_authoritative",
+          "no_new_spacing_or_acceptance_gate",
+          "op18_is_advisory_shadow_guidance",
+          "post_materialization_is_prospective_not_completed",
+          "production_role_and_race_demand_fields_may_be_unavailable"
+        ],
+        "relationship": "developmental_protection"
+      },
+      {
+        "affected_dates": [
+          "2026-01-08"
+        ],
+        "applicability": "applicable",
+        "component_lineage": [
+          "r3:2026-01-05:2026-01-11:strength:1"
+        ],
+        "consideration": "role_unknown_not_invented",
+        "evidence_status": "material_unknown",
+        "finding_id": "protection:developmental:r3:2026-01-05:2026-01-11:strength:1:role_unknown_not_invented",
+        "materiality": "material",
+        "provenance": [
+          "cmp_ab39242784abf11581c5ced8@2026-01-06|cmp_c936ebb9eac69b91071827b6@2026-01-08",
+          "protection_requirements",
+          "r4_candidate_projection"
+        ],
+        "rationale": [
+          "date_only_does_not_establish_separation",
+          "developmental_importance_is_not_placement_suitability",
+          "existing_guards_remain_authoritative",
+          "no_new_spacing_or_acceptance_gate",
+          "op18_is_advisory_shadow_guidance",
+          "post_materialization_is_prospective_not_completed",
+          "production_role_and_race_demand_fields_may_be_unavailable"
+        ],
+        "relationship": "developmental_protection"
+      },
+      {
+        "affected_dates": [
+          "2026-01-05",
+          "2026-01-11"
+        ],
+        "applicability": "applicable",
+        "component_lineage": [],
+        "consideration": "unresolved_capacity_or_rest_preference_evidence",
+        "evidence_status": "material_unknown",
+        "finding_id": "recovery:capacity_proof:r3:2026-01-05:2026-01-11",
+        "materiality": "material",
+        "provenance": [
+          "complete_rest_capacity_proof",
+          "complete_rest_period_accounting",
+          "recovery_daily_placement_context"
+        ],
+        "rationale": [
+          "capacity_or_rest_evidence_unresolved"
+        ],
+        "relationship": "allocation_period_capacity_proof"
+      }
+    ],
+    "scenario": "J",
+    "search": {
+      "candidate_projection_count": 36,
+      "deduplicated": true,
+      "evaluations": 37,
+      "max_depth": 2,
+      "max_evaluations": 37,
+      "max_first_operation_alternatives": 24,
+      "max_raw_generation_attempts": 240,
+      "max_second_operation_alternatives": 12,
+      "measurement": {
+        "attempted_allocation_period_ids": [
+          "r3:2026-01-05:2026-01-11"
+        ],
+        "distinct_evaluated_candidates": 37,
+        "distinct_evaluations_by_allocation_period": {
+          "r3:2026-01-05:2026-01-11": 60
+        },
+        "duplicate_generation_attempts": 0,
+        "elapsed_search_ms": 26.53029200000001,
+        "eligible_evaluated_candidates": 37,
+        "evaluated_allocation_period_ids": [
+          "r3:2026-01-05:2026-01-11"
+        ],
+        "first_operation_evaluations": 12,
+        "generation_attempts_by_allocation_period": {
+          "r3:2026-01-05:2026-01-11": 36
+        },
+        "hard_ineligible_candidates": 0,
+        "maximum_actual_operation_depth": 2,
+        "operation_types_attempted": {
+          "move_depth_1": 12,
+          "move_depth_2": 24
+        },
+        "operation_types_evaluated": {
+          "move_depth_1": 12,
+          "move_depth_2": 24
+        },
+        "original_candidate_evaluations": 1,
+        "second_operation_evaluations": 24
+      },
+      "r5_r6_called": false,
+      "raw_generation_attempts": 36,
+      "rejection_counts": {},
+      "termination": "evaluation_cap"
+    },
+    "selected_candidate_id": "cmp_ab39242784abf11581c5ced8@2026-01-06|cmp_c936ebb9eac69b91071827b6@2026-01-08",
+    "selected_component_dates": [
+      [
+        "cmp_ab39242784abf11581c5ced8",
+        "r3:2026-01-05:2026-01-11:rowing_specific:1",
+        "2026-01-06"
+      ],
+      [
+        "cmp_c936ebb9eac69b91071827b6",
+        "r3:2026-01-05:2026-01-11:strength:1",
+        "2026-01-08"
+      ]
+    ],
+    "selection_rationale": {
+      "comparison": {
+        "incomparable": [],
+        "limitations": [
+          "no_universal_evidence_state_ordering",
+          "bounded_candidate_set_not_global_optimum"
+        ],
+        "material_unknowns": [],
+        "supported_disadvantages": [],
+        "supported_dominance": true,
+        "supported_improvements": [
+          "protection:interaction:r3:2026-01-05:2026-01-11:rowing_specific:1:r3:2026-01-05:2026-01-11:strength:1:same_day_combined_training"
+        ],
+        "unmatched_material": []
+      },
+      "evidence_limitations": [
+        "selection_is_not_physiological_recovery_feasibility",
+        "selection_is_not_prescription_acceptance"
+      ],
+      "selection_status": "supported_dominance_selection"
+    },
+    "selection_status": "supported_dominance_selection",
+    "subcase": "7_days",
+    "unresolved_tradeoffs": []
+  },
+  {
+    "authority_evidence": {
+      "cmp_ab39242784abf11581c5ced8@2026-01-06": {
+        "active_physical_minutes_complete": {
+          "2026-01-05": true,
+          "2026-01-06": true,
+          "2026-01-07": true,
+          "2026-01-08": true,
+          "2026-01-09": true,
+          "2026-01-10": true,
+          "2026-01-11": true
+        },
+        "fixed_commitment_exposure_ids": [],
+        "historical_uncompleted_audit_ids": [],
+        "unknown_duration_physical_dates": []
+      },
+      "cmp_ab39242784abf11581c5ced8@2026-01-06|cmp_c936ebb9eac69b91071827b6@2026-01-06": {
+        "active_physical_minutes_complete": {
+          "2026-01-05": true,
+          "2026-01-06": true,
+          "2026-01-07": true,
+          "2026-01-08": true,
+          "2026-01-09": true,
+          "2026-01-10": true,
+          "2026-01-11": true
+        },
+        "fixed_commitment_exposure_ids": [],
+        "historical_uncompleted_audit_ids": [],
+        "unknown_duration_physical_dates": []
+      },
+      "cmp_ab39242784abf11581c5ced8@2026-01-06|cmp_c936ebb9eac69b91071827b6@2026-01-07": {
+        "active_physical_minutes_complete": {
+          "2026-01-05": true,
+          "2026-01-06": true,
+          "2026-01-07": true,
+          "2026-01-08": true,
+          "2026-01-09": true,
+          "2026-01-10": true,
+          "2026-01-11": true
+        },
+        "fixed_commitment_exposure_ids": [],
+        "historical_uncompleted_audit_ids": [],
+        "unknown_duration_physical_dates": []
+      },
+      "cmp_ab39242784abf11581c5ced8@2026-01-06|cmp_c936ebb9eac69b91071827b6@2026-01-08": {
+        "active_physical_minutes_complete": {
+          "2026-01-05": true,
+          "2026-01-06": true,
+          "2026-01-07": true,
+          "2026-01-08": true,
+          "2026-01-09": true,
+          "2026-01-10": true,
+          "2026-01-11": true
+        },
+        "fixed_commitment_exposure_ids": [],
+        "historical_uncompleted_audit_ids": [],
+        "unknown_duration_physical_dates": []
+      },
+      "cmp_ab39242784abf11581c5ced8@2026-01-06|cmp_c936ebb9eac69b91071827b6@2026-01-09": {
+        "active_physical_minutes_complete": {
+          "2026-01-05": true,
+          "2026-01-06": true,
+          "2026-01-07": true,
+          "2026-01-08": true,
+          "2026-01-09": true,
+          "2026-01-10": true,
+          "2026-01-11": true
+        },
+        "fixed_commitment_exposure_ids": [],
+        "historical_uncompleted_audit_ids": [],
+        "unknown_duration_physical_dates": []
+      },
+      "cmp_ab39242784abf11581c5ced8@2026-01-06|cmp_c936ebb9eac69b91071827b6@2026-01-10": {
+        "active_physical_minutes_complete": {
+          "2026-01-05": true,
+          "2026-01-06": true,
+          "2026-01-07": true,
+          "2026-01-08": true,
+          "2026-01-09": true,
+          "2026-01-10": true,
+          "2026-01-11": true
+        },
+        "fixed_commitment_exposure_ids": [],
+        "historical_uncompleted_audit_ids": [],
+        "unknown_duration_physical_dates": []
+      },
+      "cmp_ab39242784abf11581c5ced8@2026-01-06|cmp_c936ebb9eac69b91071827b6@2026-01-11": {
+        "active_physical_minutes_complete": {
+          "2026-01-05": true,
+          "2026-01-06": true,
+          "2026-01-07": true,
+          "2026-01-08": true,
+          "2026-01-09": true,
+          "2026-01-10": true,
+          "2026-01-11": true
+        },
+        "fixed_commitment_exposure_ids": [],
+        "historical_uncompleted_audit_ids": [],
+        "unknown_duration_physical_dates": []
+      },
+      "cmp_ab39242784abf11581c5ced8@2026-01-07": {
+        "active_physical_minutes_complete": {
+          "2026-01-05": true,
+          "2026-01-06": true,
+          "2026-01-07": true,
+          "2026-01-08": true,
+          "2026-01-09": true,
+          "2026-01-10": true,
+          "2026-01-11": true
+        },
+        "fixed_commitment_exposure_ids": [],
+        "historical_uncompleted_audit_ids": [],
+        "unknown_duration_physical_dates": []
+      },
+      "cmp_ab39242784abf11581c5ced8@2026-01-07|cmp_c936ebb9eac69b91071827b6@2026-01-06": {
+        "active_physical_minutes_complete": {
+          "2026-01-05": true,
+          "2026-01-06": true,
+          "2026-01-07": true,
+          "2026-01-08": true,
+          "2026-01-09": true,
+          "2026-01-10": true,
+          "2026-01-11": true
+        },
+        "fixed_commitment_exposure_ids": [],
+        "historical_uncompleted_audit_ids": [],
+        "unknown_duration_physical_dates": []
+      },
+      "cmp_ab39242784abf11581c5ced8@2026-01-07|cmp_c936ebb9eac69b91071827b6@2026-01-07": {
+        "active_physical_minutes_complete": {
+          "2026-01-05": true,
+          "2026-01-06": true,
+          "2026-01-07": true,
+          "2026-01-08": true,
+          "2026-01-09": true,
+          "2026-01-10": true,
+          "2026-01-11": true
+        },
+        "fixed_commitment_exposure_ids": [],
+        "historical_uncompleted_audit_ids": [],
+        "unknown_duration_physical_dates": []
+      },
+      "cmp_ab39242784abf11581c5ced8@2026-01-07|cmp_c936ebb9eac69b91071827b6@2026-01-08": {
+        "active_physical_minutes_complete": {
+          "2026-01-05": true,
+          "2026-01-06": true,
+          "2026-01-07": true,
+          "2026-01-08": true,
+          "2026-01-09": true,
+          "2026-01-10": true,
+          "2026-01-11": true
+        },
+        "fixed_commitment_exposure_ids": [],
+        "historical_uncompleted_audit_ids": [],
+        "unknown_duration_physical_dates": []
+      },
+      "cmp_ab39242784abf11581c5ced8@2026-01-07|cmp_c936ebb9eac69b91071827b6@2026-01-09": {
+        "active_physical_minutes_complete": {
+          "2026-01-05": true,
+          "2026-01-06": true,
+          "2026-01-07": true,
+          "2026-01-08": true,
+          "2026-01-09": true,
+          "2026-01-10": true,
+          "2026-01-11": true
+        },
+        "fixed_commitment_exposure_ids": [],
+        "historical_uncompleted_audit_ids": [],
+        "unknown_duration_physical_dates": []
+      },
+      "cmp_ab39242784abf11581c5ced8@2026-01-07|cmp_c936ebb9eac69b91071827b6@2026-01-10": {
+        "active_physical_minutes_complete": {
+          "2026-01-05": true,
+          "2026-01-06": true,
+          "2026-01-07": true,
+          "2026-01-08": true,
+          "2026-01-09": true,
+          "2026-01-10": true,
+          "2026-01-11": true
+        },
+        "fixed_commitment_exposure_ids": [],
+        "historical_uncompleted_audit_ids": [],
+        "unknown_duration_physical_dates": []
+      },
+      "cmp_ab39242784abf11581c5ced8@2026-01-07|cmp_c936ebb9eac69b91071827b6@2026-01-11": {
+        "active_physical_minutes_complete": {
+          "2026-01-05": true,
+          "2026-01-06": true,
+          "2026-01-07": true,
+          "2026-01-08": true,
+          "2026-01-09": true,
+          "2026-01-10": true,
+          "2026-01-11": true
+        },
+        "fixed_commitment_exposure_ids": [],
+        "historical_uncompleted_audit_ids": [],
+        "unknown_duration_physical_dates": []
+      },
+      "cmp_ab39242784abf11581c5ced8@2026-01-08": {
+        "active_physical_minutes_complete": {
+          "2026-01-05": true,
+          "2026-01-06": true,
+          "2026-01-07": true,
+          "2026-01-08": true,
+          "2026-01-09": true,
+          "2026-01-10": true,
+          "2026-01-11": true
+        },
+        "fixed_commitment_exposure_ids": [],
+        "historical_uncompleted_audit_ids": [],
+        "unknown_duration_physical_dates": []
+      },
+      "cmp_ab39242784abf11581c5ced8@2026-01-08|cmp_c936ebb9eac69b91071827b6@2026-01-06": {
+        "active_physical_minutes_complete": {
+          "2026-01-05": true,
+          "2026-01-06": true,
+          "2026-01-07": true,
+          "2026-01-08": true,
+          "2026-01-09": true,
+          "2026-01-10": true,
+          "2026-01-11": true
+        },
+        "fixed_commitment_exposure_ids": [],
+        "historical_uncompleted_audit_ids": [],
+        "unknown_duration_physical_dates": []
+      },
+      "cmp_ab39242784abf11581c5ced8@2026-01-08|cmp_c936ebb9eac69b91071827b6@2026-01-07": {
+        "active_physical_minutes_complete": {
+          "2026-01-05": true,
+          "2026-01-06": true,
+          "2026-01-07": true,
+          "2026-01-08": true,
+          "2026-01-09": true,
+          "2026-01-10": true,
+          "2026-01-11": true
+        },
+        "fixed_commitment_exposure_ids": [],
+        "historical_uncompleted_audit_ids": [],
+        "unknown_duration_physical_dates": []
+      },
+      "cmp_ab39242784abf11581c5ced8@2026-01-08|cmp_c936ebb9eac69b91071827b6@2026-01-08": {
+        "active_physical_minutes_complete": {
+          "2026-01-05": true,
+          "2026-01-06": true,
+          "2026-01-07": true,
+          "2026-01-08": true,
+          "2026-01-09": true,
+          "2026-01-10": true,
+          "2026-01-11": true
+        },
+        "fixed_commitment_exposure_ids": [],
+        "historical_uncompleted_audit_ids": [],
+        "unknown_duration_physical_dates": []
+      },
+      "cmp_ab39242784abf11581c5ced8@2026-01-08|cmp_c936ebb9eac69b91071827b6@2026-01-09": {
+        "active_physical_minutes_complete": {
+          "2026-01-05": true,
+          "2026-01-06": true,
+          "2026-01-07": true,
+          "2026-01-08": true,
+          "2026-01-09": true,
+          "2026-01-10": true,
+          "2026-01-11": true
+        },
+        "fixed_commitment_exposure_ids": [],
+        "historical_uncompleted_audit_ids": [],
+        "unknown_duration_physical_dates": []
+      },
+      "cmp_ab39242784abf11581c5ced8@2026-01-08|cmp_c936ebb9eac69b91071827b6@2026-01-10": {
+        "active_physical_minutes_complete": {
+          "2026-01-05": true,
+          "2026-01-06": true,
+          "2026-01-07": true,
+          "2026-01-08": true,
+          "2026-01-09": true,
+          "2026-01-10": true,
+          "2026-01-11": true
+        },
+        "fixed_commitment_exposure_ids": [],
+        "historical_uncompleted_audit_ids": [],
+        "unknown_duration_physical_dates": []
+      },
+      "cmp_ab39242784abf11581c5ced8@2026-01-08|cmp_c936ebb9eac69b91071827b6@2026-01-11": {
+        "active_physical_minutes_complete": {
+          "2026-01-05": true,
+          "2026-01-06": true,
+          "2026-01-07": true,
+          "2026-01-08": true,
+          "2026-01-09": true,
+          "2026-01-10": true,
+          "2026-01-11": true
+        },
+        "fixed_commitment_exposure_ids": [],
+        "historical_uncompleted_audit_ids": [],
+        "unknown_duration_physical_dates": []
+      },
+      "cmp_ab39242784abf11581c5ced8@2026-01-09": {
+        "active_physical_minutes_complete": {
+          "2026-01-05": true,
+          "2026-01-06": true,
+          "2026-01-07": true,
+          "2026-01-08": true,
+          "2026-01-09": true,
+          "2026-01-10": true,
+          "2026-01-11": true
+        },
+        "fixed_commitment_exposure_ids": [],
+        "historical_uncompleted_audit_ids": [],
+        "unknown_duration_physical_dates": []
+      },
+      "cmp_ab39242784abf11581c5ced8@2026-01-09|cmp_c936ebb9eac69b91071827b6@2026-01-06": {
+        "active_physical_minutes_complete": {
+          "2026-01-05": true,
+          "2026-01-06": true,
+          "2026-01-07": true,
+          "2026-01-08": true,
+          "2026-01-09": true,
+          "2026-01-10": true,
+          "2026-01-11": true
+        },
+        "fixed_commitment_exposure_ids": [],
+        "historical_uncompleted_audit_ids": [],
+        "unknown_duration_physical_dates": []
+      },
+      "cmp_ab39242784abf11581c5ced8@2026-01-09|cmp_c936ebb9eac69b91071827b6@2026-01-07": {
+        "active_physical_minutes_complete": {
+          "2026-01-05": true,
+          "2026-01-06": true,
+          "2026-01-07": true,
+          "2026-01-08": true,
+          "2026-01-09": true,
+          "2026-01-10": true,
+          "2026-01-11": true
+        },
+        "fixed_commitment_exposure_ids": [],
+        "historical_uncompleted_audit_ids": [],
+        "unknown_duration_physical_dates": []
+      },
+      "cmp_ab39242784abf11581c5ced8@2026-01-09|cmp_c936ebb9eac69b91071827b6@2026-01-08": {
+        "active_physical_minutes_complete": {
+          "2026-01-05": true,
+          "2026-01-06": true,
+          "2026-01-07": true,
+          "2026-01-08": true,
+          "2026-01-09": true,
+          "2026-01-10": true,
+          "2026-01-11": true
+        },
+        "fixed_commitment_exposure_ids": [],
+        "historical_uncompleted_audit_ids": [],
+        "unknown_duration_physical_dates": []
+      },
+      "cmp_ab39242784abf11581c5ced8@2026-01-09|cmp_c936ebb9eac69b91071827b6@2026-01-09": {
+        "active_physical_minutes_complete": {
+          "2026-01-05": true,
+          "2026-01-06": true,
+          "2026-01-07": true,
+          "2026-01-08": true,
+          "2026-01-09": true,
+          "2026-01-10": true,
+          "2026-01-11": true
+        },
+        "fixed_commitment_exposure_ids": [],
+        "historical_uncompleted_audit_ids": [],
+        "unknown_duration_physical_dates": []
+      },
+      "cmp_ab39242784abf11581c5ced8@2026-01-09|cmp_c936ebb9eac69b91071827b6@2026-01-10": {
+        "active_physical_minutes_complete": {
+          "2026-01-05": true,
+          "2026-01-06": true,
+          "2026-01-07": true,
+          "2026-01-08": true,
+          "2026-01-09": true,
+          "2026-01-10": true,
+          "2026-01-11": true
+        },
+        "fixed_commitment_exposure_ids": [],
+        "historical_uncompleted_audit_ids": [],
+        "unknown_duration_physical_dates": []
+      },
+      "cmp_ab39242784abf11581c5ced8@2026-01-09|cmp_c936ebb9eac69b91071827b6@2026-01-11": {
+        "active_physical_minutes_complete": {
+          "2026-01-05": true,
+          "2026-01-06": true,
+          "2026-01-07": true,
+          "2026-01-08": true,
+          "2026-01-09": true,
+          "2026-01-10": true,
+          "2026-01-11": true
+        },
+        "fixed_commitment_exposure_ids": [],
+        "historical_uncompleted_audit_ids": [],
+        "unknown_duration_physical_dates": []
+      },
+      "cmp_ab39242784abf11581c5ced8@2026-01-10": {
+        "active_physical_minutes_complete": {
+          "2026-01-05": true,
+          "2026-01-06": true,
+          "2026-01-07": true,
+          "2026-01-08": true,
+          "2026-01-09": true,
+          "2026-01-10": true,
+          "2026-01-11": true
+        },
+        "fixed_commitment_exposure_ids": [],
+        "historical_uncompleted_audit_ids": [],
+        "unknown_duration_physical_dates": []
+      },
+      "cmp_ab39242784abf11581c5ced8@2026-01-10|cmp_c936ebb9eac69b91071827b6@2026-01-06": {
+        "active_physical_minutes_complete": {
+          "2026-01-05": true,
+          "2026-01-06": true,
+          "2026-01-07": true,
+          "2026-01-08": true,
+          "2026-01-09": true,
+          "2026-01-10": true,
+          "2026-01-11": true
+        },
+        "fixed_commitment_exposure_ids": [],
+        "historical_uncompleted_audit_ids": [],
+        "unknown_duration_physical_dates": []
+      },
+      "cmp_ab39242784abf11581c5ced8@2026-01-10|cmp_c936ebb9eac69b91071827b6@2026-01-07": {
+        "active_physical_minutes_complete": {
+          "2026-01-05": true,
+          "2026-01-06": true,
+          "2026-01-07": true,
+          "2026-01-08": true,
+          "2026-01-09": true,
+          "2026-01-10": true,
+          "2026-01-11": true
+        },
+        "fixed_commitment_exposure_ids": [],
+        "historical_uncompleted_audit_ids": [],
+        "unknown_duration_physical_dates": []
+      },
+      "cmp_ab39242784abf11581c5ced8@2026-01-10|cmp_c936ebb9eac69b91071827b6@2026-01-08": {
+        "active_physical_minutes_complete": {
+          "2026-01-05": true,
+          "2026-01-06": true,
+          "2026-01-07": true,
+          "2026-01-08": true,
+          "2026-01-09": true,
+          "2026-01-10": true,
+          "2026-01-11": true
+        },
+        "fixed_commitment_exposure_ids": [],
+        "historical_uncompleted_audit_ids": [],
+        "unknown_duration_physical_dates": []
+      },
+      "cmp_ab39242784abf11581c5ced8@2026-01-10|cmp_c936ebb9eac69b91071827b6@2026-01-09": {
+        "active_physical_minutes_complete": {
+          "2026-01-05": true,
+          "2026-01-06": true,
+          "2026-01-07": true,
+          "2026-01-08": true,
+          "2026-01-09": true,
+          "2026-01-10": true,
+          "2026-01-11": true
+        },
+        "fixed_commitment_exposure_ids": [],
+        "historical_uncompleted_audit_ids": [],
+        "unknown_duration_physical_dates": []
+      },
+      "cmp_ab39242784abf11581c5ced8@2026-01-10|cmp_c936ebb9eac69b91071827b6@2026-01-10": {
+        "active_physical_minutes_complete": {
+          "2026-01-05": true,
+          "2026-01-06": true,
+          "2026-01-07": true,
+          "2026-01-08": true,
+          "2026-01-09": true,
+          "2026-01-10": true,
+          "2026-01-11": true
+        },
+        "fixed_commitment_exposure_ids": [],
+        "historical_uncompleted_audit_ids": [],
+        "unknown_duration_physical_dates": []
+      },
+      "cmp_ab39242784abf11581c5ced8@2026-01-10|cmp_c936ebb9eac69b91071827b6@2026-01-11": {
+        "active_physical_minutes_complete": {
+          "2026-01-05": true,
+          "2026-01-06": true,
+          "2026-01-07": true,
+          "2026-01-08": true,
+          "2026-01-09": true,
+          "2026-01-10": true,
+          "2026-01-11": true
+        },
+        "fixed_commitment_exposure_ids": [],
+        "historical_uncompleted_audit_ids": [],
+        "unknown_duration_physical_dates": []
+      },
+      "cmp_ab39242784abf11581c5ced8@2026-01-11": {
+        "active_physical_minutes_complete": {
+          "2026-01-05": true,
+          "2026-01-06": true,
+          "2026-01-07": true,
+          "2026-01-08": true,
+          "2026-01-09": true,
+          "2026-01-10": true,
+          "2026-01-11": true
+        },
+        "fixed_commitment_exposure_ids": [],
+        "historical_uncompleted_audit_ids": [],
+        "unknown_duration_physical_dates": []
+      },
+      "cmp_ab39242784abf11581c5ced8@2026-01-11|cmp_c936ebb9eac69b91071827b6@2026-01-06": {
+        "active_physical_minutes_complete": {
+          "2026-01-05": true,
+          "2026-01-06": true,
+          "2026-01-07": true,
+          "2026-01-08": true,
+          "2026-01-09": true,
+          "2026-01-10": true,
+          "2026-01-11": true
+        },
+        "fixed_commitment_exposure_ids": [],
+        "historical_uncompleted_audit_ids": [],
+        "unknown_duration_physical_dates": []
+      },
+      "cmp_ab39242784abf11581c5ced8@2026-01-11|cmp_c936ebb9eac69b91071827b6@2026-01-07": {
+        "active_physical_minutes_complete": {
+          "2026-01-05": true,
+          "2026-01-06": true,
+          "2026-01-07": true,
+          "2026-01-08": true,
+          "2026-01-09": true,
+          "2026-01-10": true,
+          "2026-01-11": true
+        },
+        "fixed_commitment_exposure_ids": [],
+        "historical_uncompleted_audit_ids": [],
+        "unknown_duration_physical_dates": []
+      },
+      "cmp_ab39242784abf11581c5ced8@2026-01-11|cmp_c936ebb9eac69b91071827b6@2026-01-08": {
+        "active_physical_minutes_complete": {
+          "2026-01-05": true,
+          "2026-01-06": true,
+          "2026-01-07": true,
+          "2026-01-08": true,
+          "2026-01-09": true,
+          "2026-01-10": true,
+          "2026-01-11": true
+        },
+        "fixed_commitment_exposure_ids": [],
+        "historical_uncompleted_audit_ids": [],
+        "unknown_duration_physical_dates": []
+      },
+      "cmp_ab39242784abf11581c5ced8@2026-01-11|cmp_c936ebb9eac69b91071827b6@2026-01-09": {
+        "active_physical_minutes_complete": {
+          "2026-01-05": true,
+          "2026-01-06": true,
+          "2026-01-07": true,
+          "2026-01-08": true,
+          "2026-01-09": true,
+          "2026-01-10": true,
+          "2026-01-11": true
+        },
+        "fixed_commitment_exposure_ids": [],
+        "historical_uncompleted_audit_ids": [],
+        "unknown_duration_physical_dates": []
+      },
+      "cmp_ab39242784abf11581c5ced8@2026-01-11|cmp_c936ebb9eac69b91071827b6@2026-01-10": {
+        "active_physical_minutes_complete": {
+          "2026-01-05": true,
+          "2026-01-06": true,
+          "2026-01-07": true,
+          "2026-01-08": true,
+          "2026-01-09": true,
+          "2026-01-10": true,
+          "2026-01-11": true
+        },
+        "fixed_commitment_exposure_ids": [],
+        "historical_uncompleted_audit_ids": [],
+        "unknown_duration_physical_dates": []
+      },
+      "cmp_ab39242784abf11581c5ced8@2026-01-11|cmp_c936ebb9eac69b91071827b6@2026-01-11": {
+        "active_physical_minutes_complete": {
+          "2026-01-05": true,
+          "2026-01-06": true,
+          "2026-01-07": true,
+          "2026-01-08": true,
+          "2026-01-09": true,
+          "2026-01-10": true,
+          "2026-01-11": true
+        },
+        "fixed_commitment_exposure_ids": [],
+        "historical_uncompleted_audit_ids": [],
+        "unknown_duration_physical_dates": []
+      },
+      "cmp_c936ebb9eac69b91071827b6@2026-01-06": {
+        "active_physical_minutes_complete": {
+          "2026-01-05": true,
+          "2026-01-06": true,
+          "2026-01-07": true,
+          "2026-01-08": true,
+          "2026-01-09": true,
+          "2026-01-10": true,
+          "2026-01-11": true
+        },
+        "fixed_commitment_exposure_ids": [],
+        "historical_uncompleted_audit_ids": [],
+        "unknown_duration_physical_dates": []
+      },
+      "cmp_c936ebb9eac69b91071827b6@2026-01-07": {
+        "active_physical_minutes_complete": {
+          "2026-01-05": true,
+          "2026-01-06": true,
+          "2026-01-07": true,
+          "2026-01-08": true,
+          "2026-01-09": true,
+          "2026-01-10": true,
+          "2026-01-11": true
+        },
+        "fixed_commitment_exposure_ids": [],
+        "historical_uncompleted_audit_ids": [],
+        "unknown_duration_physical_dates": []
+      },
+      "cmp_c936ebb9eac69b91071827b6@2026-01-08": {
+        "active_physical_minutes_complete": {
+          "2026-01-05": true,
+          "2026-01-06": true,
+          "2026-01-07": true,
+          "2026-01-08": true,
+          "2026-01-09": true,
+          "2026-01-10": true,
+          "2026-01-11": true
+        },
+        "fixed_commitment_exposure_ids": [],
+        "historical_uncompleted_audit_ids": [],
+        "unknown_duration_physical_dates": []
+      },
+      "cmp_c936ebb9eac69b91071827b6@2026-01-09": {
+        "active_physical_minutes_complete": {
+          "2026-01-05": true,
+          "2026-01-06": true,
+          "2026-01-07": true,
+          "2026-01-08": true,
+          "2026-01-09": true,
+          "2026-01-10": true,
+          "2026-01-11": true
+        },
+        "fixed_commitment_exposure_ids": [],
+        "historical_uncompleted_audit_ids": [],
+        "unknown_duration_physical_dates": []
+      },
+      "cmp_c936ebb9eac69b91071827b6@2026-01-10": {
+        "active_physical_minutes_complete": {
+          "2026-01-05": true,
+          "2026-01-06": true,
+          "2026-01-07": true,
+          "2026-01-08": true,
+          "2026-01-09": true,
+          "2026-01-10": true,
+          "2026-01-11": true
+        },
+        "fixed_commitment_exposure_ids": [],
+        "historical_uncompleted_audit_ids": [],
+        "unknown_duration_physical_dates": []
+      },
+      "cmp_c936ebb9eac69b91071827b6@2026-01-11": {
+        "active_physical_minutes_complete": {
+          "2026-01-05": true,
+          "2026-01-06": true,
+          "2026-01-07": true,
+          "2026-01-08": true,
+          "2026-01-09": true,
+          "2026-01-10": true,
+          "2026-01-11": true
+        },
+        "fixed_commitment_exposure_ids": [],
+        "historical_uncompleted_audit_ids": [],
+        "unknown_duration_physical_dates": []
+      },
+      "original": {
+        "active_physical_minutes_complete": {
+          "2026-01-05": true,
+          "2026-01-06": true,
+          "2026-01-07": true,
+          "2026-01-08": true,
+          "2026-01-09": true,
+          "2026-01-10": true,
+          "2026-01-11": true
+        },
+        "fixed_commitment_exposure_ids": [],
+        "historical_uncompleted_audit_ids": [],
+        "unknown_duration_physical_dates": []
+      }
+    },
+    "calendar_structure": {
+      "allocation_period_count": 1,
+      "allocation_period_ids": [
+        "r3:2026-01-05:2026-01-11"
+      ],
+      "calendar_days": 7,
+      "generated_component_count": 2
+    },
+    "candidate_comparisons": null,
+    "candidate_path_observations": [],
+    "comparison": {
+      "incomparable": [],
+      "limitations": [
+        "no_universal_evidence_state_ordering",
+        "bounded_candidate_set_not_global_optimum"
+      ],
+      "material_unknowns": [],
+      "supported_disadvantages": [],
+      "supported_dominance": true,
+      "supported_improvements": [
+        "protection:interaction:r3:2026-01-05:2026-01-11:rowing_specific:1:r3:2026-01-05:2026-01-11:strength:1:same_day_combined_training"
+      ],
+      "unmatched_material": []
+    },
+    "complete_rest_capacity_proof": {
+      "candidate_id": "cmp_ab39242784abf11581c5ced8@2026-01-06|cmp_c936ebb9eac69b91071827b6@2026-01-08",
+      "periods": [
+        {
+          "accounting_basis": "generated_workload_vs_effective_daily_capacity",
+          "additional_flexible_rest_required": null,
+          "aggregate_capacity_before_additional_rest_minutes": 455,
+          "allocation_period_id": "r3:2026-01-05:2026-01-11",
+          "authorized_generated_workload_minutes": 65,
+          "candidate_id": "cmp_ab39242784abf11581c5ced8@2026-01-06|cmp_c936ebb9eac69b91071827b6@2026-01-08",
+          "classification": "unresolved_capacity_or_rest_preference_evidence",
+          "eligible_rest_dates": [
+            "2026-01-05",
+            "2026-01-06",
+            "2026-01-07",
+            "2026-01-08",
+            "2026-01-09",
+            "2026-01-10",
+            "2026-01-11"
+          ],
+          "evidence_complete": false,
+          "excluded_rest_dates": [],
+          "fixed_complete_rest_dates": [],
+          "limitations": [
+            "empty_history_does_not_establish_actual_rest",
+            "flexible_preference_is_not_hard_eligibility"
+          ],
+          "optimistic_capacity_loss_minutes": 0,
+          "optimistic_reserved_rest_dates": [],
+          "proven_shortfall_minutes": 0,
+          "rationale": "optimistic_bound_is_not_calendar_selection_or_recovery_feasibility",
+          "remaining_capacity_upper_bound_minutes": 455
+        }
+      ]
+    },
+    "concern_coverage": [
+      {
+        "allocation_period_ids": [
+          "r3:2026-01-05:2026-01-11"
+        ],
+        "distinct_evaluation_events_in_concern_period": 84,
+        "evaluated_candidate_ids": [
+          "cmp_ab39242784abf11581c5ced8@2026-01-06",
+          "cmp_ab39242784abf11581c5ced8@2026-01-06|cmp_c936ebb9eac69b91071827b6@2026-01-06",
+          "cmp_ab39242784abf11581c5ced8@2026-01-06|cmp_c936ebb9eac69b91071827b6@2026-01-07",
+          "cmp_ab39242784abf11581c5ced8@2026-01-06|cmp_c936ebb9eac69b91071827b6@2026-01-08",
+          "cmp_ab39242784abf11581c5ced8@2026-01-06|cmp_c936ebb9eac69b91071827b6@2026-01-09",
+          "cmp_ab39242784abf11581c5ced8@2026-01-06|cmp_c936ebb9eac69b91071827b6@2026-01-10",
+          "cmp_ab39242784abf11581c5ced8@2026-01-06|cmp_c936ebb9eac69b91071827b6@2026-01-11",
+          "cmp_ab39242784abf11581c5ced8@2026-01-07",
+          "cmp_ab39242784abf11581c5ced8@2026-01-07|cmp_c936ebb9eac69b91071827b6@2026-01-06",
+          "cmp_ab39242784abf11581c5ced8@2026-01-07|cmp_c936ebb9eac69b91071827b6@2026-01-07",
+          "cmp_ab39242784abf11581c5ced8@2026-01-07|cmp_c936ebb9eac69b91071827b6@2026-01-08",
+          "cmp_ab39242784abf11581c5ced8@2026-01-07|cmp_c936ebb9eac69b91071827b6@2026-01-09",
+          "cmp_ab39242784abf11581c5ced8@2026-01-07|cmp_c936ebb9eac69b91071827b6@2026-01-10",
+          "cmp_ab39242784abf11581c5ced8@2026-01-07|cmp_c936ebb9eac69b91071827b6@2026-01-11",
+          "cmp_ab39242784abf11581c5ced8@2026-01-08",
+          "cmp_ab39242784abf11581c5ced8@2026-01-08|cmp_c936ebb9eac69b91071827b6@2026-01-06",
+          "cmp_ab39242784abf11581c5ced8@2026-01-08|cmp_c936ebb9eac69b91071827b6@2026-01-07",
+          "cmp_ab39242784abf11581c5ced8@2026-01-08|cmp_c936ebb9eac69b91071827b6@2026-01-08",
+          "cmp_ab39242784abf11581c5ced8@2026-01-08|cmp_c936ebb9eac69b91071827b6@2026-01-09",
+          "cmp_ab39242784abf11581c5ced8@2026-01-08|cmp_c936ebb9eac69b91071827b6@2026-01-10",
+          "cmp_ab39242784abf11581c5ced8@2026-01-08|cmp_c936ebb9eac69b91071827b6@2026-01-11",
+          "cmp_ab39242784abf11581c5ced8@2026-01-09",
+          "cmp_ab39242784abf11581c5ced8@2026-01-09|cmp_c936ebb9eac69b91071827b6@2026-01-06",
+          "cmp_ab39242784abf11581c5ced8@2026-01-09|cmp_c936ebb9eac69b91071827b6@2026-01-07",
+          "cmp_ab39242784abf11581c5ced8@2026-01-09|cmp_c936ebb9eac69b91071827b6@2026-01-08",
+          "cmp_ab39242784abf11581c5ced8@2026-01-09|cmp_c936ebb9eac69b91071827b6@2026-01-09",
+          "cmp_ab39242784abf11581c5ced8@2026-01-09|cmp_c936ebb9eac69b91071827b6@2026-01-10",
+          "cmp_ab39242784abf11581c5ced8@2026-01-09|cmp_c936ebb9eac69b91071827b6@2026-01-11",
+          "cmp_ab39242784abf11581c5ced8@2026-01-10",
+          "cmp_ab39242784abf11581c5ced8@2026-01-10|cmp_c936ebb9eac69b91071827b6@2026-01-06",
+          "cmp_ab39242784abf11581c5ced8@2026-01-10|cmp_c936ebb9eac69b91071827b6@2026-01-07",
+          "cmp_ab39242784abf11581c5ced8@2026-01-10|cmp_c936ebb9eac69b91071827b6@2026-01-08",
+          "cmp_ab39242784abf11581c5ced8@2026-01-10|cmp_c936ebb9eac69b91071827b6@2026-01-09",
+          "cmp_ab39242784abf11581c5ced8@2026-01-10|cmp_c936ebb9eac69b91071827b6@2026-01-10",
+          "cmp_ab39242784abf11581c5ced8@2026-01-10|cmp_c936ebb9eac69b91071827b6@2026-01-11",
+          "cmp_ab39242784abf11581c5ced8@2026-01-11",
+          "cmp_ab39242784abf11581c5ced8@2026-01-11|cmp_c936ebb9eac69b91071827b6@2026-01-06",
+          "cmp_ab39242784abf11581c5ced8@2026-01-11|cmp_c936ebb9eac69b91071827b6@2026-01-07",
+          "cmp_ab39242784abf11581c5ced8@2026-01-11|cmp_c936ebb9eac69b91071827b6@2026-01-08",
+          "cmp_ab39242784abf11581c5ced8@2026-01-11|cmp_c936ebb9eac69b91071827b6@2026-01-09",
+          "cmp_ab39242784abf11581c5ced8@2026-01-11|cmp_c936ebb9eac69b91071827b6@2026-01-10",
+          "cmp_ab39242784abf11581c5ced8@2026-01-11|cmp_c936ebb9eac69b91071827b6@2026-01-11",
+          "cmp_c936ebb9eac69b91071827b6@2026-01-06",
+          "cmp_c936ebb9eac69b91071827b6@2026-01-07",
+          "cmp_c936ebb9eac69b91071827b6@2026-01-08",
+          "cmp_c936ebb9eac69b91071827b6@2026-01-09",
+          "cmp_c936ebb9eac69b91071827b6@2026-01-10",
+          "cmp_c936ebb9eac69b91071827b6@2026-01-11"
+        ],
+        "finding_id": "protection:interaction:r3:2026-01-05:2026-01-11:rowing_specific:1:r3:2026-01-05:2026-01-11:strength:1:same_day_combined_training",
+        "generation_attempts_in_concern_period": 84,
+        "original_state": "supported_concern",
+        "resolved_by_evaluated_candidate_ids": [
+          "cmp_ab39242784abf11581c5ced8@2026-01-06",
+          "cmp_ab39242784abf11581c5ced8@2026-01-06|cmp_c936ebb9eac69b91071827b6@2026-01-07",
+          "cmp_ab39242784abf11581c5ced8@2026-01-06|cmp_c936ebb9eac69b91071827b6@2026-01-08",
+          "cmp_ab39242784abf11581c5ced8@2026-01-06|cmp_c936ebb9eac69b91071827b6@2026-01-09",
+          "cmp_ab39242784abf11581c5ced8@2026-01-06|cmp_c936ebb9eac69b91071827b6@2026-01-10",
+          "cmp_ab39242784abf11581c5ced8@2026-01-06|cmp_c936ebb9eac69b91071827b6@2026-01-11",
+          "cmp_ab39242784abf11581c5ced8@2026-01-07",
+          "cmp_ab39242784abf11581c5ced8@2026-01-07|cmp_c936ebb9eac69b91071827b6@2026-01-06",
+          "cmp_ab39242784abf11581c5ced8@2026-01-07|cmp_c936ebb9eac69b91071827b6@2026-01-08",
+          "cmp_ab39242784abf11581c5ced8@2026-01-07|cmp_c936ebb9eac69b91071827b6@2026-01-09",
+          "cmp_ab39242784abf11581c5ced8@2026-01-07|cmp_c936ebb9eac69b91071827b6@2026-01-10",
+          "cmp_ab39242784abf11581c5ced8@2026-01-07|cmp_c936ebb9eac69b91071827b6@2026-01-11",
+          "cmp_ab39242784abf11581c5ced8@2026-01-08",
+          "cmp_ab39242784abf11581c5ced8@2026-01-08|cmp_c936ebb9eac69b91071827b6@2026-01-06",
+          "cmp_ab39242784abf11581c5ced8@2026-01-08|cmp_c936ebb9eac69b91071827b6@2026-01-07",
+          "cmp_ab39242784abf11581c5ced8@2026-01-08|cmp_c936ebb9eac69b91071827b6@2026-01-09",
+          "cmp_ab39242784abf11581c5ced8@2026-01-08|cmp_c936ebb9eac69b91071827b6@2026-01-10",
+          "cmp_ab39242784abf11581c5ced8@2026-01-08|cmp_c936ebb9eac69b91071827b6@2026-01-11",
+          "cmp_ab39242784abf11581c5ced8@2026-01-09",
+          "cmp_ab39242784abf11581c5ced8@2026-01-09|cmp_c936ebb9eac69b91071827b6@2026-01-06",
+          "cmp_ab39242784abf11581c5ced8@2026-01-09|cmp_c936ebb9eac69b91071827b6@2026-01-07",
+          "cmp_ab39242784abf11581c5ced8@2026-01-09|cmp_c936ebb9eac69b91071827b6@2026-01-08",
+          "cmp_ab39242784abf11581c5ced8@2026-01-09|cmp_c936ebb9eac69b91071827b6@2026-01-10",
+          "cmp_ab39242784abf11581c5ced8@2026-01-09|cmp_c936ebb9eac69b91071827b6@2026-01-11",
+          "cmp_ab39242784abf11581c5ced8@2026-01-10",
+          "cmp_ab39242784abf11581c5ced8@2026-01-10|cmp_c936ebb9eac69b91071827b6@2026-01-06",
+          "cmp_ab39242784abf11581c5ced8@2026-01-10|cmp_c936ebb9eac69b91071827b6@2026-01-07",
+          "cmp_ab39242784abf11581c5ced8@2026-01-10|cmp_c936ebb9eac69b91071827b6@2026-01-08",
+          "cmp_ab39242784abf11581c5ced8@2026-01-10|cmp_c936ebb9eac69b91071827b6@2026-01-09",
+          "cmp_ab39242784abf11581c5ced8@2026-01-10|cmp_c936ebb9eac69b91071827b6@2026-01-11",
+          "cmp_ab39242784abf11581c5ced8@2026-01-11",
+          "cmp_ab39242784abf11581c5ced8@2026-01-11|cmp_c936ebb9eac69b91071827b6@2026-01-06",
+          "cmp_ab39242784abf11581c5ced8@2026-01-11|cmp_c936ebb9eac69b91071827b6@2026-01-07",
+          "cmp_ab39242784abf11581c5ced8@2026-01-11|cmp_c936ebb9eac69b91071827b6@2026-01-08",
+          "cmp_ab39242784abf11581c5ced8@2026-01-11|cmp_c936ebb9eac69b91071827b6@2026-01-09",
+          "cmp_ab39242784abf11581c5ced8@2026-01-11|cmp_c936ebb9eac69b91071827b6@2026-01-10",
+          "cmp_c936ebb9eac69b91071827b6@2026-01-06",
+          "cmp_c936ebb9eac69b91071827b6@2026-01-07",
+          "cmp_c936ebb9eac69b91071827b6@2026-01-08",
+          "cmp_c936ebb9eac69b91071827b6@2026-01-09",
+          "cmp_c936ebb9eac69b91071827b6@2026-01-10",
+          "cmp_c936ebb9eac69b91071827b6@2026-01-11"
+        ],
+        "resolved_in_selected_candidate": true,
+        "selected_state": "supported_not_applicable"
+      }
+    ],
+    "config": {
+      "depth": 2,
+      "evaluations": 73,
+      "first_operations": 48,
+      "raw_attempts": 292,
+      "second_operations": 24
+    },
+    "conservation": {
+      "allocation_segments_original": [
+        "r3:2026-01-05:2026-01-11",
+        "r3:2026-01-05:2026-01-11"
+      ],
+      "allocation_segments_selected": [
+        "r3:2026-01-05:2026-01-11",
+        "r3:2026-01-05:2026-01-11"
+      ],
+      "component_identity_conserved": true,
+      "physical_minutes_original": 65,
+      "physical_minutes_selected": 65
+    },
+    "execution_classification": "automatic_only",
+    "fixture": "horizon_scaled_multi_period_peak_power_reference",
+    "hard_ineligible_representative_reasons": {},
+    "instrumented_bytes": 941457,
+    "matched_selected_findings": [
+      {
+        "affected_dates": [
+          "2026-01-06",
+          "2026-01-08"
+        ],
+        "applicability": "not_applicable_after_candidate_evaluation",
+        "component_lineage": [
+          "r3:2026-01-05:2026-01-11:rowing_specific:1",
+          "r3:2026-01-05:2026-01-11:strength:1"
+        ],
+        "consideration": "peak_power_with_explosive_strength_neuromuscular_overlap",
+        "evidence_status": "supported_not_applicable",
+        "finding_id": "protection:interaction:r3:2026-01-05:2026-01-11:rowing_specific:1:r3:2026-01-05:2026-01-11:strength:1:same_day_combined_training",
+        "materiality": "contextual",
+        "provenance": [
+          "OP-08",
+          "OP-09",
+          "benchmark_coach",
+          "protection_requirements"
+        ],
+        "rationale": [
+          "candidate_specific_protection_recomputed",
+          "relationship_conditions_not_present"
+        ],
+        "relationship": "same_day_combined_training"
+      }
+    ],
+    "moved_component_id": "cmp_c936ebb9eac69b91071827b6",
+    "ordinary_bytes": 939985,
+    "ordinary_output_has_benchmark_measurement": false,
+    "original_candidate_id": "original",
+    "original_component_dates": [
+      [
+        "cmp_ab39242784abf11581c5ced8",
+        "r3:2026-01-05:2026-01-11:rowing_specific:1",
+        "2026-01-05"
+      ],
+      [
+        "cmp_c936ebb9eac69b91071827b6",
+        "r3:2026-01-05:2026-01-11:strength:1",
+        "2026-01-05"
+      ]
+    ],
+    "original_concerns": [
+      {
+        "affected_dates": [
+          "2026-01-05"
+        ],
+        "applicability": "applicable",
+        "component_lineage": [
+          "r3:2026-01-05:2026-01-11:rowing_specific:1",
+          "r3:2026-01-05:2026-01-11:strength:1"
+        ],
+        "consideration": "peak_power_with_explosive_strength_neuromuscular_overlap",
+        "evidence_status": "supported_concern",
+        "finding_id": "protection:interaction:r3:2026-01-05:2026-01-11:rowing_specific:1:r3:2026-01-05:2026-01-11:strength:1:same_day_combined_training",
+        "materiality": "material",
+        "provenance": [
+          "OP-08",
+          "OP-09",
+          "benchmark_coach",
+          "protection_requirements"
+        ],
+        "rationale": [
+          "candidate_specific_protection_recomputed",
+          "protect_key_stimulus_and_review_order"
+        ],
+        "relationship": "same_day_combined_training"
+      }
+    ],
+    "r5_r6_called": false,
+    "remaining_material_findings": [
+      {
+        "affected_dates": [
+          "2026-01-06"
+        ],
+        "applicability": "applicable",
+        "component_lineage": [
+          "r3:2026-01-05:2026-01-11:rowing_specific:1"
+        ],
+        "consideration": "role_unknown_not_invented",
+        "evidence_status": "material_unknown",
+        "finding_id": "protection:developmental:r3:2026-01-05:2026-01-11:rowing_specific:1:role_unknown_not_invented",
+        "materiality": "material",
+        "provenance": [
+          "cmp_ab39242784abf11581c5ced8@2026-01-06|cmp_c936ebb9eac69b91071827b6@2026-01-08",
+          "protection_requirements",
+          "r4_candidate_projection"
+        ],
+        "rationale": [
+          "date_only_does_not_establish_separation",
+          "developmental_importance_is_not_placement_suitability",
+          "existing_guards_remain_authoritative",
+          "no_new_spacing_or_acceptance_gate",
+          "op18_is_advisory_shadow_guidance",
+          "post_materialization_is_prospective_not_completed",
+          "production_role_and_race_demand_fields_may_be_unavailable"
+        ],
+        "relationship": "developmental_protection"
+      },
+      {
+        "affected_dates": [
+          "2026-01-08"
+        ],
+        "applicability": "applicable",
+        "component_lineage": [
+          "r3:2026-01-05:2026-01-11:strength:1"
+        ],
+        "consideration": "role_unknown_not_invented",
+        "evidence_status": "material_unknown",
+        "finding_id": "protection:developmental:r3:2026-01-05:2026-01-11:strength:1:role_unknown_not_invented",
+        "materiality": "material",
+        "provenance": [
+          "cmp_ab39242784abf11581c5ced8@2026-01-06|cmp_c936ebb9eac69b91071827b6@2026-01-08",
+          "protection_requirements",
+          "r4_candidate_projection"
+        ],
+        "rationale": [
+          "date_only_does_not_establish_separation",
+          "developmental_importance_is_not_placement_suitability",
+          "existing_guards_remain_authoritative",
+          "no_new_spacing_or_acceptance_gate",
+          "op18_is_advisory_shadow_guidance",
+          "post_materialization_is_prospective_not_completed",
+          "production_role_and_race_demand_fields_may_be_unavailable"
+        ],
+        "relationship": "developmental_protection"
+      },
+      {
+        "affected_dates": [
+          "2026-01-05",
+          "2026-01-11"
+        ],
+        "applicability": "applicable",
+        "component_lineage": [],
+        "consideration": "unresolved_capacity_or_rest_preference_evidence",
+        "evidence_status": "material_unknown",
+        "finding_id": "recovery:capacity_proof:r3:2026-01-05:2026-01-11",
+        "materiality": "material",
+        "provenance": [
+          "complete_rest_capacity_proof",
+          "complete_rest_period_accounting",
+          "recovery_daily_placement_context"
+        ],
+        "rationale": [
+          "capacity_or_rest_evidence_unresolved"
+        ],
+        "relationship": "allocation_period_capacity_proof"
+      }
+    ],
+    "scenario": "J",
+    "search": {
+      "candidate_projection_count": 48,
+      "deduplicated": true,
+      "evaluations": 49,
+      "max_depth": 2,
+      "max_evaluations": 73,
+      "max_first_operation_alternatives": 48,
+      "max_raw_generation_attempts": 292,
+      "max_second_operation_alternatives": 24,
+      "measurement": {
+        "attempted_allocation_period_ids": [
+          "r3:2026-01-05:2026-01-11"
+        ],
+        "distinct_evaluated_candidates": 49,
+        "distinct_evaluations_by_allocation_period": {
+          "r3:2026-01-05:2026-01-11": 84
+        },
+        "duplicate_generation_attempts": 36,
+        "elapsed_search_ms": 59.70120800000001,
+        "eligible_evaluated_candidates": 49,
+        "evaluated_allocation_period_ids": [
+          "r3:2026-01-05:2026-01-11"
+        ],
+        "first_operation_evaluations": 12,
+        "generation_attempts_by_allocation_period": {
+          "r3:2026-01-05:2026-01-11": 84
+        },
+        "hard_ineligible_candidates": 0,
+        "maximum_actual_operation_depth": 2,
+        "operation_types_attempted": {
+          "move_depth_1": 12,
+          "move_depth_2": 72
+        },
+        "operation_types_evaluated": {
+          "move_depth_1": 12,
+          "move_depth_2": 36
+        },
+        "original_candidate_evaluations": 1,
+        "second_operation_evaluations": 36
+      },
+      "r5_r6_called": false,
+      "raw_generation_attempts": 84,
+      "rejection_counts": {},
+      "termination": "search_space_exhausted"
+    },
+    "selected_candidate_id": "cmp_ab39242784abf11581c5ced8@2026-01-06|cmp_c936ebb9eac69b91071827b6@2026-01-08",
+    "selected_component_dates": [
+      [
+        "cmp_ab39242784abf11581c5ced8",
+        "r3:2026-01-05:2026-01-11:rowing_specific:1",
+        "2026-01-06"
+      ],
+      [
+        "cmp_c936ebb9eac69b91071827b6",
+        "r3:2026-01-05:2026-01-11:strength:1",
+        "2026-01-08"
+      ]
+    ],
+    "selection_rationale": {
+      "comparison": {
+        "incomparable": [],
+        "limitations": [
+          "no_universal_evidence_state_ordering",
+          "bounded_candidate_set_not_global_optimum"
+        ],
+        "material_unknowns": [],
+        "supported_disadvantages": [],
+        "supported_dominance": true,
+        "supported_improvements": [
+          "protection:interaction:r3:2026-01-05:2026-01-11:rowing_specific:1:r3:2026-01-05:2026-01-11:strength:1:same_day_combined_training"
+        ],
+        "unmatched_material": []
+      },
+      "evidence_limitations": [
+        "selection_is_not_physiological_recovery_feasibility",
+        "selection_is_not_prescription_acceptance"
+      ],
+      "selection_status": "supported_dominance_selection"
+    },
+    "selection_status": "supported_dominance_selection",
+    "subcase": "7_days",
+    "unresolved_tradeoffs": []
+  },
+  {
+    "authority_evidence": {
+      "cmp_ab39242784abf11581c5ced8@2026-01-06": {
+        "active_physical_minutes_complete": {
+          "2026-01-05": true,
+          "2026-01-06": true,
+          "2026-01-07": true,
+          "2026-01-08": true,
+          "2026-01-09": true,
+          "2026-01-10": true,
+          "2026-01-11": true
+        },
+        "fixed_commitment_exposure_ids": [],
+        "historical_uncompleted_audit_ids": [],
+        "unknown_duration_physical_dates": []
+      },
+      "cmp_ab39242784abf11581c5ced8@2026-01-06|cmp_c936ebb9eac69b91071827b6@2026-01-06": {
+        "active_physical_minutes_complete": {
+          "2026-01-05": true,
+          "2026-01-06": true,
+          "2026-01-07": true,
+          "2026-01-08": true,
+          "2026-01-09": true,
+          "2026-01-10": true,
+          "2026-01-11": true
+        },
+        "fixed_commitment_exposure_ids": [],
+        "historical_uncompleted_audit_ids": [],
+        "unknown_duration_physical_dates": []
+      },
+      "cmp_ab39242784abf11581c5ced8@2026-01-06|cmp_c936ebb9eac69b91071827b6@2026-01-07": {
+        "active_physical_minutes_complete": {
+          "2026-01-05": true,
+          "2026-01-06": true,
+          "2026-01-07": true,
+          "2026-01-08": true,
+          "2026-01-09": true,
+          "2026-01-10": true,
+          "2026-01-11": true
+        },
+        "fixed_commitment_exposure_ids": [],
+        "historical_uncompleted_audit_ids": [],
+        "unknown_duration_physical_dates": []
+      },
+      "cmp_ab39242784abf11581c5ced8@2026-01-06|cmp_c936ebb9eac69b91071827b6@2026-01-08": {
+        "active_physical_minutes_complete": {
+          "2026-01-05": true,
+          "2026-01-06": true,
+          "2026-01-07": true,
+          "2026-01-08": true,
+          "2026-01-09": true,
+          "2026-01-10": true,
+          "2026-01-11": true
+        },
+        "fixed_commitment_exposure_ids": [],
+        "historical_uncompleted_audit_ids": [],
+        "unknown_duration_physical_dates": []
+      },
+      "cmp_ab39242784abf11581c5ced8@2026-01-06|cmp_c936ebb9eac69b91071827b6@2026-01-09": {
+        "active_physical_minutes_complete": {
+          "2026-01-05": true,
+          "2026-01-06": true,
+          "2026-01-07": true,
+          "2026-01-08": true,
+          "2026-01-09": true,
+          "2026-01-10": true,
+          "2026-01-11": true
+        },
+        "fixed_commitment_exposure_ids": [],
+        "historical_uncompleted_audit_ids": [],
+        "unknown_duration_physical_dates": []
+      },
+      "cmp_ab39242784abf11581c5ced8@2026-01-06|cmp_c936ebb9eac69b91071827b6@2026-01-10": {
+        "active_physical_minutes_complete": {
+          "2026-01-05": true,
+          "2026-01-06": true,
+          "2026-01-07": true,
+          "2026-01-08": true,
+          "2026-01-09": true,
+          "2026-01-10": true,
+          "2026-01-11": true
+        },
+        "fixed_commitment_exposure_ids": [],
+        "historical_uncompleted_audit_ids": [],
+        "unknown_duration_physical_dates": []
+      },
+      "cmp_ab39242784abf11581c5ced8@2026-01-06|cmp_c936ebb9eac69b91071827b6@2026-01-11": {
+        "active_physical_minutes_complete": {
+          "2026-01-05": true,
+          "2026-01-06": true,
+          "2026-01-07": true,
+          "2026-01-08": true,
+          "2026-01-09": true,
+          "2026-01-10": true,
+          "2026-01-11": true
+        },
+        "fixed_commitment_exposure_ids": [],
+        "historical_uncompleted_audit_ids": [],
+        "unknown_duration_physical_dates": []
+      },
+      "cmp_ab39242784abf11581c5ced8@2026-01-07": {
+        "active_physical_minutes_complete": {
+          "2026-01-05": true,
+          "2026-01-06": true,
+          "2026-01-07": true,
+          "2026-01-08": true,
+          "2026-01-09": true,
+          "2026-01-10": true,
+          "2026-01-11": true
+        },
+        "fixed_commitment_exposure_ids": [],
+        "historical_uncompleted_audit_ids": [],
+        "unknown_duration_physical_dates": []
+      },
+      "cmp_ab39242784abf11581c5ced8@2026-01-07|cmp_c936ebb9eac69b91071827b6@2026-01-06": {
+        "active_physical_minutes_complete": {
+          "2026-01-05": true,
+          "2026-01-06": true,
+          "2026-01-07": true,
+          "2026-01-08": true,
+          "2026-01-09": true,
+          "2026-01-10": true,
+          "2026-01-11": true
+        },
+        "fixed_commitment_exposure_ids": [],
+        "historical_uncompleted_audit_ids": [],
+        "unknown_duration_physical_dates": []
+      },
+      "cmp_ab39242784abf11581c5ced8@2026-01-07|cmp_c936ebb9eac69b91071827b6@2026-01-07": {
+        "active_physical_minutes_complete": {
+          "2026-01-05": true,
+          "2026-01-06": true,
+          "2026-01-07": true,
+          "2026-01-08": true,
+          "2026-01-09": true,
+          "2026-01-10": true,
+          "2026-01-11": true
+        },
+        "fixed_commitment_exposure_ids": [],
+        "historical_uncompleted_audit_ids": [],
+        "unknown_duration_physical_dates": []
+      },
+      "cmp_ab39242784abf11581c5ced8@2026-01-07|cmp_c936ebb9eac69b91071827b6@2026-01-08": {
+        "active_physical_minutes_complete": {
+          "2026-01-05": true,
+          "2026-01-06": true,
+          "2026-01-07": true,
+          "2026-01-08": true,
+          "2026-01-09": true,
+          "2026-01-10": true,
+          "2026-01-11": true
+        },
+        "fixed_commitment_exposure_ids": [],
+        "historical_uncompleted_audit_ids": [],
+        "unknown_duration_physical_dates": []
+      },
+      "cmp_ab39242784abf11581c5ced8@2026-01-07|cmp_c936ebb9eac69b91071827b6@2026-01-09": {
+        "active_physical_minutes_complete": {
+          "2026-01-05": true,
+          "2026-01-06": true,
+          "2026-01-07": true,
+          "2026-01-08": true,
+          "2026-01-09": true,
+          "2026-01-10": true,
+          "2026-01-11": true
+        },
+        "fixed_commitment_exposure_ids": [],
+        "historical_uncompleted_audit_ids": [],
+        "unknown_duration_physical_dates": []
+      },
+      "cmp_ab39242784abf11581c5ced8@2026-01-07|cmp_c936ebb9eac69b91071827b6@2026-01-10": {
+        "active_physical_minutes_complete": {
+          "2026-01-05": true,
+          "2026-01-06": true,
+          "2026-01-07": true,
+          "2026-01-08": true,
+          "2026-01-09": true,
+          "2026-01-10": true,
+          "2026-01-11": true
+        },
+        "fixed_commitment_exposure_ids": [],
+        "historical_uncompleted_audit_ids": [],
+        "unknown_duration_physical_dates": []
+      },
+      "cmp_ab39242784abf11581c5ced8@2026-01-07|cmp_c936ebb9eac69b91071827b6@2026-01-11": {
+        "active_physical_minutes_complete": {
+          "2026-01-05": true,
+          "2026-01-06": true,
+          "2026-01-07": true,
+          "2026-01-08": true,
+          "2026-01-09": true,
+          "2026-01-10": true,
+          "2026-01-11": true
+        },
+        "fixed_commitment_exposure_ids": [],
+        "historical_uncompleted_audit_ids": [],
+        "unknown_duration_physical_dates": []
+      },
+      "cmp_ab39242784abf11581c5ced8@2026-01-08": {
+        "active_physical_minutes_complete": {
+          "2026-01-05": true,
+          "2026-01-06": true,
+          "2026-01-07": true,
+          "2026-01-08": true,
+          "2026-01-09": true,
+          "2026-01-10": true,
+          "2026-01-11": true
+        },
+        "fixed_commitment_exposure_ids": [],
+        "historical_uncompleted_audit_ids": [],
+        "unknown_duration_physical_dates": []
+      },
+      "cmp_ab39242784abf11581c5ced8@2026-01-08|cmp_c936ebb9eac69b91071827b6@2026-01-06": {
+        "active_physical_minutes_complete": {
+          "2026-01-05": true,
+          "2026-01-06": true,
+          "2026-01-07": true,
+          "2026-01-08": true,
+          "2026-01-09": true,
+          "2026-01-10": true,
+          "2026-01-11": true
+        },
+        "fixed_commitment_exposure_ids": [],
+        "historical_uncompleted_audit_ids": [],
+        "unknown_duration_physical_dates": []
+      },
+      "cmp_ab39242784abf11581c5ced8@2026-01-08|cmp_c936ebb9eac69b91071827b6@2026-01-07": {
+        "active_physical_minutes_complete": {
+          "2026-01-05": true,
+          "2026-01-06": true,
+          "2026-01-07": true,
+          "2026-01-08": true,
+          "2026-01-09": true,
+          "2026-01-10": true,
+          "2026-01-11": true
+        },
+        "fixed_commitment_exposure_ids": [],
+        "historical_uncompleted_audit_ids": [],
+        "unknown_duration_physical_dates": []
+      },
+      "cmp_ab39242784abf11581c5ced8@2026-01-08|cmp_c936ebb9eac69b91071827b6@2026-01-08": {
+        "active_physical_minutes_complete": {
+          "2026-01-05": true,
+          "2026-01-06": true,
+          "2026-01-07": true,
+          "2026-01-08": true,
+          "2026-01-09": true,
+          "2026-01-10": true,
+          "2026-01-11": true
+        },
+        "fixed_commitment_exposure_ids": [],
+        "historical_uncompleted_audit_ids": [],
+        "unknown_duration_physical_dates": []
+      },
+      "cmp_ab39242784abf11581c5ced8@2026-01-08|cmp_c936ebb9eac69b91071827b6@2026-01-09": {
+        "active_physical_minutes_complete": {
+          "2026-01-05": true,
+          "2026-01-06": true,
+          "2026-01-07": true,
+          "2026-01-08": true,
+          "2026-01-09": true,
+          "2026-01-10": true,
+          "2026-01-11": true
+        },
+        "fixed_commitment_exposure_ids": [],
+        "historical_uncompleted_audit_ids": [],
+        "unknown_duration_physical_dates": []
+      },
+      "cmp_ab39242784abf11581c5ced8@2026-01-08|cmp_c936ebb9eac69b91071827b6@2026-01-10": {
+        "active_physical_minutes_complete": {
+          "2026-01-05": true,
+          "2026-01-06": true,
+          "2026-01-07": true,
+          "2026-01-08": true,
+          "2026-01-09": true,
+          "2026-01-10": true,
+          "2026-01-11": true
+        },
+        "fixed_commitment_exposure_ids": [],
+        "historical_uncompleted_audit_ids": [],
+        "unknown_duration_physical_dates": []
+      },
+      "cmp_ab39242784abf11581c5ced8@2026-01-08|cmp_c936ebb9eac69b91071827b6@2026-01-11": {
+        "active_physical_minutes_complete": {
+          "2026-01-05": true,
+          "2026-01-06": true,
+          "2026-01-07": true,
+          "2026-01-08": true,
+          "2026-01-09": true,
+          "2026-01-10": true,
+          "2026-01-11": true
+        },
+        "fixed_commitment_exposure_ids": [],
+        "historical_uncompleted_audit_ids": [],
+        "unknown_duration_physical_dates": []
+      },
+      "cmp_ab39242784abf11581c5ced8@2026-01-09": {
+        "active_physical_minutes_complete": {
+          "2026-01-05": true,
+          "2026-01-06": true,
+          "2026-01-07": true,
+          "2026-01-08": true,
+          "2026-01-09": true,
+          "2026-01-10": true,
+          "2026-01-11": true
+        },
+        "fixed_commitment_exposure_ids": [],
+        "historical_uncompleted_audit_ids": [],
+        "unknown_duration_physical_dates": []
+      },
+      "cmp_ab39242784abf11581c5ced8@2026-01-09|cmp_c936ebb9eac69b91071827b6@2026-01-06": {
+        "active_physical_minutes_complete": {
+          "2026-01-05": true,
+          "2026-01-06": true,
+          "2026-01-07": true,
+          "2026-01-08": true,
+          "2026-01-09": true,
+          "2026-01-10": true,
+          "2026-01-11": true
+        },
+        "fixed_commitment_exposure_ids": [],
+        "historical_uncompleted_audit_ids": [],
+        "unknown_duration_physical_dates": []
+      },
+      "cmp_ab39242784abf11581c5ced8@2026-01-09|cmp_c936ebb9eac69b91071827b6@2026-01-07": {
+        "active_physical_minutes_complete": {
+          "2026-01-05": true,
+          "2026-01-06": true,
+          "2026-01-07": true,
+          "2026-01-08": true,
+          "2026-01-09": true,
+          "2026-01-10": true,
+          "2026-01-11": true
+        },
+        "fixed_commitment_exposure_ids": [],
+        "historical_uncompleted_audit_ids": [],
+        "unknown_duration_physical_dates": []
+      },
+      "cmp_ab39242784abf11581c5ced8@2026-01-09|cmp_c936ebb9eac69b91071827b6@2026-01-08": {
+        "active_physical_minutes_complete": {
+          "2026-01-05": true,
+          "2026-01-06": true,
+          "2026-01-07": true,
+          "2026-01-08": true,
+          "2026-01-09": true,
+          "2026-01-10": true,
+          "2026-01-11": true
+        },
+        "fixed_commitment_exposure_ids": [],
+        "historical_uncompleted_audit_ids": [],
+        "unknown_duration_physical_dates": []
+      },
+      "cmp_ab39242784abf11581c5ced8@2026-01-09|cmp_c936ebb9eac69b91071827b6@2026-01-09": {
+        "active_physical_minutes_complete": {
+          "2026-01-05": true,
+          "2026-01-06": true,
+          "2026-01-07": true,
+          "2026-01-08": true,
+          "2026-01-09": true,
+          "2026-01-10": true,
+          "2026-01-11": true
+        },
+        "fixed_commitment_exposure_ids": [],
+        "historical_uncompleted_audit_ids": [],
+        "unknown_duration_physical_dates": []
+      },
+      "cmp_ab39242784abf11581c5ced8@2026-01-09|cmp_c936ebb9eac69b91071827b6@2026-01-10": {
+        "active_physical_minutes_complete": {
+          "2026-01-05": true,
+          "2026-01-06": true,
+          "2026-01-07": true,
+          "2026-01-08": true,
+          "2026-01-09": true,
+          "2026-01-10": true,
+          "2026-01-11": true
+        },
+        "fixed_commitment_exposure_ids": [],
+        "historical_uncompleted_audit_ids": [],
+        "unknown_duration_physical_dates": []
+      },
+      "cmp_ab39242784abf11581c5ced8@2026-01-09|cmp_c936ebb9eac69b91071827b6@2026-01-11": {
+        "active_physical_minutes_complete": {
+          "2026-01-05": true,
+          "2026-01-06": true,
+          "2026-01-07": true,
+          "2026-01-08": true,
+          "2026-01-09": true,
+          "2026-01-10": true,
+          "2026-01-11": true
+        },
+        "fixed_commitment_exposure_ids": [],
+        "historical_uncompleted_audit_ids": [],
+        "unknown_duration_physical_dates": []
+      },
+      "cmp_ab39242784abf11581c5ced8@2026-01-10": {
+        "active_physical_minutes_complete": {
+          "2026-01-05": true,
+          "2026-01-06": true,
+          "2026-01-07": true,
+          "2026-01-08": true,
+          "2026-01-09": true,
+          "2026-01-10": true,
+          "2026-01-11": true
+        },
+        "fixed_commitment_exposure_ids": [],
+        "historical_uncompleted_audit_ids": [],
+        "unknown_duration_physical_dates": []
+      },
+      "cmp_ab39242784abf11581c5ced8@2026-01-10|cmp_c936ebb9eac69b91071827b6@2026-01-06": {
+        "active_physical_minutes_complete": {
+          "2026-01-05": true,
+          "2026-01-06": true,
+          "2026-01-07": true,
+          "2026-01-08": true,
+          "2026-01-09": true,
+          "2026-01-10": true,
+          "2026-01-11": true
+        },
+        "fixed_commitment_exposure_ids": [],
+        "historical_uncompleted_audit_ids": [],
+        "unknown_duration_physical_dates": []
+      },
+      "cmp_ab39242784abf11581c5ced8@2026-01-10|cmp_c936ebb9eac69b91071827b6@2026-01-07": {
+        "active_physical_minutes_complete": {
+          "2026-01-05": true,
+          "2026-01-06": true,
+          "2026-01-07": true,
+          "2026-01-08": true,
+          "2026-01-09": true,
+          "2026-01-10": true,
+          "2026-01-11": true
+        },
+        "fixed_commitment_exposure_ids": [],
+        "historical_uncompleted_audit_ids": [],
+        "unknown_duration_physical_dates": []
+      },
+      "cmp_ab39242784abf11581c5ced8@2026-01-10|cmp_c936ebb9eac69b91071827b6@2026-01-08": {
+        "active_physical_minutes_complete": {
+          "2026-01-05": true,
+          "2026-01-06": true,
+          "2026-01-07": true,
+          "2026-01-08": true,
+          "2026-01-09": true,
+          "2026-01-10": true,
+          "2026-01-11": true
+        },
+        "fixed_commitment_exposure_ids": [],
+        "historical_uncompleted_audit_ids": [],
+        "unknown_duration_physical_dates": []
+      },
+      "cmp_ab39242784abf11581c5ced8@2026-01-10|cmp_c936ebb9eac69b91071827b6@2026-01-09": {
+        "active_physical_minutes_complete": {
+          "2026-01-05": true,
+          "2026-01-06": true,
+          "2026-01-07": true,
+          "2026-01-08": true,
+          "2026-01-09": true,
+          "2026-01-10": true,
+          "2026-01-11": true
+        },
+        "fixed_commitment_exposure_ids": [],
+        "historical_uncompleted_audit_ids": [],
+        "unknown_duration_physical_dates": []
+      },
+      "cmp_ab39242784abf11581c5ced8@2026-01-10|cmp_c936ebb9eac69b91071827b6@2026-01-10": {
+        "active_physical_minutes_complete": {
+          "2026-01-05": true,
+          "2026-01-06": true,
+          "2026-01-07": true,
+          "2026-01-08": true,
+          "2026-01-09": true,
+          "2026-01-10": true,
+          "2026-01-11": true
+        },
+        "fixed_commitment_exposure_ids": [],
+        "historical_uncompleted_audit_ids": [],
+        "unknown_duration_physical_dates": []
+      },
+      "cmp_ab39242784abf11581c5ced8@2026-01-10|cmp_c936ebb9eac69b91071827b6@2026-01-11": {
+        "active_physical_minutes_complete": {
+          "2026-01-05": true,
+          "2026-01-06": true,
+          "2026-01-07": true,
+          "2026-01-08": true,
+          "2026-01-09": true,
+          "2026-01-10": true,
+          "2026-01-11": true
+        },
+        "fixed_commitment_exposure_ids": [],
+        "historical_uncompleted_audit_ids": [],
+        "unknown_duration_physical_dates": []
+      },
+      "cmp_ab39242784abf11581c5ced8@2026-01-11": {
+        "active_physical_minutes_complete": {
+          "2026-01-05": true,
+          "2026-01-06": true,
+          "2026-01-07": true,
+          "2026-01-08": true,
+          "2026-01-09": true,
+          "2026-01-10": true,
+          "2026-01-11": true
+        },
+        "fixed_commitment_exposure_ids": [],
+        "historical_uncompleted_audit_ids": [],
+        "unknown_duration_physical_dates": []
+      },
+      "cmp_ab39242784abf11581c5ced8@2026-01-11|cmp_c936ebb9eac69b91071827b6@2026-01-06": {
+        "active_physical_minutes_complete": {
+          "2026-01-05": true,
+          "2026-01-06": true,
+          "2026-01-07": true,
+          "2026-01-08": true,
+          "2026-01-09": true,
+          "2026-01-10": true,
+          "2026-01-11": true
+        },
+        "fixed_commitment_exposure_ids": [],
+        "historical_uncompleted_audit_ids": [],
+        "unknown_duration_physical_dates": []
+      },
+      "cmp_ab39242784abf11581c5ced8@2026-01-11|cmp_c936ebb9eac69b91071827b6@2026-01-07": {
+        "active_physical_minutes_complete": {
+          "2026-01-05": true,
+          "2026-01-06": true,
+          "2026-01-07": true,
+          "2026-01-08": true,
+          "2026-01-09": true,
+          "2026-01-10": true,
+          "2026-01-11": true
+        },
+        "fixed_commitment_exposure_ids": [],
+        "historical_uncompleted_audit_ids": [],
+        "unknown_duration_physical_dates": []
+      },
+      "cmp_ab39242784abf11581c5ced8@2026-01-11|cmp_c936ebb9eac69b91071827b6@2026-01-08": {
+        "active_physical_minutes_complete": {
+          "2026-01-05": true,
+          "2026-01-06": true,
+          "2026-01-07": true,
+          "2026-01-08": true,
+          "2026-01-09": true,
+          "2026-01-10": true,
+          "2026-01-11": true
+        },
+        "fixed_commitment_exposure_ids": [],
+        "historical_uncompleted_audit_ids": [],
+        "unknown_duration_physical_dates": []
+      },
+      "cmp_ab39242784abf11581c5ced8@2026-01-11|cmp_c936ebb9eac69b91071827b6@2026-01-09": {
+        "active_physical_minutes_complete": {
+          "2026-01-05": true,
+          "2026-01-06": true,
+          "2026-01-07": true,
+          "2026-01-08": true,
+          "2026-01-09": true,
+          "2026-01-10": true,
+          "2026-01-11": true
+        },
+        "fixed_commitment_exposure_ids": [],
+        "historical_uncompleted_audit_ids": [],
+        "unknown_duration_physical_dates": []
+      },
+      "cmp_ab39242784abf11581c5ced8@2026-01-11|cmp_c936ebb9eac69b91071827b6@2026-01-10": {
+        "active_physical_minutes_complete": {
+          "2026-01-05": true,
+          "2026-01-06": true,
+          "2026-01-07": true,
+          "2026-01-08": true,
+          "2026-01-09": true,
+          "2026-01-10": true,
+          "2026-01-11": true
+        },
+        "fixed_commitment_exposure_ids": [],
+        "historical_uncompleted_audit_ids": [],
+        "unknown_duration_physical_dates": []
+      },
+      "cmp_ab39242784abf11581c5ced8@2026-01-11|cmp_c936ebb9eac69b91071827b6@2026-01-11": {
+        "active_physical_minutes_complete": {
+          "2026-01-05": true,
+          "2026-01-06": true,
+          "2026-01-07": true,
+          "2026-01-08": true,
+          "2026-01-09": true,
+          "2026-01-10": true,
+          "2026-01-11": true
+        },
+        "fixed_commitment_exposure_ids": [],
+        "historical_uncompleted_audit_ids": [],
+        "unknown_duration_physical_dates": []
+      },
+      "cmp_c936ebb9eac69b91071827b6@2026-01-06": {
+        "active_physical_minutes_complete": {
+          "2026-01-05": true,
+          "2026-01-06": true,
+          "2026-01-07": true,
+          "2026-01-08": true,
+          "2026-01-09": true,
+          "2026-01-10": true,
+          "2026-01-11": true
+        },
+        "fixed_commitment_exposure_ids": [],
+        "historical_uncompleted_audit_ids": [],
+        "unknown_duration_physical_dates": []
+      },
+      "cmp_c936ebb9eac69b91071827b6@2026-01-07": {
+        "active_physical_minutes_complete": {
+          "2026-01-05": true,
+          "2026-01-06": true,
+          "2026-01-07": true,
+          "2026-01-08": true,
+          "2026-01-09": true,
+          "2026-01-10": true,
+          "2026-01-11": true
+        },
+        "fixed_commitment_exposure_ids": [],
+        "historical_uncompleted_audit_ids": [],
+        "unknown_duration_physical_dates": []
+      },
+      "cmp_c936ebb9eac69b91071827b6@2026-01-08": {
+        "active_physical_minutes_complete": {
+          "2026-01-05": true,
+          "2026-01-06": true,
+          "2026-01-07": true,
+          "2026-01-08": true,
+          "2026-01-09": true,
+          "2026-01-10": true,
+          "2026-01-11": true
+        },
+        "fixed_commitment_exposure_ids": [],
+        "historical_uncompleted_audit_ids": [],
+        "unknown_duration_physical_dates": []
+      },
+      "cmp_c936ebb9eac69b91071827b6@2026-01-09": {
+        "active_physical_minutes_complete": {
+          "2026-01-05": true,
+          "2026-01-06": true,
+          "2026-01-07": true,
+          "2026-01-08": true,
+          "2026-01-09": true,
+          "2026-01-10": true,
+          "2026-01-11": true
+        },
+        "fixed_commitment_exposure_ids": [],
+        "historical_uncompleted_audit_ids": [],
+        "unknown_duration_physical_dates": []
+      },
+      "cmp_c936ebb9eac69b91071827b6@2026-01-10": {
+        "active_physical_minutes_complete": {
+          "2026-01-05": true,
+          "2026-01-06": true,
+          "2026-01-07": true,
+          "2026-01-08": true,
+          "2026-01-09": true,
+          "2026-01-10": true,
+          "2026-01-11": true
+        },
+        "fixed_commitment_exposure_ids": [],
+        "historical_uncompleted_audit_ids": [],
+        "unknown_duration_physical_dates": []
+      },
+      "cmp_c936ebb9eac69b91071827b6@2026-01-11": {
+        "active_physical_minutes_complete": {
+          "2026-01-05": true,
+          "2026-01-06": true,
+          "2026-01-07": true,
+          "2026-01-08": true,
+          "2026-01-09": true,
+          "2026-01-10": true,
+          "2026-01-11": true
+        },
+        "fixed_commitment_exposure_ids": [],
+        "historical_uncompleted_audit_ids": [],
+        "unknown_duration_physical_dates": []
+      },
+      "original": {
+        "active_physical_minutes_complete": {
+          "2026-01-05": true,
+          "2026-01-06": true,
+          "2026-01-07": true,
+          "2026-01-08": true,
+          "2026-01-09": true,
+          "2026-01-10": true,
+          "2026-01-11": true
+        },
+        "fixed_commitment_exposure_ids": [],
+        "historical_uncompleted_audit_ids": [],
+        "unknown_duration_physical_dates": []
+      }
+    },
+    "calendar_structure": {
+      "allocation_period_count": 1,
+      "allocation_period_ids": [
+        "r3:2026-01-05:2026-01-11"
+      ],
+      "calendar_days": 7,
+      "generated_component_count": 2
+    },
+    "candidate_comparisons": null,
+    "candidate_path_observations": [],
+    "comparison": {
+      "incomparable": [],
+      "limitations": [
+        "no_universal_evidence_state_ordering",
+        "bounded_candidate_set_not_global_optimum"
+      ],
+      "material_unknowns": [],
+      "supported_disadvantages": [],
+      "supported_dominance": true,
+      "supported_improvements": [
+        "protection:interaction:r3:2026-01-05:2026-01-11:rowing_specific:1:r3:2026-01-05:2026-01-11:strength:1:same_day_combined_training"
+      ],
+      "unmatched_material": []
+    },
+    "complete_rest_capacity_proof": {
+      "candidate_id": "cmp_ab39242784abf11581c5ced8@2026-01-06|cmp_c936ebb9eac69b91071827b6@2026-01-08",
+      "periods": [
+        {
+          "accounting_basis": "generated_workload_vs_effective_daily_capacity",
+          "additional_flexible_rest_required": null,
+          "aggregate_capacity_before_additional_rest_minutes": 455,
+          "allocation_period_id": "r3:2026-01-05:2026-01-11",
+          "authorized_generated_workload_minutes": 65,
+          "candidate_id": "cmp_ab39242784abf11581c5ced8@2026-01-06|cmp_c936ebb9eac69b91071827b6@2026-01-08",
+          "classification": "unresolved_capacity_or_rest_preference_evidence",
+          "eligible_rest_dates": [
+            "2026-01-05",
+            "2026-01-06",
+            "2026-01-07",
+            "2026-01-08",
+            "2026-01-09",
+            "2026-01-10",
+            "2026-01-11"
+          ],
+          "evidence_complete": false,
+          "excluded_rest_dates": [],
+          "fixed_complete_rest_dates": [],
+          "limitations": [
+            "empty_history_does_not_establish_actual_rest",
+            "flexible_preference_is_not_hard_eligibility"
+          ],
+          "optimistic_capacity_loss_minutes": 0,
+          "optimistic_reserved_rest_dates": [],
+          "proven_shortfall_minutes": 0,
+          "rationale": "optimistic_bound_is_not_calendar_selection_or_recovery_feasibility",
+          "remaining_capacity_upper_bound_minutes": 455
+        }
+      ]
+    },
+    "concern_coverage": [
+      {
+        "allocation_period_ids": [
+          "r3:2026-01-05:2026-01-11"
+        ],
+        "distinct_evaluation_events_in_concern_period": 84,
+        "evaluated_candidate_ids": [
+          "cmp_ab39242784abf11581c5ced8@2026-01-06",
+          "cmp_ab39242784abf11581c5ced8@2026-01-06|cmp_c936ebb9eac69b91071827b6@2026-01-06",
+          "cmp_ab39242784abf11581c5ced8@2026-01-06|cmp_c936ebb9eac69b91071827b6@2026-01-07",
+          "cmp_ab39242784abf11581c5ced8@2026-01-06|cmp_c936ebb9eac69b91071827b6@2026-01-08",
+          "cmp_ab39242784abf11581c5ced8@2026-01-06|cmp_c936ebb9eac69b91071827b6@2026-01-09",
+          "cmp_ab39242784abf11581c5ced8@2026-01-06|cmp_c936ebb9eac69b91071827b6@2026-01-10",
+          "cmp_ab39242784abf11581c5ced8@2026-01-06|cmp_c936ebb9eac69b91071827b6@2026-01-11",
+          "cmp_ab39242784abf11581c5ced8@2026-01-07",
+          "cmp_ab39242784abf11581c5ced8@2026-01-07|cmp_c936ebb9eac69b91071827b6@2026-01-06",
+          "cmp_ab39242784abf11581c5ced8@2026-01-07|cmp_c936ebb9eac69b91071827b6@2026-01-07",
+          "cmp_ab39242784abf11581c5ced8@2026-01-07|cmp_c936ebb9eac69b91071827b6@2026-01-08",
+          "cmp_ab39242784abf11581c5ced8@2026-01-07|cmp_c936ebb9eac69b91071827b6@2026-01-09",
+          "cmp_ab39242784abf11581c5ced8@2026-01-07|cmp_c936ebb9eac69b91071827b6@2026-01-10",
+          "cmp_ab39242784abf11581c5ced8@2026-01-07|cmp_c936ebb9eac69b91071827b6@2026-01-11",
+          "cmp_ab39242784abf11581c5ced8@2026-01-08",
+          "cmp_ab39242784abf11581c5ced8@2026-01-08|cmp_c936ebb9eac69b91071827b6@2026-01-06",
+          "cmp_ab39242784abf11581c5ced8@2026-01-08|cmp_c936ebb9eac69b91071827b6@2026-01-07",
+          "cmp_ab39242784abf11581c5ced8@2026-01-08|cmp_c936ebb9eac69b91071827b6@2026-01-08",
+          "cmp_ab39242784abf11581c5ced8@2026-01-08|cmp_c936ebb9eac69b91071827b6@2026-01-09",
+          "cmp_ab39242784abf11581c5ced8@2026-01-08|cmp_c936ebb9eac69b91071827b6@2026-01-10",
+          "cmp_ab39242784abf11581c5ced8@2026-01-08|cmp_c936ebb9eac69b91071827b6@2026-01-11",
+          "cmp_ab39242784abf11581c5ced8@2026-01-09",
+          "cmp_ab39242784abf11581c5ced8@2026-01-09|cmp_c936ebb9eac69b91071827b6@2026-01-06",
+          "cmp_ab39242784abf11581c5ced8@2026-01-09|cmp_c936ebb9eac69b91071827b6@2026-01-07",
+          "cmp_ab39242784abf11581c5ced8@2026-01-09|cmp_c936ebb9eac69b91071827b6@2026-01-08",
+          "cmp_ab39242784abf11581c5ced8@2026-01-09|cmp_c936ebb9eac69b91071827b6@2026-01-09",
+          "cmp_ab39242784abf11581c5ced8@2026-01-09|cmp_c936ebb9eac69b91071827b6@2026-01-10",
+          "cmp_ab39242784abf11581c5ced8@2026-01-09|cmp_c936ebb9eac69b91071827b6@2026-01-11",
+          "cmp_ab39242784abf11581c5ced8@2026-01-10",
+          "cmp_ab39242784abf11581c5ced8@2026-01-10|cmp_c936ebb9eac69b91071827b6@2026-01-06",
+          "cmp_ab39242784abf11581c5ced8@2026-01-10|cmp_c936ebb9eac69b91071827b6@2026-01-07",
+          "cmp_ab39242784abf11581c5ced8@2026-01-10|cmp_c936ebb9eac69b91071827b6@2026-01-08",
+          "cmp_ab39242784abf11581c5ced8@2026-01-10|cmp_c936ebb9eac69b91071827b6@2026-01-09",
+          "cmp_ab39242784abf11581c5ced8@2026-01-10|cmp_c936ebb9eac69b91071827b6@2026-01-10",
+          "cmp_ab39242784abf11581c5ced8@2026-01-10|cmp_c936ebb9eac69b91071827b6@2026-01-11",
+          "cmp_ab39242784abf11581c5ced8@2026-01-11",
+          "cmp_ab39242784abf11581c5ced8@2026-01-11|cmp_c936ebb9eac69b91071827b6@2026-01-06",
+          "cmp_ab39242784abf11581c5ced8@2026-01-11|cmp_c936ebb9eac69b91071827b6@2026-01-07",
+          "cmp_ab39242784abf11581c5ced8@2026-01-11|cmp_c936ebb9eac69b91071827b6@2026-01-08",
+          "cmp_ab39242784abf11581c5ced8@2026-01-11|cmp_c936ebb9eac69b91071827b6@2026-01-09",
+          "cmp_ab39242784abf11581c5ced8@2026-01-11|cmp_c936ebb9eac69b91071827b6@2026-01-10",
+          "cmp_ab39242784abf11581c5ced8@2026-01-11|cmp_c936ebb9eac69b91071827b6@2026-01-11",
+          "cmp_c936ebb9eac69b91071827b6@2026-01-06",
+          "cmp_c936ebb9eac69b91071827b6@2026-01-07",
+          "cmp_c936ebb9eac69b91071827b6@2026-01-08",
+          "cmp_c936ebb9eac69b91071827b6@2026-01-09",
+          "cmp_c936ebb9eac69b91071827b6@2026-01-10",
+          "cmp_c936ebb9eac69b91071827b6@2026-01-11"
+        ],
+        "finding_id": "protection:interaction:r3:2026-01-05:2026-01-11:rowing_specific:1:r3:2026-01-05:2026-01-11:strength:1:same_day_combined_training",
+        "generation_attempts_in_concern_period": 84,
+        "original_state": "supported_concern",
+        "resolved_by_evaluated_candidate_ids": [
+          "cmp_ab39242784abf11581c5ced8@2026-01-06",
+          "cmp_ab39242784abf11581c5ced8@2026-01-06|cmp_c936ebb9eac69b91071827b6@2026-01-07",
+          "cmp_ab39242784abf11581c5ced8@2026-01-06|cmp_c936ebb9eac69b91071827b6@2026-01-08",
+          "cmp_ab39242784abf11581c5ced8@2026-01-06|cmp_c936ebb9eac69b91071827b6@2026-01-09",
+          "cmp_ab39242784abf11581c5ced8@2026-01-06|cmp_c936ebb9eac69b91071827b6@2026-01-10",
+          "cmp_ab39242784abf11581c5ced8@2026-01-06|cmp_c936ebb9eac69b91071827b6@2026-01-11",
+          "cmp_ab39242784abf11581c5ced8@2026-01-07",
+          "cmp_ab39242784abf11581c5ced8@2026-01-07|cmp_c936ebb9eac69b91071827b6@2026-01-06",
+          "cmp_ab39242784abf11581c5ced8@2026-01-07|cmp_c936ebb9eac69b91071827b6@2026-01-08",
+          "cmp_ab39242784abf11581c5ced8@2026-01-07|cmp_c936ebb9eac69b91071827b6@2026-01-09",
+          "cmp_ab39242784abf11581c5ced8@2026-01-07|cmp_c936ebb9eac69b91071827b6@2026-01-10",
+          "cmp_ab39242784abf11581c5ced8@2026-01-07|cmp_c936ebb9eac69b91071827b6@2026-01-11",
+          "cmp_ab39242784abf11581c5ced8@2026-01-08",
+          "cmp_ab39242784abf11581c5ced8@2026-01-08|cmp_c936ebb9eac69b91071827b6@2026-01-06",
+          "cmp_ab39242784abf11581c5ced8@2026-01-08|cmp_c936ebb9eac69b91071827b6@2026-01-07",
+          "cmp_ab39242784abf11581c5ced8@2026-01-08|cmp_c936ebb9eac69b91071827b6@2026-01-09",
+          "cmp_ab39242784abf11581c5ced8@2026-01-08|cmp_c936ebb9eac69b91071827b6@2026-01-10",
+          "cmp_ab39242784abf11581c5ced8@2026-01-08|cmp_c936ebb9eac69b91071827b6@2026-01-11",
+          "cmp_ab39242784abf11581c5ced8@2026-01-09",
+          "cmp_ab39242784abf11581c5ced8@2026-01-09|cmp_c936ebb9eac69b91071827b6@2026-01-06",
+          "cmp_ab39242784abf11581c5ced8@2026-01-09|cmp_c936ebb9eac69b91071827b6@2026-01-07",
+          "cmp_ab39242784abf11581c5ced8@2026-01-09|cmp_c936ebb9eac69b91071827b6@2026-01-08",
+          "cmp_ab39242784abf11581c5ced8@2026-01-09|cmp_c936ebb9eac69b91071827b6@2026-01-10",
+          "cmp_ab39242784abf11581c5ced8@2026-01-09|cmp_c936ebb9eac69b91071827b6@2026-01-11",
+          "cmp_ab39242784abf11581c5ced8@2026-01-10",
+          "cmp_ab39242784abf11581c5ced8@2026-01-10|cmp_c936ebb9eac69b91071827b6@2026-01-06",
+          "cmp_ab39242784abf11581c5ced8@2026-01-10|cmp_c936ebb9eac69b91071827b6@2026-01-07",
+          "cmp_ab39242784abf11581c5ced8@2026-01-10|cmp_c936ebb9eac69b91071827b6@2026-01-08",
+          "cmp_ab39242784abf11581c5ced8@2026-01-10|cmp_c936ebb9eac69b91071827b6@2026-01-09",
+          "cmp_ab39242784abf11581c5ced8@2026-01-10|cmp_c936ebb9eac69b91071827b6@2026-01-11",
+          "cmp_ab39242784abf11581c5ced8@2026-01-11",
+          "cmp_ab39242784abf11581c5ced8@2026-01-11|cmp_c936ebb9eac69b91071827b6@2026-01-06",
+          "cmp_ab39242784abf11581c5ced8@2026-01-11|cmp_c936ebb9eac69b91071827b6@2026-01-07",
+          "cmp_ab39242784abf11581c5ced8@2026-01-11|cmp_c936ebb9eac69b91071827b6@2026-01-08",
+          "cmp_ab39242784abf11581c5ced8@2026-01-11|cmp_c936ebb9eac69b91071827b6@2026-01-09",
+          "cmp_ab39242784abf11581c5ced8@2026-01-11|cmp_c936ebb9eac69b91071827b6@2026-01-10",
+          "cmp_c936ebb9eac69b91071827b6@2026-01-06",
+          "cmp_c936ebb9eac69b91071827b6@2026-01-07",
+          "cmp_c936ebb9eac69b91071827b6@2026-01-08",
+          "cmp_c936ebb9eac69b91071827b6@2026-01-09",
+          "cmp_c936ebb9eac69b91071827b6@2026-01-10",
+          "cmp_c936ebb9eac69b91071827b6@2026-01-11"
+        ],
+        "resolved_in_selected_candidate": true,
+        "selected_state": "supported_not_applicable"
+      }
+    ],
+    "config": {
+      "depth": 2,
+      "evaluations": 145,
+      "first_operations": 96,
+      "raw_attempts": 580,
+      "second_operations": 48
+    },
+    "conservation": {
+      "allocation_segments_original": [
+        "r3:2026-01-05:2026-01-11",
+        "r3:2026-01-05:2026-01-11"
+      ],
+      "allocation_segments_selected": [
+        "r3:2026-01-05:2026-01-11",
+        "r3:2026-01-05:2026-01-11"
+      ],
+      "component_identity_conserved": true,
+      "physical_minutes_original": 65,
+      "physical_minutes_selected": 65
+    },
+    "execution_classification": "automatic_only",
+    "fixture": "horizon_scaled_multi_period_peak_power_reference",
+    "hard_ineligible_representative_reasons": {},
+    "instrumented_bytes": 941459,
+    "matched_selected_findings": [
+      {
+        "affected_dates": [
+          "2026-01-06",
+          "2026-01-08"
+        ],
+        "applicability": "not_applicable_after_candidate_evaluation",
+        "component_lineage": [
+          "r3:2026-01-05:2026-01-11:rowing_specific:1",
+          "r3:2026-01-05:2026-01-11:strength:1"
+        ],
+        "consideration": "peak_power_with_explosive_strength_neuromuscular_overlap",
+        "evidence_status": "supported_not_applicable",
+        "finding_id": "protection:interaction:r3:2026-01-05:2026-01-11:rowing_specific:1:r3:2026-01-05:2026-01-11:strength:1:same_day_combined_training",
+        "materiality": "contextual",
+        "provenance": [
+          "OP-08",
+          "OP-09",
+          "benchmark_coach",
+          "protection_requirements"
+        ],
+        "rationale": [
+          "candidate_specific_protection_recomputed",
+          "relationship_conditions_not_present"
+        ],
+        "relationship": "same_day_combined_training"
+      }
+    ],
+    "moved_component_id": "cmp_c936ebb9eac69b91071827b6",
+    "ordinary_bytes": 939987,
+    "ordinary_output_has_benchmark_measurement": false,
+    "original_candidate_id": "original",
+    "original_component_dates": [
+      [
+        "cmp_ab39242784abf11581c5ced8",
+        "r3:2026-01-05:2026-01-11:rowing_specific:1",
+        "2026-01-05"
+      ],
+      [
+        "cmp_c936ebb9eac69b91071827b6",
+        "r3:2026-01-05:2026-01-11:strength:1",
+        "2026-01-05"
+      ]
+    ],
+    "original_concerns": [
+      {
+        "affected_dates": [
+          "2026-01-05"
+        ],
+        "applicability": "applicable",
+        "component_lineage": [
+          "r3:2026-01-05:2026-01-11:rowing_specific:1",
+          "r3:2026-01-05:2026-01-11:strength:1"
+        ],
+        "consideration": "peak_power_with_explosive_strength_neuromuscular_overlap",
+        "evidence_status": "supported_concern",
+        "finding_id": "protection:interaction:r3:2026-01-05:2026-01-11:rowing_specific:1:r3:2026-01-05:2026-01-11:strength:1:same_day_combined_training",
+        "materiality": "material",
+        "provenance": [
+          "OP-08",
+          "OP-09",
+          "benchmark_coach",
+          "protection_requirements"
+        ],
+        "rationale": [
+          "candidate_specific_protection_recomputed",
+          "protect_key_stimulus_and_review_order"
+        ],
+        "relationship": "same_day_combined_training"
+      }
+    ],
+    "r5_r6_called": false,
+    "remaining_material_findings": [
+      {
+        "affected_dates": [
+          "2026-01-06"
+        ],
+        "applicability": "applicable",
+        "component_lineage": [
+          "r3:2026-01-05:2026-01-11:rowing_specific:1"
+        ],
+        "consideration": "role_unknown_not_invented",
+        "evidence_status": "material_unknown",
+        "finding_id": "protection:developmental:r3:2026-01-05:2026-01-11:rowing_specific:1:role_unknown_not_invented",
+        "materiality": "material",
+        "provenance": [
+          "cmp_ab39242784abf11581c5ced8@2026-01-06|cmp_c936ebb9eac69b91071827b6@2026-01-08",
+          "protection_requirements",
+          "r4_candidate_projection"
+        ],
+        "rationale": [
+          "date_only_does_not_establish_separation",
+          "developmental_importance_is_not_placement_suitability",
+          "existing_guards_remain_authoritative",
+          "no_new_spacing_or_acceptance_gate",
+          "op18_is_advisory_shadow_guidance",
+          "post_materialization_is_prospective_not_completed",
+          "production_role_and_race_demand_fields_may_be_unavailable"
+        ],
+        "relationship": "developmental_protection"
+      },
+      {
+        "affected_dates": [
+          "2026-01-08"
+        ],
+        "applicability": "applicable",
+        "component_lineage": [
+          "r3:2026-01-05:2026-01-11:strength:1"
+        ],
+        "consideration": "role_unknown_not_invented",
+        "evidence_status": "material_unknown",
+        "finding_id": "protection:developmental:r3:2026-01-05:2026-01-11:strength:1:role_unknown_not_invented",
+        "materiality": "material",
+        "provenance": [
+          "cmp_ab39242784abf11581c5ced8@2026-01-06|cmp_c936ebb9eac69b91071827b6@2026-01-08",
+          "protection_requirements",
+          "r4_candidate_projection"
+        ],
+        "rationale": [
+          "date_only_does_not_establish_separation",
+          "developmental_importance_is_not_placement_suitability",
+          "existing_guards_remain_authoritative",
+          "no_new_spacing_or_acceptance_gate",
+          "op18_is_advisory_shadow_guidance",
+          "post_materialization_is_prospective_not_completed",
+          "production_role_and_race_demand_fields_may_be_unavailable"
+        ],
+        "relationship": "developmental_protection"
+      },
+      {
+        "affected_dates": [
+          "2026-01-05",
+          "2026-01-11"
+        ],
+        "applicability": "applicable",
+        "component_lineage": [],
+        "consideration": "unresolved_capacity_or_rest_preference_evidence",
+        "evidence_status": "material_unknown",
+        "finding_id": "recovery:capacity_proof:r3:2026-01-05:2026-01-11",
+        "materiality": "material",
+        "provenance": [
+          "complete_rest_capacity_proof",
+          "complete_rest_period_accounting",
+          "recovery_daily_placement_context"
+        ],
+        "rationale": [
+          "capacity_or_rest_evidence_unresolved"
+        ],
+        "relationship": "allocation_period_capacity_proof"
+      }
+    ],
+    "scenario": "J",
+    "search": {
+      "candidate_projection_count": 48,
+      "deduplicated": true,
+      "evaluations": 49,
+      "max_depth": 2,
+      "max_evaluations": 145,
+      "max_first_operation_alternatives": 96,
+      "max_raw_generation_attempts": 580,
+      "max_second_operation_alternatives": 48,
+      "measurement": {
+        "attempted_allocation_period_ids": [
+          "r3:2026-01-05:2026-01-11"
+        ],
+        "distinct_evaluated_candidates": 49,
+        "distinct_evaluations_by_allocation_period": {
+          "r3:2026-01-05:2026-01-11": 84
+        },
+        "duplicate_generation_attempts": 36,
+        "elapsed_search_ms": 54.42520799999995,
+        "eligible_evaluated_candidates": 49,
+        "evaluated_allocation_period_ids": [
+          "r3:2026-01-05:2026-01-11"
+        ],
+        "first_operation_evaluations": 12,
+        "generation_attempts_by_allocation_period": {
+          "r3:2026-01-05:2026-01-11": 84
+        },
+        "hard_ineligible_candidates": 0,
+        "maximum_actual_operation_depth": 2,
+        "operation_types_attempted": {
+          "move_depth_1": 12,
+          "move_depth_2": 72
+        },
+        "operation_types_evaluated": {
+          "move_depth_1": 12,
+          "move_depth_2": 36
+        },
+        "original_candidate_evaluations": 1,
+        "second_operation_evaluations": 36
+      },
+      "r5_r6_called": false,
+      "raw_generation_attempts": 84,
+      "rejection_counts": {},
+      "termination": "search_space_exhausted"
+    },
+    "selected_candidate_id": "cmp_ab39242784abf11581c5ced8@2026-01-06|cmp_c936ebb9eac69b91071827b6@2026-01-08",
+    "selected_component_dates": [
+      [
+        "cmp_ab39242784abf11581c5ced8",
+        "r3:2026-01-05:2026-01-11:rowing_specific:1",
+        "2026-01-06"
+      ],
+      [
+        "cmp_c936ebb9eac69b91071827b6",
+        "r3:2026-01-05:2026-01-11:strength:1",
+        "2026-01-08"
+      ]
+    ],
+    "selection_rationale": {
+      "comparison": {
+        "incomparable": [],
+        "limitations": [
+          "no_universal_evidence_state_ordering",
+          "bounded_candidate_set_not_global_optimum"
+        ],
+        "material_unknowns": [],
+        "supported_disadvantages": [],
+        "supported_dominance": true,
+        "supported_improvements": [
+          "protection:interaction:r3:2026-01-05:2026-01-11:rowing_specific:1:r3:2026-01-05:2026-01-11:strength:1:same_day_combined_training"
+        ],
+        "unmatched_material": []
+      },
+      "evidence_limitations": [
+        "selection_is_not_physiological_recovery_feasibility",
+        "selection_is_not_prescription_acceptance"
+      ],
+      "selection_status": "supported_dominance_selection"
+    },
+    "selection_status": "supported_dominance_selection",
+    "subcase": "7_days",
+    "unresolved_tradeoffs": []
+  }
+]

@@ -59,7 +59,7 @@ def _interactions(exposures, roles):
         if gap != 0 and not guard_relevant and not explicit:
             continue
         relationship = "same_day_combined_training" if gap == 0 else "adjacent_existing_guard_context" if guard_relevant else "explicit_contextual_relationship"
-        purpose=str(strength.get("purpose") or "unknown"); band=str(row.get("physiological_band") or "").upper(); muscular=((strength.get("dimensions") or {}).get("muscular") or {}).get("status")
+        purpose=str(strength.get("strength_purpose_subtype") or strength.get("purpose") or "unknown"); band=str(row.get("physiological_band") or "").upper(); muscular=((strength.get("dimensions") or {}).get("muscular") or {}).get("status")
         if "mobility" in purpose or "stability" in purpose: code,status="technical_with_mobility_or_stability","contextually_compatible_not_safety_proof"
         elif band=="PP" and ("explosive" in purpose or strength.get("explosive_strength")): code,status="peak_power_with_explosive_strength_neuromuscular_overlap","protect_key_stimulus_and_review_order"
         elif str(row.get("purpose")) in {"easy_aerobic","easy_endurance"} and "maintenance" in purpose and strength.get("strength_familiar") is True: code,status="easy_endurance_with_familiar_maintenance_strength","conditional_compatibility"

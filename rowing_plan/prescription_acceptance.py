@@ -102,6 +102,7 @@ def build_prescription_acceptance_decision(
     workout_materialization_feasibility: Mapping[str, Any] | None = None,
     proposed_developmental_prescription: Mapping[str, Any] | None = None,
     proposal_context: Mapping[str, Any] | None = None,
+    recovery_reconciliation_handoff: Mapping[str, Any] | None = None,
     policy: TrainingPolicy = DEFAULT_TRAINING_POLICY,
 ) -> PrescriptionAcceptanceDecision:
     """Return a deterministic candidate decision; never alter its proposal."""
@@ -122,8 +123,32 @@ def build_prescription_acceptance_decision(
         "sustainable_dose_is_not_an_obligation_to_fill_minutes": True,
     }
     all_decisions = [dict(item) for item in category_progression.get("decisions", ()) if isinstance(item, Mapping)]
+    recovery_records = tuple(
+        item for item in (recovery_reconciliation_handoff or {}).get("records", ())
+        if isinstance(item, Mapping) and item.get("applicability") == "selected_candidate_evidence"
+    ) if isinstance(recovery_reconciliation_handoff, Mapping) else ()
+    recovery_required = []
+    recovery_informational = []
+    for record in recovery_records:
+        classification = str(record.get("classification"))
+        material = str(record.get("materiality")) == "material"
+        requires_review = bool(record.get("acceptance_requirement")) and material and classification in {
+            "material_unresolved_comparative_evidence", "material_unresolved_evidence",
+        }
+        decision = {
+            **dict(record),
+            "decision_id": f"recovery_reconciliation:{record.get('problem_id')}",
+            "decision_status": "review_required" if requires_review else "informational",
+            "participates_in_aggregate_acceptance": requires_review,
+            "unresolved_evidence_needs": (
+                f"recovery_reconciliation_review:{record.get('acceptance_requirement')}",
+            ) if requires_review else (),
+            "acceptance_scope": "selected_candidate_recovery_reconciliation_evidence",
+        }
+        (recovery_required if requires_review else recovery_informational).append(decision)
+    all_decisions.extend(recovery_required)
     applicable = [item for item in all_decisions if item.get("participates_in_aggregate_acceptance", True)]
-    informational = [item for item in all_decisions if not item.get("participates_in_aggregate_acceptance", True)]
+    informational = [item for item in all_decisions if not item.get("participates_in_aggregate_acceptance", True)] + recovery_informational
     unresolved = [item for item in applicable if item.get("decision_status") in _UNRESOLVED]
     blocked = [item for item in applicable if item.get("decision_status") == "blocked"]
     needs = [need for item in unresolved for need in item.get("unresolved_evidence_needs", ()) if need]
@@ -137,6 +162,10 @@ def build_prescription_acceptance_decision(
     materialization = _feasibility(workout_materialization_feasibility, unavailable="not_evaluated_by_acceptance_decision")
     rationale = ["diagnostic_only_prescription_unchanged", "candidate_acceptance_is_not_final_dated_prescription_acceptance"]
     uncertainty = ["private_readiness_excluded", "assessment_performance_not_used_as_tolerance_evidence"]
+    if recovery_required:
+        rationale.append("applicable_material_recovery_reconciliation_evidence_requires_review")
+    if recovery_informational:
+        rationale.append("recovery_reconciliation_evidence_is_informational_without_applicable_material_requirement")
 
     if lower and not workload_relationship["intentional_lower_dose"]:
         unresolved.append({"decision_status": "review_required", "unresolved_evidence_needs": ["lower_workload_requires_developmental_or_recovery_rationale"]})

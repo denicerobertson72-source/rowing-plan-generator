@@ -1,0 +1,1550 @@
+[
+  {
+    "authority_evidence": {
+      "cmp_ab39242784abf11581c5ced8@2026-01-06": {
+        "active_physical_minutes_complete": {
+          "2026-01-05": true,
+          "2026-01-06": true,
+          "2026-01-07": true,
+          "2026-01-08": true,
+          "2026-01-09": true,
+          "2026-01-10": true,
+          "2026-01-11": true
+        },
+        "fixed_commitment_exposure_ids": [],
+        "historical_uncompleted_audit_ids": [],
+        "unknown_duration_physical_dates": []
+      },
+      "cmp_ab39242784abf11581c5ced8@2026-01-07": {
+        "active_physical_minutes_complete": {
+          "2026-01-05": true,
+          "2026-01-06": true,
+          "2026-01-07": true,
+          "2026-01-08": true,
+          "2026-01-09": true,
+          "2026-01-10": true,
+          "2026-01-11": true
+        },
+        "fixed_commitment_exposure_ids": [],
+        "historical_uncompleted_audit_ids": [],
+        "unknown_duration_physical_dates": []
+      },
+      "cmp_ab39242784abf11581c5ced8@2026-01-08": {
+        "active_physical_minutes_complete": {
+          "2026-01-05": true,
+          "2026-01-06": true,
+          "2026-01-07": true,
+          "2026-01-08": true,
+          "2026-01-09": true,
+          "2026-01-10": true,
+          "2026-01-11": true
+        },
+        "fixed_commitment_exposure_ids": [],
+        "historical_uncompleted_audit_ids": [],
+        "unknown_duration_physical_dates": []
+      },
+      "cmp_ab39242784abf11581c5ced8@2026-01-09": {
+        "active_physical_minutes_complete": {
+          "2026-01-05": true,
+          "2026-01-06": true,
+          "2026-01-07": true,
+          "2026-01-08": true,
+          "2026-01-09": true,
+          "2026-01-10": true,
+          "2026-01-11": true
+        },
+        "fixed_commitment_exposure_ids": [],
+        "historical_uncompleted_audit_ids": [],
+        "unknown_duration_physical_dates": []
+      },
+      "cmp_ab39242784abf11581c5ced8@2026-01-10": {
+        "active_physical_minutes_complete": {
+          "2026-01-05": true,
+          "2026-01-06": true,
+          "2026-01-07": true,
+          "2026-01-08": true,
+          "2026-01-09": true,
+          "2026-01-10": true,
+          "2026-01-11": true
+        },
+        "fixed_commitment_exposure_ids": [],
+        "historical_uncompleted_audit_ids": [],
+        "unknown_duration_physical_dates": []
+      },
+      "cmp_ab39242784abf11581c5ced8@2026-01-11": {
+        "active_physical_minutes_complete": {
+          "2026-01-05": true,
+          "2026-01-06": true,
+          "2026-01-07": true,
+          "2026-01-08": true,
+          "2026-01-09": true,
+          "2026-01-10": true,
+          "2026-01-11": true
+        },
+        "fixed_commitment_exposure_ids": [],
+        "historical_uncompleted_audit_ids": [],
+        "unknown_duration_physical_dates": []
+      },
+      "original": {
+        "active_physical_minutes_complete": {
+          "2026-01-05": true,
+          "2026-01-06": true,
+          "2026-01-07": true,
+          "2026-01-08": true,
+          "2026-01-09": true,
+          "2026-01-10": true,
+          "2026-01-11": true
+        },
+        "fixed_commitment_exposure_ids": [],
+        "historical_uncompleted_audit_ids": [],
+        "unknown_duration_physical_dates": []
+      }
+    },
+    "candidate_comparisons": null,
+    "candidate_path_observations": [
+      {
+        "candidate_id": "cmp_ab39242784abf11581c5ced8@2026-01-06",
+        "deduplicated": false,
+        "eligibility": "eligible",
+        "guard_reasons": [],
+        "path": "free_planned_rest"
+      }
+    ],
+    "comparison": {
+      "incomparable": [],
+      "limitations": [
+        "no_universal_evidence_state_ordering",
+        "bounded_candidate_set_not_global_optimum"
+      ],
+      "material_unknowns": [],
+      "supported_disadvantages": [],
+      "supported_dominance": true,
+      "supported_improvements": [
+        "recovery:flexible_complete_rest:r3:2026-01-05:2026-01-11",
+        "recovery:planned_complete_rest:r3:2026-01-05:2026-01-11:2026-01-05"
+      ],
+      "unmatched_material": []
+    },
+    "complete_rest_capacity_proof": {
+      "candidate_id": "cmp_ab39242784abf11581c5ced8@2026-01-06",
+      "periods": [
+        {
+          "accounting_basis": "generated_workload_vs_effective_daily_capacity",
+          "additional_flexible_rest_required": 0,
+          "aggregate_capacity_before_additional_rest_minutes": 420,
+          "allocation_period_id": "r3:2026-01-05:2026-01-11",
+          "authorized_generated_workload_minutes": 20,
+          "candidate_id": "cmp_ab39242784abf11581c5ced8@2026-01-06",
+          "classification": "supported_rest_preference_satisfied",
+          "eligible_rest_dates": [
+            "2026-01-05",
+            "2026-01-06",
+            "2026-01-07",
+            "2026-01-08",
+            "2026-01-09",
+            "2026-01-10",
+            "2026-01-11"
+          ],
+          "evidence_complete": true,
+          "excluded_rest_dates": [],
+          "fixed_complete_rest_dates": [],
+          "limitations": [
+            "empty_history_does_not_establish_actual_rest",
+            "flexible_preference_is_not_hard_eligibility"
+          ],
+          "optimistic_capacity_loss_minutes": 0,
+          "optimistic_reserved_rest_dates": [],
+          "proven_shortfall_minutes": 0,
+          "rationale": "optimistic_bound_is_not_calendar_selection_or_recovery_feasibility",
+          "remaining_capacity_upper_bound_minutes": 420
+        }
+      ]
+    },
+    "config": {
+      "depth": 2,
+      "evaluations": 13,
+      "first_operations": 8,
+      "raw_attempts": 52,
+      "second_operations": 4
+    },
+    "conservation": {
+      "allocation_segments_original": [
+        "r3:2026-01-05:2026-01-11"
+      ],
+      "allocation_segments_selected": [
+        "r3:2026-01-05:2026-01-11"
+      ],
+      "component_identity_conserved": true,
+      "physical_minutes_original": 20,
+      "physical_minutes_selected": 20
+    },
+    "fixture": "candidate_specific_recovery_contextual_findings",
+    "hard_ineligible_representative_reasons": {},
+    "instrumented_bytes": 131892,
+    "matched_selected_findings": [
+      {
+        "affected_dates": [
+          "2026-01-05",
+          "2026-01-11"
+        ],
+        "applicability": "applicable",
+        "component_lineage": [],
+        "consideration": "flexible_complete_rest_preference",
+        "evidence_status": "supported_favorable",
+        "finding_id": "recovery:flexible_complete_rest:r3:2026-01-05:2026-01-11",
+        "materiality": "contextual",
+        "provenance": [
+          "complete_rest_period_accounting",
+          "recovery_intent"
+        ],
+        "rationale": [
+          "calendar_level_opportunity_not_physiological_feasibility",
+          "supported_flexible_rest_preference_satisfied"
+        ],
+        "relationship": "allocation_period_complete_rest"
+      },
+      {
+        "affected_dates": [
+          "2026-01-05"
+        ],
+        "applicability": "applicable",
+        "component_lineage": [],
+        "consideration": "supported_planned_complete_rest_opportunity",
+        "evidence_status": "supported_favorable",
+        "finding_id": "recovery:planned_complete_rest:r3:2026-01-05:2026-01-11:2026-01-05",
+        "materiality": "contextual",
+        "provenance": [
+          "complete_rest_period_accounting",
+          "dated_constraints"
+        ],
+        "rationale": [
+          "planned_date_supported_in_this_candidate",
+          "planned_opportunity_is_not_physiological_feasibility"
+        ],
+        "relationship": "planned_complete_rest_opportunity"
+      }
+    ],
+    "moved_component_id": "cmp_ab39242784abf11581c5ced8",
+    "ordinary_bytes": 130510,
+    "ordinary_output_has_benchmark_measurement": false,
+    "original_candidate_id": "original",
+    "original_component_dates": [
+      [
+        "cmp_ab39242784abf11581c5ced8",
+        "r3:2026-01-05:2026-01-11:rowing_specific:1",
+        "2026-01-05"
+      ]
+    ],
+    "original_concerns": [
+      {
+        "affected_dates": [
+          "2026-01-05",
+          "2026-01-11"
+        ],
+        "applicability": "applicable",
+        "component_lineage": [],
+        "consideration": "flexible_complete_rest_preference",
+        "evidence_status": "supported_concern",
+        "finding_id": "recovery:flexible_complete_rest:r3:2026-01-05:2026-01-11",
+        "materiality": "contextual",
+        "provenance": [
+          "complete_rest_period_accounting",
+          "recovery_intent"
+        ],
+        "rationale": [
+          "flexible_preference_is_not_hard_eligibility",
+          "supported_flexible_rest_preference_unsatisfied"
+        ],
+        "relationship": "allocation_period_complete_rest"
+      },
+      {
+        "affected_dates": [
+          "2026-01-05"
+        ],
+        "applicability": "applicable",
+        "component_lineage": [],
+        "consideration": "supported_planned_complete_rest_opportunity",
+        "evidence_status": "supported_concern",
+        "finding_id": "recovery:planned_complete_rest:r3:2026-01-05:2026-01-11:2026-01-05",
+        "materiality": "contextual",
+        "provenance": [
+          "complete_rest_period_accounting",
+          "dated_constraints"
+        ],
+        "rationale": [
+          "planned_date_not_complete_rest_in_this_candidate",
+          "planned_opportunity_is_not_physiological_feasibility"
+        ],
+        "relationship": "planned_complete_rest_opportunity"
+      }
+    ],
+    "r5_r6_called": false,
+    "remaining_material_findings": [
+      {
+        "affected_dates": [
+          "2026-01-06"
+        ],
+        "applicability": "applicable",
+        "component_lineage": [
+          "r3:2026-01-05:2026-01-11:rowing_specific:1"
+        ],
+        "consideration": "role_unknown_not_invented",
+        "evidence_status": "material_unknown",
+        "finding_id": "protection:developmental:r3:2026-01-05:2026-01-11:rowing_specific:1:role_unknown_not_invented",
+        "materiality": "material",
+        "provenance": [
+          "cmp_ab39242784abf11581c5ced8@2026-01-06",
+          "protection_requirements",
+          "r4_candidate_projection"
+        ],
+        "rationale": [
+          "date_only_does_not_establish_separation",
+          "developmental_importance_is_not_placement_suitability",
+          "existing_guards_remain_authoritative",
+          "no_new_spacing_or_acceptance_gate",
+          "op18_is_advisory_shadow_guidance",
+          "post_materialization_is_prospective_not_completed",
+          "production_role_and_race_demand_fields_may_be_unavailable"
+        ],
+        "relationship": "developmental_protection"
+      }
+    ],
+    "scenario": "D",
+    "search": {
+      "candidate_projection_count": 6,
+      "deduplicated": true,
+      "evaluations": 7,
+      "max_depth": 2,
+      "max_evaluations": 13,
+      "max_first_operation_alternatives": 8,
+      "max_raw_generation_attempts": 52,
+      "max_second_operation_alternatives": 4,
+      "measurement": {
+        "attempted_allocation_period_ids": [
+          "r3:2026-01-05:2026-01-11"
+        ],
+        "distinct_evaluated_candidates": 7,
+        "distinct_evaluations_by_allocation_period": {
+          "r3:2026-01-05:2026-01-11": 6
+        },
+        "duplicate_generation_attempts": 1,
+        "elapsed_search_ms": 3.611916999999992,
+        "eligible_evaluated_candidates": 7,
+        "evaluated_allocation_period_ids": [
+          "r3:2026-01-05:2026-01-11"
+        ],
+        "first_operation_evaluations": 6,
+        "generation_attempts_by_allocation_period": {
+          "r3:2026-01-05:2026-01-11": 7
+        },
+        "hard_ineligible_candidates": 0,
+        "maximum_actual_operation_depth": 1,
+        "operation_types_attempted": {
+          "move_depth_1": 7
+        },
+        "operation_types_evaluated": {
+          "move_depth_1": 6
+        },
+        "original_candidate_evaluations": 1,
+        "second_operation_evaluations": 0
+      },
+      "r5_r6_called": false,
+      "raw_generation_attempts": 7,
+      "rejection_counts": {},
+      "termination": "search_space_exhausted"
+    },
+    "selected_candidate_id": "cmp_ab39242784abf11581c5ced8@2026-01-06",
+    "selected_component_dates": [
+      [
+        "cmp_ab39242784abf11581c5ced8",
+        "r3:2026-01-05:2026-01-11:rowing_specific:1",
+        "2026-01-06"
+      ]
+    ],
+    "selection_rationale": {
+      "comparison": {
+        "incomparable": [],
+        "limitations": [
+          "no_universal_evidence_state_ordering",
+          "bounded_candidate_set_not_global_optimum"
+        ],
+        "material_unknowns": [],
+        "supported_disadvantages": [],
+        "supported_dominance": true,
+        "supported_improvements": [
+          "recovery:flexible_complete_rest:r3:2026-01-05:2026-01-11",
+          "recovery:planned_complete_rest:r3:2026-01-05:2026-01-11:2026-01-05"
+        ],
+        "unmatched_material": []
+      },
+      "evidence_limitations": [
+        "selection_is_not_physiological_recovery_feasibility",
+        "selection_is_not_prescription_acceptance"
+      ],
+      "selection_status": "supported_dominance_selection"
+    },
+    "selection_status": "supported_dominance_selection",
+    "unresolved_tradeoffs": []
+  },
+  {
+    "authority_evidence": {
+      "cmp_ab39242784abf11581c5ced8@2026-01-06": {
+        "active_physical_minutes_complete": {
+          "2026-01-05": true,
+          "2026-01-06": true,
+          "2026-01-07": true,
+          "2026-01-08": true,
+          "2026-01-09": true,
+          "2026-01-10": true,
+          "2026-01-11": true
+        },
+        "fixed_commitment_exposure_ids": [],
+        "historical_uncompleted_audit_ids": [],
+        "unknown_duration_physical_dates": []
+      },
+      "cmp_ab39242784abf11581c5ced8@2026-01-07": {
+        "active_physical_minutes_complete": {
+          "2026-01-05": true,
+          "2026-01-06": true,
+          "2026-01-07": true,
+          "2026-01-08": true,
+          "2026-01-09": true,
+          "2026-01-10": true,
+          "2026-01-11": true
+        },
+        "fixed_commitment_exposure_ids": [],
+        "historical_uncompleted_audit_ids": [],
+        "unknown_duration_physical_dates": []
+      },
+      "cmp_ab39242784abf11581c5ced8@2026-01-08": {
+        "active_physical_minutes_complete": {
+          "2026-01-05": true,
+          "2026-01-06": true,
+          "2026-01-07": true,
+          "2026-01-08": true,
+          "2026-01-09": true,
+          "2026-01-10": true,
+          "2026-01-11": true
+        },
+        "fixed_commitment_exposure_ids": [],
+        "historical_uncompleted_audit_ids": [],
+        "unknown_duration_physical_dates": []
+      },
+      "cmp_ab39242784abf11581c5ced8@2026-01-09": {
+        "active_physical_minutes_complete": {
+          "2026-01-05": true,
+          "2026-01-06": true,
+          "2026-01-07": true,
+          "2026-01-08": true,
+          "2026-01-09": true,
+          "2026-01-10": true,
+          "2026-01-11": true
+        },
+        "fixed_commitment_exposure_ids": [],
+        "historical_uncompleted_audit_ids": [],
+        "unknown_duration_physical_dates": []
+      },
+      "cmp_ab39242784abf11581c5ced8@2026-01-10": {
+        "active_physical_minutes_complete": {
+          "2026-01-05": true,
+          "2026-01-06": true,
+          "2026-01-07": true,
+          "2026-01-08": true,
+          "2026-01-09": true,
+          "2026-01-10": true,
+          "2026-01-11": true
+        },
+        "fixed_commitment_exposure_ids": [],
+        "historical_uncompleted_audit_ids": [],
+        "unknown_duration_physical_dates": []
+      },
+      "cmp_ab39242784abf11581c5ced8@2026-01-11": {
+        "active_physical_minutes_complete": {
+          "2026-01-05": true,
+          "2026-01-06": true,
+          "2026-01-07": true,
+          "2026-01-08": true,
+          "2026-01-09": true,
+          "2026-01-10": true,
+          "2026-01-11": true
+        },
+        "fixed_commitment_exposure_ids": [],
+        "historical_uncompleted_audit_ids": [],
+        "unknown_duration_physical_dates": []
+      },
+      "original": {
+        "active_physical_minutes_complete": {
+          "2026-01-05": true,
+          "2026-01-06": true,
+          "2026-01-07": true,
+          "2026-01-08": true,
+          "2026-01-09": true,
+          "2026-01-10": true,
+          "2026-01-11": true
+        },
+        "fixed_commitment_exposure_ids": [],
+        "historical_uncompleted_audit_ids": [],
+        "unknown_duration_physical_dates": []
+      }
+    },
+    "candidate_comparisons": null,
+    "candidate_path_observations": [
+      {
+        "candidate_id": "cmp_ab39242784abf11581c5ced8@2026-01-06",
+        "deduplicated": false,
+        "eligibility": "eligible",
+        "guard_reasons": [],
+        "path": "free_planned_rest"
+      }
+    ],
+    "comparison": {
+      "incomparable": [],
+      "limitations": [
+        "no_universal_evidence_state_ordering",
+        "bounded_candidate_set_not_global_optimum"
+      ],
+      "material_unknowns": [],
+      "supported_disadvantages": [],
+      "supported_dominance": true,
+      "supported_improvements": [
+        "recovery:flexible_complete_rest:r3:2026-01-05:2026-01-11",
+        "recovery:planned_complete_rest:r3:2026-01-05:2026-01-11:2026-01-05"
+      ],
+      "unmatched_material": []
+    },
+    "complete_rest_capacity_proof": {
+      "candidate_id": "cmp_ab39242784abf11581c5ced8@2026-01-06",
+      "periods": [
+        {
+          "accounting_basis": "generated_workload_vs_effective_daily_capacity",
+          "additional_flexible_rest_required": 0,
+          "aggregate_capacity_before_additional_rest_minutes": 420,
+          "allocation_period_id": "r3:2026-01-05:2026-01-11",
+          "authorized_generated_workload_minutes": 20,
+          "candidate_id": "cmp_ab39242784abf11581c5ced8@2026-01-06",
+          "classification": "supported_rest_preference_satisfied",
+          "eligible_rest_dates": [
+            "2026-01-05",
+            "2026-01-06",
+            "2026-01-07",
+            "2026-01-08",
+            "2026-01-09",
+            "2026-01-10",
+            "2026-01-11"
+          ],
+          "evidence_complete": true,
+          "excluded_rest_dates": [],
+          "fixed_complete_rest_dates": [],
+          "limitations": [
+            "empty_history_does_not_establish_actual_rest",
+            "flexible_preference_is_not_hard_eligibility"
+          ],
+          "optimistic_capacity_loss_minutes": 0,
+          "optimistic_reserved_rest_dates": [],
+          "proven_shortfall_minutes": 0,
+          "rationale": "optimistic_bound_is_not_calendar_selection_or_recovery_feasibility",
+          "remaining_capacity_upper_bound_minutes": 420
+        }
+      ]
+    },
+    "config": {
+      "depth": 2,
+      "evaluations": 37,
+      "first_operations": 24,
+      "raw_attempts": 240,
+      "second_operations": 12
+    },
+    "conservation": {
+      "allocation_segments_original": [
+        "r3:2026-01-05:2026-01-11"
+      ],
+      "allocation_segments_selected": [
+        "r3:2026-01-05:2026-01-11"
+      ],
+      "component_identity_conserved": true,
+      "physical_minutes_original": 20,
+      "physical_minutes_selected": 20
+    },
+    "fixture": "candidate_specific_recovery_contextual_findings",
+    "hard_ineligible_representative_reasons": {},
+    "instrumented_bytes": 131900,
+    "matched_selected_findings": [
+      {
+        "affected_dates": [
+          "2026-01-05",
+          "2026-01-11"
+        ],
+        "applicability": "applicable",
+        "component_lineage": [],
+        "consideration": "flexible_complete_rest_preference",
+        "evidence_status": "supported_favorable",
+        "finding_id": "recovery:flexible_complete_rest:r3:2026-01-05:2026-01-11",
+        "materiality": "contextual",
+        "provenance": [
+          "complete_rest_period_accounting",
+          "recovery_intent"
+        ],
+        "rationale": [
+          "calendar_level_opportunity_not_physiological_feasibility",
+          "supported_flexible_rest_preference_satisfied"
+        ],
+        "relationship": "allocation_period_complete_rest"
+      },
+      {
+        "affected_dates": [
+          "2026-01-05"
+        ],
+        "applicability": "applicable",
+        "component_lineage": [],
+        "consideration": "supported_planned_complete_rest_opportunity",
+        "evidence_status": "supported_favorable",
+        "finding_id": "recovery:planned_complete_rest:r3:2026-01-05:2026-01-11:2026-01-05",
+        "materiality": "contextual",
+        "provenance": [
+          "complete_rest_period_accounting",
+          "dated_constraints"
+        ],
+        "rationale": [
+          "planned_date_supported_in_this_candidate",
+          "planned_opportunity_is_not_physiological_feasibility"
+        ],
+        "relationship": "planned_complete_rest_opportunity"
+      }
+    ],
+    "moved_component_id": "cmp_ab39242784abf11581c5ced8",
+    "ordinary_bytes": 130516,
+    "ordinary_output_has_benchmark_measurement": false,
+    "original_candidate_id": "original",
+    "original_component_dates": [
+      [
+        "cmp_ab39242784abf11581c5ced8",
+        "r3:2026-01-05:2026-01-11:rowing_specific:1",
+        "2026-01-05"
+      ]
+    ],
+    "original_concerns": [
+      {
+        "affected_dates": [
+          "2026-01-05",
+          "2026-01-11"
+        ],
+        "applicability": "applicable",
+        "component_lineage": [],
+        "consideration": "flexible_complete_rest_preference",
+        "evidence_status": "supported_concern",
+        "finding_id": "recovery:flexible_complete_rest:r3:2026-01-05:2026-01-11",
+        "materiality": "contextual",
+        "provenance": [
+          "complete_rest_period_accounting",
+          "recovery_intent"
+        ],
+        "rationale": [
+          "flexible_preference_is_not_hard_eligibility",
+          "supported_flexible_rest_preference_unsatisfied"
+        ],
+        "relationship": "allocation_period_complete_rest"
+      },
+      {
+        "affected_dates": [
+          "2026-01-05"
+        ],
+        "applicability": "applicable",
+        "component_lineage": [],
+        "consideration": "supported_planned_complete_rest_opportunity",
+        "evidence_status": "supported_concern",
+        "finding_id": "recovery:planned_complete_rest:r3:2026-01-05:2026-01-11:2026-01-05",
+        "materiality": "contextual",
+        "provenance": [
+          "complete_rest_period_accounting",
+          "dated_constraints"
+        ],
+        "rationale": [
+          "planned_date_not_complete_rest_in_this_candidate",
+          "planned_opportunity_is_not_physiological_feasibility"
+        ],
+        "relationship": "planned_complete_rest_opportunity"
+      }
+    ],
+    "r5_r6_called": false,
+    "remaining_material_findings": [
+      {
+        "affected_dates": [
+          "2026-01-06"
+        ],
+        "applicability": "applicable",
+        "component_lineage": [
+          "r3:2026-01-05:2026-01-11:rowing_specific:1"
+        ],
+        "consideration": "role_unknown_not_invented",
+        "evidence_status": "material_unknown",
+        "finding_id": "protection:developmental:r3:2026-01-05:2026-01-11:rowing_specific:1:role_unknown_not_invented",
+        "materiality": "material",
+        "provenance": [
+          "cmp_ab39242784abf11581c5ced8@2026-01-06",
+          "protection_requirements",
+          "r4_candidate_projection"
+        ],
+        "rationale": [
+          "date_only_does_not_establish_separation",
+          "developmental_importance_is_not_placement_suitability",
+          "existing_guards_remain_authoritative",
+          "no_new_spacing_or_acceptance_gate",
+          "op18_is_advisory_shadow_guidance",
+          "post_materialization_is_prospective_not_completed",
+          "production_role_and_race_demand_fields_may_be_unavailable"
+        ],
+        "relationship": "developmental_protection"
+      }
+    ],
+    "scenario": "D",
+    "search": {
+      "candidate_projection_count": 6,
+      "deduplicated": true,
+      "evaluations": 7,
+      "max_depth": 2,
+      "max_evaluations": 37,
+      "max_first_operation_alternatives": 24,
+      "max_raw_generation_attempts": 240,
+      "max_second_operation_alternatives": 12,
+      "measurement": {
+        "attempted_allocation_period_ids": [
+          "r3:2026-01-05:2026-01-11"
+        ],
+        "distinct_evaluated_candidates": 7,
+        "distinct_evaluations_by_allocation_period": {
+          "r3:2026-01-05:2026-01-11": 6
+        },
+        "duplicate_generation_attempts": 1,
+        "elapsed_search_ms": 3.1187089999999973,
+        "eligible_evaluated_candidates": 7,
+        "evaluated_allocation_period_ids": [
+          "r3:2026-01-05:2026-01-11"
+        ],
+        "first_operation_evaluations": 6,
+        "generation_attempts_by_allocation_period": {
+          "r3:2026-01-05:2026-01-11": 7
+        },
+        "hard_ineligible_candidates": 0,
+        "maximum_actual_operation_depth": 1,
+        "operation_types_attempted": {
+          "move_depth_1": 7
+        },
+        "operation_types_evaluated": {
+          "move_depth_1": 6
+        },
+        "original_candidate_evaluations": 1,
+        "second_operation_evaluations": 0
+      },
+      "r5_r6_called": false,
+      "raw_generation_attempts": 7,
+      "rejection_counts": {},
+      "termination": "search_space_exhausted"
+    },
+    "selected_candidate_id": "cmp_ab39242784abf11581c5ced8@2026-01-06",
+    "selected_component_dates": [
+      [
+        "cmp_ab39242784abf11581c5ced8",
+        "r3:2026-01-05:2026-01-11:rowing_specific:1",
+        "2026-01-06"
+      ]
+    ],
+    "selection_rationale": {
+      "comparison": {
+        "incomparable": [],
+        "limitations": [
+          "no_universal_evidence_state_ordering",
+          "bounded_candidate_set_not_global_optimum"
+        ],
+        "material_unknowns": [],
+        "supported_disadvantages": [],
+        "supported_dominance": true,
+        "supported_improvements": [
+          "recovery:flexible_complete_rest:r3:2026-01-05:2026-01-11",
+          "recovery:planned_complete_rest:r3:2026-01-05:2026-01-11:2026-01-05"
+        ],
+        "unmatched_material": []
+      },
+      "evidence_limitations": [
+        "selection_is_not_physiological_recovery_feasibility",
+        "selection_is_not_prescription_acceptance"
+      ],
+      "selection_status": "supported_dominance_selection"
+    },
+    "selection_status": "supported_dominance_selection",
+    "unresolved_tradeoffs": []
+  },
+  {
+    "authority_evidence": {
+      "cmp_ab39242784abf11581c5ced8@2026-01-06": {
+        "active_physical_minutes_complete": {
+          "2026-01-05": true,
+          "2026-01-06": true,
+          "2026-01-07": true,
+          "2026-01-08": true,
+          "2026-01-09": true,
+          "2026-01-10": true,
+          "2026-01-11": true
+        },
+        "fixed_commitment_exposure_ids": [],
+        "historical_uncompleted_audit_ids": [],
+        "unknown_duration_physical_dates": []
+      },
+      "cmp_ab39242784abf11581c5ced8@2026-01-07": {
+        "active_physical_minutes_complete": {
+          "2026-01-05": true,
+          "2026-01-06": true,
+          "2026-01-07": true,
+          "2026-01-08": true,
+          "2026-01-09": true,
+          "2026-01-10": true,
+          "2026-01-11": true
+        },
+        "fixed_commitment_exposure_ids": [],
+        "historical_uncompleted_audit_ids": [],
+        "unknown_duration_physical_dates": []
+      },
+      "cmp_ab39242784abf11581c5ced8@2026-01-08": {
+        "active_physical_minutes_complete": {
+          "2026-01-05": true,
+          "2026-01-06": true,
+          "2026-01-07": true,
+          "2026-01-08": true,
+          "2026-01-09": true,
+          "2026-01-10": true,
+          "2026-01-11": true
+        },
+        "fixed_commitment_exposure_ids": [],
+        "historical_uncompleted_audit_ids": [],
+        "unknown_duration_physical_dates": []
+      },
+      "cmp_ab39242784abf11581c5ced8@2026-01-09": {
+        "active_physical_minutes_complete": {
+          "2026-01-05": true,
+          "2026-01-06": true,
+          "2026-01-07": true,
+          "2026-01-08": true,
+          "2026-01-09": true,
+          "2026-01-10": true,
+          "2026-01-11": true
+        },
+        "fixed_commitment_exposure_ids": [],
+        "historical_uncompleted_audit_ids": [],
+        "unknown_duration_physical_dates": []
+      },
+      "cmp_ab39242784abf11581c5ced8@2026-01-10": {
+        "active_physical_minutes_complete": {
+          "2026-01-05": true,
+          "2026-01-06": true,
+          "2026-01-07": true,
+          "2026-01-08": true,
+          "2026-01-09": true,
+          "2026-01-10": true,
+          "2026-01-11": true
+        },
+        "fixed_commitment_exposure_ids": [],
+        "historical_uncompleted_audit_ids": [],
+        "unknown_duration_physical_dates": []
+      },
+      "cmp_ab39242784abf11581c5ced8@2026-01-11": {
+        "active_physical_minutes_complete": {
+          "2026-01-05": true,
+          "2026-01-06": true,
+          "2026-01-07": true,
+          "2026-01-08": true,
+          "2026-01-09": true,
+          "2026-01-10": true,
+          "2026-01-11": true
+        },
+        "fixed_commitment_exposure_ids": [],
+        "historical_uncompleted_audit_ids": [],
+        "unknown_duration_physical_dates": []
+      },
+      "original": {
+        "active_physical_minutes_complete": {
+          "2026-01-05": true,
+          "2026-01-06": true,
+          "2026-01-07": true,
+          "2026-01-08": true,
+          "2026-01-09": true,
+          "2026-01-10": true,
+          "2026-01-11": true
+        },
+        "fixed_commitment_exposure_ids": [],
+        "historical_uncompleted_audit_ids": [],
+        "unknown_duration_physical_dates": []
+      }
+    },
+    "candidate_comparisons": null,
+    "candidate_path_observations": [
+      {
+        "candidate_id": "cmp_ab39242784abf11581c5ced8@2026-01-06",
+        "deduplicated": false,
+        "eligibility": "eligible",
+        "guard_reasons": [],
+        "path": "free_planned_rest"
+      }
+    ],
+    "comparison": {
+      "incomparable": [],
+      "limitations": [
+        "no_universal_evidence_state_ordering",
+        "bounded_candidate_set_not_global_optimum"
+      ],
+      "material_unknowns": [],
+      "supported_disadvantages": [],
+      "supported_dominance": true,
+      "supported_improvements": [
+        "recovery:flexible_complete_rest:r3:2026-01-05:2026-01-11",
+        "recovery:planned_complete_rest:r3:2026-01-05:2026-01-11:2026-01-05"
+      ],
+      "unmatched_material": []
+    },
+    "complete_rest_capacity_proof": {
+      "candidate_id": "cmp_ab39242784abf11581c5ced8@2026-01-06",
+      "periods": [
+        {
+          "accounting_basis": "generated_workload_vs_effective_daily_capacity",
+          "additional_flexible_rest_required": 0,
+          "aggregate_capacity_before_additional_rest_minutes": 420,
+          "allocation_period_id": "r3:2026-01-05:2026-01-11",
+          "authorized_generated_workload_minutes": 20,
+          "candidate_id": "cmp_ab39242784abf11581c5ced8@2026-01-06",
+          "classification": "supported_rest_preference_satisfied",
+          "eligible_rest_dates": [
+            "2026-01-05",
+            "2026-01-06",
+            "2026-01-07",
+            "2026-01-08",
+            "2026-01-09",
+            "2026-01-10",
+            "2026-01-11"
+          ],
+          "evidence_complete": true,
+          "excluded_rest_dates": [],
+          "fixed_complete_rest_dates": [],
+          "limitations": [
+            "empty_history_does_not_establish_actual_rest",
+            "flexible_preference_is_not_hard_eligibility"
+          ],
+          "optimistic_capacity_loss_minutes": 0,
+          "optimistic_reserved_rest_dates": [],
+          "proven_shortfall_minutes": 0,
+          "rationale": "optimistic_bound_is_not_calendar_selection_or_recovery_feasibility",
+          "remaining_capacity_upper_bound_minutes": 420
+        }
+      ]
+    },
+    "config": {
+      "depth": 2,
+      "evaluations": 73,
+      "first_operations": 48,
+      "raw_attempts": 292,
+      "second_operations": 24
+    },
+    "conservation": {
+      "allocation_segments_original": [
+        "r3:2026-01-05:2026-01-11"
+      ],
+      "allocation_segments_selected": [
+        "r3:2026-01-05:2026-01-11"
+      ],
+      "component_identity_conserved": true,
+      "physical_minutes_original": 20,
+      "physical_minutes_selected": 20
+    },
+    "fixture": "candidate_specific_recovery_contextual_findings",
+    "hard_ineligible_representative_reasons": {},
+    "instrumented_bytes": 131900,
+    "matched_selected_findings": [
+      {
+        "affected_dates": [
+          "2026-01-05",
+          "2026-01-11"
+        ],
+        "applicability": "applicable",
+        "component_lineage": [],
+        "consideration": "flexible_complete_rest_preference",
+        "evidence_status": "supported_favorable",
+        "finding_id": "recovery:flexible_complete_rest:r3:2026-01-05:2026-01-11",
+        "materiality": "contextual",
+        "provenance": [
+          "complete_rest_period_accounting",
+          "recovery_intent"
+        ],
+        "rationale": [
+          "calendar_level_opportunity_not_physiological_feasibility",
+          "supported_flexible_rest_preference_satisfied"
+        ],
+        "relationship": "allocation_period_complete_rest"
+      },
+      {
+        "affected_dates": [
+          "2026-01-05"
+        ],
+        "applicability": "applicable",
+        "component_lineage": [],
+        "consideration": "supported_planned_complete_rest_opportunity",
+        "evidence_status": "supported_favorable",
+        "finding_id": "recovery:planned_complete_rest:r3:2026-01-05:2026-01-11:2026-01-05",
+        "materiality": "contextual",
+        "provenance": [
+          "complete_rest_period_accounting",
+          "dated_constraints"
+        ],
+        "rationale": [
+          "planned_date_supported_in_this_candidate",
+          "planned_opportunity_is_not_physiological_feasibility"
+        ],
+        "relationship": "planned_complete_rest_opportunity"
+      }
+    ],
+    "moved_component_id": "cmp_ab39242784abf11581c5ced8",
+    "ordinary_bytes": 130516,
+    "ordinary_output_has_benchmark_measurement": false,
+    "original_candidate_id": "original",
+    "original_component_dates": [
+      [
+        "cmp_ab39242784abf11581c5ced8",
+        "r3:2026-01-05:2026-01-11:rowing_specific:1",
+        "2026-01-05"
+      ]
+    ],
+    "original_concerns": [
+      {
+        "affected_dates": [
+          "2026-01-05",
+          "2026-01-11"
+        ],
+        "applicability": "applicable",
+        "component_lineage": [],
+        "consideration": "flexible_complete_rest_preference",
+        "evidence_status": "supported_concern",
+        "finding_id": "recovery:flexible_complete_rest:r3:2026-01-05:2026-01-11",
+        "materiality": "contextual",
+        "provenance": [
+          "complete_rest_period_accounting",
+          "recovery_intent"
+        ],
+        "rationale": [
+          "flexible_preference_is_not_hard_eligibility",
+          "supported_flexible_rest_preference_unsatisfied"
+        ],
+        "relationship": "allocation_period_complete_rest"
+      },
+      {
+        "affected_dates": [
+          "2026-01-05"
+        ],
+        "applicability": "applicable",
+        "component_lineage": [],
+        "consideration": "supported_planned_complete_rest_opportunity",
+        "evidence_status": "supported_concern",
+        "finding_id": "recovery:planned_complete_rest:r3:2026-01-05:2026-01-11:2026-01-05",
+        "materiality": "contextual",
+        "provenance": [
+          "complete_rest_period_accounting",
+          "dated_constraints"
+        ],
+        "rationale": [
+          "planned_date_not_complete_rest_in_this_candidate",
+          "planned_opportunity_is_not_physiological_feasibility"
+        ],
+        "relationship": "planned_complete_rest_opportunity"
+      }
+    ],
+    "r5_r6_called": false,
+    "remaining_material_findings": [
+      {
+        "affected_dates": [
+          "2026-01-06"
+        ],
+        "applicability": "applicable",
+        "component_lineage": [
+          "r3:2026-01-05:2026-01-11:rowing_specific:1"
+        ],
+        "consideration": "role_unknown_not_invented",
+        "evidence_status": "material_unknown",
+        "finding_id": "protection:developmental:r3:2026-01-05:2026-01-11:rowing_specific:1:role_unknown_not_invented",
+        "materiality": "material",
+        "provenance": [
+          "cmp_ab39242784abf11581c5ced8@2026-01-06",
+          "protection_requirements",
+          "r4_candidate_projection"
+        ],
+        "rationale": [
+          "date_only_does_not_establish_separation",
+          "developmental_importance_is_not_placement_suitability",
+          "existing_guards_remain_authoritative",
+          "no_new_spacing_or_acceptance_gate",
+          "op18_is_advisory_shadow_guidance",
+          "post_materialization_is_prospective_not_completed",
+          "production_role_and_race_demand_fields_may_be_unavailable"
+        ],
+        "relationship": "developmental_protection"
+      }
+    ],
+    "scenario": "D",
+    "search": {
+      "candidate_projection_count": 6,
+      "deduplicated": true,
+      "evaluations": 7,
+      "max_depth": 2,
+      "max_evaluations": 73,
+      "max_first_operation_alternatives": 48,
+      "max_raw_generation_attempts": 292,
+      "max_second_operation_alternatives": 24,
+      "measurement": {
+        "attempted_allocation_period_ids": [
+          "r3:2026-01-05:2026-01-11"
+        ],
+        "distinct_evaluated_candidates": 7,
+        "distinct_evaluations_by_allocation_period": {
+          "r3:2026-01-05:2026-01-11": 6
+        },
+        "duplicate_generation_attempts": 1,
+        "elapsed_search_ms": 3.5555840000000005,
+        "eligible_evaluated_candidates": 7,
+        "evaluated_allocation_period_ids": [
+          "r3:2026-01-05:2026-01-11"
+        ],
+        "first_operation_evaluations": 6,
+        "generation_attempts_by_allocation_period": {
+          "r3:2026-01-05:2026-01-11": 7
+        },
+        "hard_ineligible_candidates": 0,
+        "maximum_actual_operation_depth": 1,
+        "operation_types_attempted": {
+          "move_depth_1": 7
+        },
+        "operation_types_evaluated": {
+          "move_depth_1": 6
+        },
+        "original_candidate_evaluations": 1,
+        "second_operation_evaluations": 0
+      },
+      "r5_r6_called": false,
+      "raw_generation_attempts": 7,
+      "rejection_counts": {},
+      "termination": "search_space_exhausted"
+    },
+    "selected_candidate_id": "cmp_ab39242784abf11581c5ced8@2026-01-06",
+    "selected_component_dates": [
+      [
+        "cmp_ab39242784abf11581c5ced8",
+        "r3:2026-01-05:2026-01-11:rowing_specific:1",
+        "2026-01-06"
+      ]
+    ],
+    "selection_rationale": {
+      "comparison": {
+        "incomparable": [],
+        "limitations": [
+          "no_universal_evidence_state_ordering",
+          "bounded_candidate_set_not_global_optimum"
+        ],
+        "material_unknowns": [],
+        "supported_disadvantages": [],
+        "supported_dominance": true,
+        "supported_improvements": [
+          "recovery:flexible_complete_rest:r3:2026-01-05:2026-01-11",
+          "recovery:planned_complete_rest:r3:2026-01-05:2026-01-11:2026-01-05"
+        ],
+        "unmatched_material": []
+      },
+      "evidence_limitations": [
+        "selection_is_not_physiological_recovery_feasibility",
+        "selection_is_not_prescription_acceptance"
+      ],
+      "selection_status": "supported_dominance_selection"
+    },
+    "selection_status": "supported_dominance_selection",
+    "unresolved_tradeoffs": []
+  },
+  {
+    "authority_evidence": {
+      "cmp_ab39242784abf11581c5ced8@2026-01-06": {
+        "active_physical_minutes_complete": {
+          "2026-01-05": true,
+          "2026-01-06": true,
+          "2026-01-07": true,
+          "2026-01-08": true,
+          "2026-01-09": true,
+          "2026-01-10": true,
+          "2026-01-11": true
+        },
+        "fixed_commitment_exposure_ids": [],
+        "historical_uncompleted_audit_ids": [],
+        "unknown_duration_physical_dates": []
+      },
+      "cmp_ab39242784abf11581c5ced8@2026-01-07": {
+        "active_physical_minutes_complete": {
+          "2026-01-05": true,
+          "2026-01-06": true,
+          "2026-01-07": true,
+          "2026-01-08": true,
+          "2026-01-09": true,
+          "2026-01-10": true,
+          "2026-01-11": true
+        },
+        "fixed_commitment_exposure_ids": [],
+        "historical_uncompleted_audit_ids": [],
+        "unknown_duration_physical_dates": []
+      },
+      "cmp_ab39242784abf11581c5ced8@2026-01-08": {
+        "active_physical_minutes_complete": {
+          "2026-01-05": true,
+          "2026-01-06": true,
+          "2026-01-07": true,
+          "2026-01-08": true,
+          "2026-01-09": true,
+          "2026-01-10": true,
+          "2026-01-11": true
+        },
+        "fixed_commitment_exposure_ids": [],
+        "historical_uncompleted_audit_ids": [],
+        "unknown_duration_physical_dates": []
+      },
+      "cmp_ab39242784abf11581c5ced8@2026-01-09": {
+        "active_physical_minutes_complete": {
+          "2026-01-05": true,
+          "2026-01-06": true,
+          "2026-01-07": true,
+          "2026-01-08": true,
+          "2026-01-09": true,
+          "2026-01-10": true,
+          "2026-01-11": true
+        },
+        "fixed_commitment_exposure_ids": [],
+        "historical_uncompleted_audit_ids": [],
+        "unknown_duration_physical_dates": []
+      },
+      "cmp_ab39242784abf11581c5ced8@2026-01-10": {
+        "active_physical_minutes_complete": {
+          "2026-01-05": true,
+          "2026-01-06": true,
+          "2026-01-07": true,
+          "2026-01-08": true,
+          "2026-01-09": true,
+          "2026-01-10": true,
+          "2026-01-11": true
+        },
+        "fixed_commitment_exposure_ids": [],
+        "historical_uncompleted_audit_ids": [],
+        "unknown_duration_physical_dates": []
+      },
+      "cmp_ab39242784abf11581c5ced8@2026-01-11": {
+        "active_physical_minutes_complete": {
+          "2026-01-05": true,
+          "2026-01-06": true,
+          "2026-01-07": true,
+          "2026-01-08": true,
+          "2026-01-09": true,
+          "2026-01-10": true,
+          "2026-01-11": true
+        },
+        "fixed_commitment_exposure_ids": [],
+        "historical_uncompleted_audit_ids": [],
+        "unknown_duration_physical_dates": []
+      },
+      "original": {
+        "active_physical_minutes_complete": {
+          "2026-01-05": true,
+          "2026-01-06": true,
+          "2026-01-07": true,
+          "2026-01-08": true,
+          "2026-01-09": true,
+          "2026-01-10": true,
+          "2026-01-11": true
+        },
+        "fixed_commitment_exposure_ids": [],
+        "historical_uncompleted_audit_ids": [],
+        "unknown_duration_physical_dates": []
+      }
+    },
+    "candidate_comparisons": null,
+    "candidate_path_observations": [
+      {
+        "candidate_id": "cmp_ab39242784abf11581c5ced8@2026-01-06",
+        "deduplicated": false,
+        "eligibility": "eligible",
+        "guard_reasons": [],
+        "path": "free_planned_rest"
+      }
+    ],
+    "comparison": {
+      "incomparable": [],
+      "limitations": [
+        "no_universal_evidence_state_ordering",
+        "bounded_candidate_set_not_global_optimum"
+      ],
+      "material_unknowns": [],
+      "supported_disadvantages": [],
+      "supported_dominance": true,
+      "supported_improvements": [
+        "recovery:flexible_complete_rest:r3:2026-01-05:2026-01-11",
+        "recovery:planned_complete_rest:r3:2026-01-05:2026-01-11:2026-01-05"
+      ],
+      "unmatched_material": []
+    },
+    "complete_rest_capacity_proof": {
+      "candidate_id": "cmp_ab39242784abf11581c5ced8@2026-01-06",
+      "periods": [
+        {
+          "accounting_basis": "generated_workload_vs_effective_daily_capacity",
+          "additional_flexible_rest_required": 0,
+          "aggregate_capacity_before_additional_rest_minutes": 420,
+          "allocation_period_id": "r3:2026-01-05:2026-01-11",
+          "authorized_generated_workload_minutes": 20,
+          "candidate_id": "cmp_ab39242784abf11581c5ced8@2026-01-06",
+          "classification": "supported_rest_preference_satisfied",
+          "eligible_rest_dates": [
+            "2026-01-05",
+            "2026-01-06",
+            "2026-01-07",
+            "2026-01-08",
+            "2026-01-09",
+            "2026-01-10",
+            "2026-01-11"
+          ],
+          "evidence_complete": true,
+          "excluded_rest_dates": [],
+          "fixed_complete_rest_dates": [],
+          "limitations": [
+            "empty_history_does_not_establish_actual_rest",
+            "flexible_preference_is_not_hard_eligibility"
+          ],
+          "optimistic_capacity_loss_minutes": 0,
+          "optimistic_reserved_rest_dates": [],
+          "proven_shortfall_minutes": 0,
+          "rationale": "optimistic_bound_is_not_calendar_selection_or_recovery_feasibility",
+          "remaining_capacity_upper_bound_minutes": 420
+        }
+      ]
+    },
+    "config": {
+      "depth": 2,
+      "evaluations": 145,
+      "first_operations": 96,
+      "raw_attempts": 580,
+      "second_operations": 48
+    },
+    "conservation": {
+      "allocation_segments_original": [
+        "r3:2026-01-05:2026-01-11"
+      ],
+      "allocation_segments_selected": [
+        "r3:2026-01-05:2026-01-11"
+      ],
+      "component_identity_conserved": true,
+      "physical_minutes_original": 20,
+      "physical_minutes_selected": 20
+    },
+    "fixture": "candidate_specific_recovery_contextual_findings",
+    "hard_ineligible_representative_reasons": {},
+    "instrumented_bytes": 131900,
+    "matched_selected_findings": [
+      {
+        "affected_dates": [
+          "2026-01-05",
+          "2026-01-11"
+        ],
+        "applicability": "applicable",
+        "component_lineage": [],
+        "consideration": "flexible_complete_rest_preference",
+        "evidence_status": "supported_favorable",
+        "finding_id": "recovery:flexible_complete_rest:r3:2026-01-05:2026-01-11",
+        "materiality": "contextual",
+        "provenance": [
+          "complete_rest_period_accounting",
+          "recovery_intent"
+        ],
+        "rationale": [
+          "calendar_level_opportunity_not_physiological_feasibility",
+          "supported_flexible_rest_preference_satisfied"
+        ],
+        "relationship": "allocation_period_complete_rest"
+      },
+      {
+        "affected_dates": [
+          "2026-01-05"
+        ],
+        "applicability": "applicable",
+        "component_lineage": [],
+        "consideration": "supported_planned_complete_rest_opportunity",
+        "evidence_status": "supported_favorable",
+        "finding_id": "recovery:planned_complete_rest:r3:2026-01-05:2026-01-11:2026-01-05",
+        "materiality": "contextual",
+        "provenance": [
+          "complete_rest_period_accounting",
+          "dated_constraints"
+        ],
+        "rationale": [
+          "planned_date_supported_in_this_candidate",
+          "planned_opportunity_is_not_physiological_feasibility"
+        ],
+        "relationship": "planned_complete_rest_opportunity"
+      }
+    ],
+    "moved_component_id": "cmp_ab39242784abf11581c5ced8",
+    "ordinary_bytes": 130518,
+    "ordinary_output_has_benchmark_measurement": false,
+    "original_candidate_id": "original",
+    "original_component_dates": [
+      [
+        "cmp_ab39242784abf11581c5ced8",
+        "r3:2026-01-05:2026-01-11:rowing_specific:1",
+        "2026-01-05"
+      ]
+    ],
+    "original_concerns": [
+      {
+        "affected_dates": [
+          "2026-01-05",
+          "2026-01-11"
+        ],
+        "applicability": "applicable",
+        "component_lineage": [],
+        "consideration": "flexible_complete_rest_preference",
+        "evidence_status": "supported_concern",
+        "finding_id": "recovery:flexible_complete_rest:r3:2026-01-05:2026-01-11",
+        "materiality": "contextual",
+        "provenance": [
+          "complete_rest_period_accounting",
+          "recovery_intent"
+        ],
+        "rationale": [
+          "flexible_preference_is_not_hard_eligibility",
+          "supported_flexible_rest_preference_unsatisfied"
+        ],
+        "relationship": "allocation_period_complete_rest"
+      },
+      {
+        "affected_dates": [
+          "2026-01-05"
+        ],
+        "applicability": "applicable",
+        "component_lineage": [],
+        "consideration": "supported_planned_complete_rest_opportunity",
+        "evidence_status": "supported_concern",
+        "finding_id": "recovery:planned_complete_rest:r3:2026-01-05:2026-01-11:2026-01-05",
+        "materiality": "contextual",
+        "provenance": [
+          "complete_rest_period_accounting",
+          "dated_constraints"
+        ],
+        "rationale": [
+          "planned_date_not_complete_rest_in_this_candidate",
+          "planned_opportunity_is_not_physiological_feasibility"
+        ],
+        "relationship": "planned_complete_rest_opportunity"
+      }
+    ],
+    "r5_r6_called": false,
+    "remaining_material_findings": [
+      {
+        "affected_dates": [
+          "2026-01-06"
+        ],
+        "applicability": "applicable",
+        "component_lineage": [
+          "r3:2026-01-05:2026-01-11:rowing_specific:1"
+        ],
+        "consideration": "role_unknown_not_invented",
+        "evidence_status": "material_unknown",
+        "finding_id": "protection:developmental:r3:2026-01-05:2026-01-11:rowing_specific:1:role_unknown_not_invented",
+        "materiality": "material",
+        "provenance": [
+          "cmp_ab39242784abf11581c5ced8@2026-01-06",
+          "protection_requirements",
+          "r4_candidate_projection"
+        ],
+        "rationale": [
+          "date_only_does_not_establish_separation",
+          "developmental_importance_is_not_placement_suitability",
+          "existing_guards_remain_authoritative",
+          "no_new_spacing_or_acceptance_gate",
+          "op18_is_advisory_shadow_guidance",
+          "post_materialization_is_prospective_not_completed",
+          "production_role_and_race_demand_fields_may_be_unavailable"
+        ],
+        "relationship": "developmental_protection"
+      }
+    ],
+    "scenario": "D",
+    "search": {
+      "candidate_projection_count": 6,
+      "deduplicated": true,
+      "evaluations": 7,
+      "max_depth": 2,
+      "max_evaluations": 145,
+      "max_first_operation_alternatives": 96,
+      "max_raw_generation_attempts": 580,
+      "max_second_operation_alternatives": 48,
+      "measurement": {
+        "attempted_allocation_period_ids": [
+          "r3:2026-01-05:2026-01-11"
+        ],
+        "distinct_evaluated_candidates": 7,
+        "distinct_evaluations_by_allocation_period": {
+          "r3:2026-01-05:2026-01-11": 6
+        },
+        "duplicate_generation_attempts": 1,
+        "elapsed_search_ms": 3.150291999999999,
+        "eligible_evaluated_candidates": 7,
+        "evaluated_allocation_period_ids": [
+          "r3:2026-01-05:2026-01-11"
+        ],
+        "first_operation_evaluations": 6,
+        "generation_attempts_by_allocation_period": {
+          "r3:2026-01-05:2026-01-11": 7
+        },
+        "hard_ineligible_candidates": 0,
+        "maximum_actual_operation_depth": 1,
+        "operation_types_attempted": {
+          "move_depth_1": 7
+        },
+        "operation_types_evaluated": {
+          "move_depth_1": 6
+        },
+        "original_candidate_evaluations": 1,
+        "second_operation_evaluations": 0
+      },
+      "r5_r6_called": false,
+      "raw_generation_attempts": 7,
+      "rejection_counts": {},
+      "termination": "search_space_exhausted"
+    },
+    "selected_candidate_id": "cmp_ab39242784abf11581c5ced8@2026-01-06",
+    "selected_component_dates": [
+      [
+        "cmp_ab39242784abf11581c5ced8",
+        "r3:2026-01-05:2026-01-11:rowing_specific:1",
+        "2026-01-06"
+      ]
+    ],
+    "selection_rationale": {
+      "comparison": {
+        "incomparable": [],
+        "limitations": [
+          "no_universal_evidence_state_ordering",
+          "bounded_candidate_set_not_global_optimum"
+        ],
+        "material_unknowns": [],
+        "supported_disadvantages": [],
+        "supported_dominance": true,
+        "supported_improvements": [
+          "recovery:flexible_complete_rest:r3:2026-01-05:2026-01-11",
+          "recovery:planned_complete_rest:r3:2026-01-05:2026-01-11:2026-01-05"
+        ],
+        "unmatched_material": []
+      },
+      "evidence_limitations": [
+        "selection_is_not_physiological_recovery_feasibility",
+        "selection_is_not_prescription_acceptance"
+      ],
+      "selection_status": "supported_dominance_selection"
+    },
+    "selection_status": "supported_dominance_selection",
+    "unresolved_tradeoffs": []
+  }
+]
