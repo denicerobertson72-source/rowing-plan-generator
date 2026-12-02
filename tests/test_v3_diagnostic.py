@@ -1,5 +1,5 @@
 import json
-from datetime import date
+from datetime import date, timedelta
 from types import MappingProxyType
 
 from fastapi.encoders import jsonable_encoder
@@ -12,6 +12,8 @@ from rowing_plan.diagnostic_v3 import (
     public_v3_diagnostic_payload,
 )
 from rowing_plan.generation_history import recover_generation_history
+from rowing_plan.planning_domain import TrainingAllocation, TrainingAllocationSegment
+from rowing_plan.training_days import DailyTrainingCapacity, generate_training_days_v3
 from services.api.tests.disposable_browser_fixture import synthetic_profile
 
 
@@ -163,6 +165,104 @@ def test_recovery_placement_is_bounded_conserved_and_never_materializes_candidat
     assert placement["prescription_unchanged"] is True
     assert report["conservation"]["pass"] is True
     assert placement["rest_capacity_proof"]
+
+
+def test_public_diagnostic_serializes_compact_recovery_result_without_raw_candidate_state():
+    profile = synthetic_profile()
+    profile["season"] = {"start_date": "2026-11-16", "end_date": "2026-11-22"}
+    profile["recurring_activities"] = [{
+        "activity_id": "rest", "activity_type": "rest", "sessions_per_week": 1,
+        "scheduling_status": "flexible", "fixed_days": [], "preferred_days": [],
+        "allowed_days": [], "prohibited_days": [], "planner_may_choose_day": True,
+    }]
+
+    report = generate_v3_diagnostic_report(profile, planning_date=date(2026, 11, 16))
+    public = public_v3_diagnostic_payload(report)
+    placement = report["recovery_placement"]
+
+    assert report["conservation"]["pass"] is True
+    assert public["recovery_placement_result"] == placement["recovery_placement_result"]
+    assert public["recovery_reconciliation_evidence"] == placement["recovery_reconciliation_evidence"]
+    assert public["recovery_reconciliation_handoff"] == report["recovery_reconciliation_handoff"]
+    assert public["recovery_placement_result"]["conservation"]["component_identity_conserved"] is True
+    assert public["recovery_placement_result"]["search"]["r5_r6_called"] is False
+    assert public["prescription_acceptance"] == report["prescription_acceptance"]
+    assert "recovery_placement" not in public
+    encoded = json.loads(json.dumps(jsonable_encoder(public)))
+    compact_recovery_text = json.dumps({
+        "recovery_placement_result": encoded["recovery_placement_result"],
+        "recovery_reconciliation_evidence": encoded["recovery_reconciliation_evidence"],
+        "recovery_reconciliation_handoff": encoded["recovery_reconciliation_handoff"],
+    }, sort_keys=True)
+    for private_key in (
+        "candidate_projection_summaries", "candidate_contextual_findings",
+        "daily_placement_context_by_candidate", "complete_rest_accounting_by_candidate",
+        "complete_rest_capacity_proof_by_candidate", "measurement",
+    ):
+        assert private_key not in compact_recovery_text
+
+
+def test_public_diagnostic_keeps_compact_recovery_proof_when_structure_fails():
+    """The public adapter does not suppress a separate bounded rest proof on R4 failure."""
+    start = date(2026, 1, 5)
+    first = TrainingAllocationSegment(
+        start, start, 1, 0, 0, 1, 0, 0, 0, 0, 0, 45, rationale_codes=("fixture",),
+    )
+    second = TrainingAllocationSegment(
+        start + timedelta(days=1), start + timedelta(days=7), 501, 501, 0, 0, 0, 0, 0, 0, 0, 45,
+        rationale_codes=("fixture",),
+    )
+    allocation = TrainingAllocation(
+        start, start + timedelta(days=7), (first, second), 502, 501, 0, 1, 0, 0,
+        rationale_codes=("fixture",), confidence="high",
+    )
+    capacity = tuple(
+        DailyTrainingCapacity(start + timedelta(days=index), 90 if index in {5, 6} else 70)
+        for index in range(8)
+    )
+    r4 = generate_training_days_v3(
+        allocation, capacity,
+        recovery_context={
+            "dated_constraints": {
+                "rest_intent": {"flexible_sessions_per_week": 1},
+                "daily_capacity_accounting": {
+                    item.date.isoformat(): {"semantics": "gross_available_before_candidate_accounting"}
+                    for item in capacity
+                },
+            },
+            "exposure_ledger": {"version": "public-serialization-fixture", "exposures": ()},
+        },
+    )
+    placement = r4.preference_context["recovery_placement"]
+    failed = {
+        "r4_status": {"success": r4.success, "infeasibilities": [item.code for item in r4.infeasibilities]},
+        "structural_validation": "PASS" if r4.success else "FAIL",
+        "conservation": {"pass": r4.success},
+        "prescription_acceptance": {"final_disposition": "infeasible", "final_accepted_prescription": None},
+        "recovery_placement": placement,
+        "recovery_reconciliation_handoff": list(placement["recovery_reconciliation_handoff"]["records"]),
+    }
+
+    public = public_v3_diagnostic_payload(failed)
+
+    assert public["r4_status"]["success"] is False
+    assert public["structural_validation"] == "FAIL"
+    assert public["prescription_acceptance"]["final_disposition"] == "infeasible"
+    assert public["prescription_acceptance"]["final_accepted_prescription"] is None
+    proof = placement["complete_rest_capacity_proof"]["periods"][0]
+    assert proof["authorized_generated_workload_minutes"] == 501
+    assert proof["remaining_capacity_upper_bound_minutes"] == 460
+    assert proof["proven_shortfall_minutes"] == 41
+    assert public["recovery_placement_result"] == placement["recovery_placement_result"]
+    assert public["recovery_placement_result"]["search"]["r5_r6_called"] is False
+    evidence = public["recovery_reconciliation_evidence"]
+    assert evidence == placement["recovery_reconciliation_evidence"]
+    assert evidence[0]["kind"] == "proven_aggregate_capacity_shortfall"
+    assert evidence[0]["provenance"] == ("complete_rest_capacity_proof", "complete_rest_period_accounting")
+    handoff = public["recovery_reconciliation_handoff"]
+    assert handoff[0]["classification"] == "proven_aggregate_capacity_shortfall"
+    assert handoff[0]["downstream_owner"] == "F5d_authorized_upstream_prescription_reconsideration"
+    assert "recovery_placement" not in public
 
 
 def test_operational_dated_fixed_rest_is_consumed_by_controlled_calendar_without_live_planner_routing():

@@ -1079,7 +1079,21 @@ def public_v3_diagnostic_payload(report: Mapping[str, Any]) -> dict[str, Any]:
     the review data while keeping the pure internal report free to retain its
     domain objects for local diagnostic assertions.
     """
-    return {key: report[key] for key in _PUBLIC_DIAGNOSTIC_KEYS if key in report}
+    payload = {key: report[key] for key in _PUBLIC_DIAGNOSTIC_KEYS if key in report}
+
+    # D.B keeps the full R4 placement search private because it contains
+    # candidate-local projections, contexts, and measurement detail.  These
+    # existing summaries are the bounded public adapter contract: they retain
+    # the selected-result conservation/search evidence and any structured
+    # reconciliation records without serializing the raw placement object.
+    recovery_placement = report.get("recovery_placement")
+    if isinstance(recovery_placement, Mapping):
+        for key in ("recovery_placement_result", "recovery_reconciliation_evidence"):
+            if key in recovery_placement:
+                payload[key] = recovery_placement[key]
+    if "recovery_reconciliation_handoff" in report:
+        payload["recovery_reconciliation_handoff"] = report["recovery_reconciliation_handoff"]
+    return payload
 
 
 def generate_persisted_v3_diagnostic_report(

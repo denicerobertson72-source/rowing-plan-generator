@@ -179,3 +179,30 @@ five-fixture/25-complete-V3 evidence inventory, production search decision, defe
 engineering opportunities, D.C inventory, hosted dashboard checklist, and downstream
 ownership. It adds no runtime claim and does not revise this appendix's test-backed
 traceability or the approved coaching specification.
+
+### D.C.4b public recovery serialization
+
+`public_v3_diagnostic_payload` now projects only the existing bounded R4 recovery
+contract: `recovery_placement_result`, `recovery_reconciliation_evidence`, and
+top-level `recovery_reconciliation_handoff`. It does not allowlist raw
+`recovery_placement`, candidate projections/findings, daily contexts, per-candidate
+rest accounting/proofs, or benchmark measurement fields. The source summaries are
+reused without reinterpretation, so prescription acceptance and structural status
+remain the existing diagnostic values.
+
+`test_public_diagnostic_serializes_compact_recovery_result_without_raw_candidate_state`
+verifies JSON-normalized conserved output, unchanged public acceptance, and raw-field exclusion.
+`test_public_diagnostic_keeps_compact_recovery_proof_when_structure_fails` uses an
+actual R4 structural failure plus a separate full-period 501/460/41 rest-capacity
+proof. The compact evidence carries its supported shortfall classification,
+allocation-period identity, provenance, diagnostic-only authority status, and
+downstream owner rather than the raw numeric proof object.
+`test_persisted_v3_diagnostic_exposes_only_compact_recovery_summaries`
+verifies the authenticated read-only endpoint wrapper. The conserved four-period
+synthetic V3 fixture added 57,063 response bytes (474,268 to 531,331; 12.032%) and
+changed ten-run mean local serialization from 18.025 ms to 21.458 ms. Individual
+compact encodings were 4,699 bytes for result, 1,652 for reconciliation evidence,
+and 50,709 for handoff records. The focused structural adapter fixture added 16,032
+bytes (324 to 16,356) while retaining failed structural and infeasible/null final
+acceptance fields. Neither measurement is API latency. Exact persisted production
+inputs remain unavailable; corrected hosted behavior still requires owner verification.

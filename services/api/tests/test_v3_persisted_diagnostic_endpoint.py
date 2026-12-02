@@ -374,6 +374,38 @@ def test_persisted_v3_diagnostic_serializes_a_public_payload_and_excludes_raw_pl
     assert "r5" not in payload
 
 
+def test_persisted_v3_diagnostic_exposes_only_compact_recovery_summaries(monkeypatch):
+    _ReadOnlyDiagnosticRepository.instances.clear()
+    monkeypatch.setenv("SUPABASE_DB_URL", "postgresql://configured")
+    monkeypatch.setenv("REPLACEMENT_PLANNER_LIVE_ATHLETE_IDS", "athlete-1")
+    monkeypatch.setattr(main, "DiagnosticPostgresReadRepository", _ReadOnlyDiagnosticRepository)
+    monkeypatch.setattr(
+        main,
+        "generate_persisted_v3_diagnostic_report",
+        lambda *args, **kwargs: {
+            "conservation": {"pass": True}, "human_readable": "R9A report",
+            "recovery_placement": {
+                "recovery_placement_result": {"selected_candidate_id": "candidate-2", "conservation": {"component_identity_conserved": True}},
+                "recovery_reconciliation_evidence": {"status": "bounded"},
+                "candidate_projection_summaries": [{"private": "projection"}],
+                "daily_placement_context_by_candidate": {"candidate-2": {"private": "context"}},
+            },
+            "recovery_reconciliation_handoff": [{"problem_id": "recovery_reconciliation:bounded_search"}],
+        },
+    )
+
+    response = TestClient(app).get("/api/v1/athletes/athlete-1/diagnostics/v3-persisted")
+
+    assert response.status_code == 200
+    payload = response.json()
+    assert payload["recovery_placement_result"]["selected_candidate_id"] == "candidate-2"
+    assert payload["recovery_reconciliation_evidence"] == {"status": "bounded"}
+    assert payload["recovery_reconciliation_handoff"] == [{"problem_id": "recovery_reconciliation:bounded_search"}]
+    assert "recovery_placement" not in payload
+    assert "candidate_projection_summaries" not in response.text
+    assert "daily_placement_context_by_candidate" not in response.text
+
+
 def test_persisted_v3_diagnostic_serialization_failure_is_sanitized(monkeypatch, caplog):
     class Unserializable:
         __slots__ = ()

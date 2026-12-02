@@ -95,6 +95,38 @@ hosted diagnostic request and record response success, execution duration, respo
 delivery/size, allowlist enforcement, no plan/live-state mutation, and diagnostic-only
 and private-data protections. Dashboard facts are not inferred from repository files.
 
+### D.C.4b public recovery-diagnostic serialization correction
+
+The confirmed deployed D.B build identity is `58f14ebda446cdd811abf9475f623aabdeb3f204`
+(health build ID `58f14ebda446`). The existing authenticated, read-only persisted V3 route now exposes the bounded
+recovery summaries already constructed by R4: `recovery_placement_result`,
+`recovery_reconciliation_evidence`, and the compact
+`recovery_reconciliation_handoff` records. The adapter deliberately does not expose
+the raw `recovery_placement` object or its candidate projections, candidate-local
+contexts, complete-rest per-candidate accounting/proofs, or benchmark measurement
+data. The correction is a public diagnostic projection only; it does not alter R4
+placement, R2/R3 prescription authority, acceptance, routing, persistence, or
+authentication/read-only behavior.
+
+Focused coverage includes a conserved successful diagnostic, a real structural R4
+failure whose independent seven-day complete-rest proof establishes `501` authorized
+minutes, `460` optimistic remaining capacity, and `41` proven shortfall, and the
+authenticated endpoint allowlist projection. The approved compact public evidence
+exposes the shortfall classification, allocation-period identity, proof provenance,
+diagnostic-only authority status, and downstream owner; it deliberately does not
+expose the raw numeric per-period proof object. On a conserved
+four-period synthetic V3 report, local `JSONResponse(jsonable_encoder(...))` payload
+measurement changed from 474,268 to 531,331 bytes (+57,063 bytes, 12.032%): compact
+placement result 4,699 bytes, reconciliation evidence 1,652 bytes, and handoff
+records 50,709 bytes when individually encoded. Ten local serializations averaged
+18.025 ms before and 21.458 ms after. The focused structural adapter fixture changed
+from 324 to 16,356 bytes (+16,032 bytes) while retaining the failed R4 status and
+infeasible/null final acceptance. These are local serialization measurements, not
+hosted latency. Existing public fields remain unchanged; no raw candidate state is
+exposed. Exact persisted production-input reconstruction remains unavailable, so the
+corrected deployment still requires an authorized hosted verification before
+production acceptance.
+
 ## Ownership boundaries
 
 F.5c.E owns independent recovery feasibility; F.5d owns upstream prescription
