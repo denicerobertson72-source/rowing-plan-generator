@@ -589,7 +589,9 @@ def test_r4_selects_naturally_supported_explosive_strength_peak_power_separation
     assert placement["selected_candidate_id"] == candidate_id
     assert placement["selection_status"] == "supported_dominance_selection"
     rest_proof = placement["complete_rest_capacity_proof"]["periods"][0]
-    assert rest_proof["classification"] == "proven_aggregate_capacity_shortfall"
+    assert rest_proof["classification"] == "unresolved_capacity_or_rest_preference_evidence"
+    assert rest_proof["calendar_week_coverage"] == "partial_calendar_week"
+    assert rest_proof["flexible_rest_applicability"] == "unresolved_partial_calendar_week_remaining_obligation"
     assert selected_findings[interaction_id]["finding_id"] == interaction_id
     assert selected_findings[interaction_id]["evidence_status"] == "supported_not_applicable"
     assert selected_findings[interaction_id]["applicability"] == "not_applicable_after_candidate_evaluation"
@@ -1099,6 +1101,107 @@ def test_complete_rest_capacity_proof_reference_bounds_and_evidence_limits():
         build_complete_rest_capacity_proof(candidate_id="proof", candidate=candidate, daily_context=daily, rest_accounting=accounting, authorized_workload_by_period={period_id: 501}).periods[0]["classification"] = "changed"
 
 
+def test_complete_rest_proof_distinguishes_calendar_week_applicability_from_daily_context_coverage():
+    """A complete segment is not necessarily a complete weekly-rest period."""
+    def runtime_case(start, capacity_values, workload, *, fixed_rest_index=None, fixed_counts=None):
+        end = start + timedelta(days=len(capacity_values) - 1)
+        segment = TrainingAllocationSegment(
+            start, end, workload, workload, 0, 0, 0, 0, 0, 0, 0, 45,
+            rationale_codes=("partial-week-fixture",),
+        )
+        allocation_value = TrainingAllocation(
+            start, end, (segment,), workload, workload, 0, 0, 0, 0,
+            rationale_codes=("partial-week-fixture",), confidence="high",
+        )
+        capacity_values_by_date = tuple(
+            DailyTrainingCapacity(start + timedelta(days=index), minutes, fixed_rest=index == fixed_rest_index)
+            for index, minutes in enumerate(capacity_values)
+        )
+        rest_intent = {"flexible_sessions_per_week": 1}
+        if fixed_counts is not None:
+            rest_intent["fixed_rest_counts_toward_flexible"] = fixed_counts
+        constraints = {
+            "rest_intent": rest_intent,
+            "daily_capacity_accounting": {
+                item.date.isoformat(): {"semantics": "gross_available_before_candidate_accounting"}
+                for item in capacity_values_by_date
+            },
+        }
+        result = generate_training_days_v3(
+            allocation_value, capacity_values_by_date,
+            recovery_context={"dated_constraints": constraints, "exposure_ledger": {"version": "partial-week-fixture", "exposures": ()}},
+        )
+        placement = result.preference_context["recovery_placement"]
+        return result, placement, constraints, capacity_values_by_date
+
+    five_result, five, five_constraints, five_capacity = runtime_case(
+        date(2026, 12, 2), (70, 70, 70, 90, 90), 372,
+    )
+    four_result, four, _four_constraints, _four_capacity = runtime_case(
+        date(2026, 12, 28), (70, 70, 70, 70), 265,
+    )
+    complete_result, complete, _complete_constraints, _complete_capacity = runtime_case(
+        date(2026, 12, 7), (70, 70, 70, 70, 70, 90, 90), 502,
+    )
+    for result, placement, workload in ((five_result, five, 372), (four_result, four, 265)):
+        accounting = placement["complete_rest_accounting"]["periods"][0]
+        proof = placement["complete_rest_capacity_proof"]["periods"][0]
+        assert result.success
+        assert accounting["period_coverage"] == "complete"
+        assert accounting["calendar_week_coverage"] == "partial_calendar_week"
+        assert accounting["flexible_rest_applicability"] == "unresolved_partial_calendar_week_remaining_obligation"
+        assert accounting["additional_flexible_rest_requested"] is None
+        assert proof["classification"] == "unresolved_capacity_or_rest_preference_evidence"
+        assert proof["authorized_generated_workload_minutes"] == workload
+        assert proof["optimistic_reserved_rest_dates"] == ()
+        assert not any(item["kind"] == "proven_aggregate_capacity_shortfall" for item in placement["recovery_reconciliation_evidence"])
+        assert not any(item["downstream_owner"] == "F5d_authorized_upstream_prescription_reconsideration" for item in placement["recovery_reconciliation_handoff"]["records"])
+    complete_proof = complete["complete_rest_capacity_proof"]["periods"][0]
+    assert complete_result.success
+    assert complete["complete_rest_accounting"]["periods"][0]["calendar_week_coverage"] == "contains_complete_calendar_week"
+    assert (complete_proof["remaining_capacity_upper_bound_minutes"], complete_proof["proven_shortfall_minutes"], complete_proof["classification"]) == (460, 42, "proven_aggregate_capacity_shortfall")
+    assert any(item["downstream_owner"] == "F5d_authorized_upstream_prescription_reconsideration" for item in complete["recovery_reconciliation_handoff"]["records"])
+
+    five_candidate = generate_training_days_v3(
+        TrainingAllocation(
+            date(2026, 12, 2), date(2026, 12, 6), (
+                TrainingAllocationSegment(date(2026, 12, 2), date(2026, 12, 6), 372, 372, 0, 0, 0, 0, 0, 0, 0, 45, rationale_codes=("partial-week-fixture",)),
+            ), 372, 372, 0, 0, 0, 0, rationale_codes=("partial-week-fixture",), confidence="high",
+        ), five_capacity,
+    )
+    period_id = five_candidate.components[0].allocation_segment_id
+    incomplete_daily = build_recovery_daily_placement_context(
+        candidate_id="incomplete", exposure_ledger={"exposures": ()}, recovery_demand={},
+        capacity_by_date={item.date: item for item in five_capacity[:-1]}, dated_constraints=five_constraints,
+    ).to_dict()
+    incomplete_accounting = build_complete_rest_period_accounting(
+        candidate_id="incomplete", candidate=five_candidate, daily_context=incomplete_daily,
+        dated_constraints=five_constraints,
+    ).to_dict()
+    incomplete_proof = build_complete_rest_capacity_proof(
+        candidate_id="incomplete", candidate=five_candidate, daily_context=incomplete_daily,
+        rest_accounting=incomplete_accounting, authorized_workload_by_period={period_id: 372},
+    ).to_dict()["periods"][0]
+    independent_proof = build_complete_rest_capacity_proof(
+        candidate_id="independent", candidate=five_candidate, daily_context=incomplete_daily,
+        rest_accounting=incomplete_accounting, authorized_workload_by_period={period_id: 372},
+        independent_upper_bounds={period_id: 320},
+    ).to_dict()["periods"][0]
+    assert incomplete_accounting["periods"][0]["period_coverage"] == "partial"
+    assert incomplete_proof["classification"] == "unresolved_capacity_or_rest_preference_evidence"
+    assert independent_proof["classification"] == "proven_aggregate_capacity_shortfall"
+    assert independent_proof["accounting_basis"] == "independent_supported_optimistic_upper_bound"
+
+    fixed_result, fixed, _fixed_constraints, _fixed_capacity = runtime_case(
+        date(2026, 12, 2), (70, 70, 70, 90, 90), 300, fixed_rest_index=4, fixed_counts=True,
+    )
+    fixed_accounting = fixed["complete_rest_accounting"]["periods"][0]
+    assert fixed_result.success
+    assert fixed_accounting["fixed_complete_rest_dates"] == ("2026-12-06",)
+    assert fixed_accounting["flexible_rest_status"] == "satisfied_by_supported_opportunity"
+    assert fixed["complete_rest_capacity_proof"]["periods"][0]["classification"] == "supported_rest_preference_satisfied"
+
+
 def test_complete_rest_capacity_proof_gross_net_equivalence_and_unknown_duration_behavior():
     candidate = generate_training_days_v3(allocation(days=7, rowing=20), capacities(*([100] * 7)))
     dates = [day.date for day in candidate.days]
@@ -1301,7 +1404,8 @@ def test_r4_keeps_competing_rest_benefit_and_new_primary_easy_uncertainty_visibl
     candidate_id = f"{strength.component_id}@{original.days[0].date.isoformat()}"
     comparison = placement["candidate_comparisons"][candidate_id]
     period_id = strength.allocation_segment_id
-    assert f"recovery:flexible_complete_rest:{period_id}" in comparison["supported_improvements"]
+    assert f"recovery:flexible_complete_rest:{period_id}" not in comparison["supported_improvements"]
+    assert f"recovery:planned_complete_rest:{period_id}:{planned.isoformat()}" in comparison["supported_improvements"]
     assert comparison["supported_dominance"] is False
     assert comparison["unmatched_material"] or comparison["material_unknowns"] or comparison["incomparable"]
     assert placement["selected_candidate_id"] != candidate_id

@@ -241,6 +241,12 @@ def build_complete_rest_period_accounting(*, candidate_id: str, candidate: Train
         expected_dates = tuple(start + timedelta(days=index) for index in range((end - start).days + 1))
         rows = [(item, by_date.get(item.isoformat())) for item in expected_dates]
         coverage_complete = all(row is not None for _, row in rows)
+        # ``period_coverage`` below intentionally remains about daily-context
+        # coverage.  A weekly flexible-rest request has a separate calendar
+        # applicability: an allocation segment can have all of its own dates
+        # represented while still covering only part of a Monday--Sunday week.
+        first_monday = start + timedelta(days=(7 - start.weekday()) % 7)
+        complete_calendar_week = first_monday + timedelta(days=6) <= end
         date_records = []
         eligible, movable, excluded, unresolved, fixed = [], [], [], [], []
         for current, row in rows:
@@ -288,20 +294,40 @@ def build_complete_rest_period_accounting(*, candidate_id: str, candidate: Train
         planned_supported = sorted(set(planned) & {item.isoformat() for item in expected_dates} & set(eligible + fixed))
         fixed_supported = fixed if fixed_counts is True else []
         satisfied = bool(requested and len(planned_supported) + len(fixed_supported) >= requested)
+        partial_week = not complete_calendar_week
+        additional = (
+            None if requested is None else
+            0 if satisfied else
+            None if partial_week else
+            requested - len(planned_supported) - len(fixed_supported)
+        )
+        rest_applicability = (
+            "not_requested_or_unresolved" if requested is None else
+            "satisfied_by_established_evidence" if satisfied else
+            "unresolved_partial_calendar_week_remaining_obligation" if partial_week else
+            "applicable_complete_calendar_week"
+        )
         records.append({
             "allocation_period_id": period_id, "start_date": start_text, "end_date": end_text,
             "period_coverage": "complete" if coverage_complete else "partial",
+            "calendar_week_coverage": "contains_complete_calendar_week" if complete_calendar_week else "partial_calendar_week",
+            "flexible_rest_applicability": rest_applicability,
             "flexible_rest_preference_sessions_per_week": requested,
             "fixed_rest_counts_toward_flexible": fixed_counts,
             "fixed_complete_rest_dates": tuple(fixed), "planned_complete_rest_dates": tuple(planned_supported),
-            "additional_flexible_rest_requested": None if requested is None else 0 if satisfied else requested - len(planned_supported) - len(fixed_supported),
-            "flexible_rest_status": "satisfied_by_supported_opportunity" if satisfied else "additional_opportunity_requested" if requested else "not_requested_or_unresolved",
+            "additional_flexible_rest_requested": additional,
+            "flexible_rest_status": (
+                "satisfied_by_supported_opportunity" if satisfied else
+                "partial_period_obligation_unresolved" if requested and partial_week else
+                "additional_opportunity_requested" if requested else "not_requested_or_unresolved"
+            ),
             "eligible_flexible_rest_dates": tuple(eligible), "movable_generated_training_dates": tuple(movable),
             "excluded_rest_dates": tuple(excluded), "unresolved_eligibility_dates": tuple(unresolved),
             "date_classifications": tuple(date_records),
             "capacity_evidence": tuple({"date": row["date"], "available_capacity_minutes": row.get("available_capacity_minutes"), "capacity_semantics": row.get("capacity_semantics"), "unallocated_capacity_minutes": row.get("unallocated_capacity_minutes"), "active_physical_minutes_complete": row.get("active_physical_minutes_complete")} for _day, row in rows if row is not None and row["date"] in eligible),
             "limitations": tuple(sorted(set(
-                ([] if coverage_complete else ["partial_period_preference_not_prorated"])
+                ([] if not partial_week else ["partial_period_preference_not_prorated"])
+                + ([] if coverage_complete else ["daily_context_coverage_incomplete", "partial_period_preference_not_prorated"])
                 + (["fixed_rest_counting_semantics_unresolved"] if fixed and fixed_counts is None else [])
                 + ["flexible_preference_is_not_hard_eligibility", "empty_history_does_not_establish_actual_rest"]
             ))),
@@ -485,7 +511,7 @@ def build_complete_rest_capacity_proof(*, candidate_id: str, candidate: Training
         fixed_count_unresolved = "fixed_rest_counting_semantics_unresolved" in limitations
         if isinstance(additional, int) and additional > len(reservable):
             classification = "insufficient_eligible_rest_dates"
-        elif (capacity_missing or accounting.get("period_coverage") == "partial") and not independent_bound or fixed_count_unresolved or additional is None:
+        elif ((capacity_missing or accounting.get("period_coverage") == "partial" or additional is None) and not independent_bound) or fixed_count_unresolved:
             classification = "unresolved_capacity_or_rest_preference_evidence"
         elif upper_bound is not None and workload > upper_bound:
             classification = "proven_aggregate_capacity_shortfall"
@@ -496,6 +522,9 @@ def build_complete_rest_capacity_proof(*, candidate_id: str, candidate: Training
         records.append({
             "allocation_period_id": period_id, "candidate_id": candidate_id,
             "accounting_basis": basis, "authorized_generated_workload_minutes": workload,
+            "daily_context_coverage": accounting.get("period_coverage"),
+            "calendar_week_coverage": accounting.get("calendar_week_coverage"),
+            "flexible_rest_applicability": accounting.get("flexible_rest_applicability"),
             "fixed_complete_rest_dates": tuple(accounting.get("fixed_complete_rest_dates", ())),
             "additional_flexible_rest_required": additional,
             "eligible_rest_dates": tuple(reservable), "excluded_rest_dates": tuple(accounting.get("excluded_rest_dates", ())),

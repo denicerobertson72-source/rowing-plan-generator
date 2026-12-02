@@ -127,6 +127,26 @@ exposed. Exact persisted production-input reconstruction remains unavailable, so
 corrected deployment still requires an authorized hosted verification before
 production acceptance.
 
+### D.C.4f partial-period complete-rest capacity-proof applicability correction
+
+The D.C.4e review identified a diagnostic-only evidence defect: an allocation
+segment with complete daily-context rows was treated as if it necessarily covered a
+complete weekly flexible-rest obligation. D.C.4f preserves that existing
+`period_coverage` meaning and adds separate `calendar_week_coverage` and
+`flexible_rest_applicability` evidence. A five-day Wednesday–Sunday segment and a
+four-day Monday–Thursday segment now retain their full, immutable daily contexts but
+leave an unsatisfied weekly rest request unresolved (`additional_flexible_rest_requested`
+is null). They do not reserve a lowest-capacity date, produce a flexible-rest-only
+proven shortfall, or produce a generic supported flexible-rest improvement. A
+complete Monday–Sunday segment retains the previous one-day reservation and proven
+shortfall behavior. Fixed rest and known commitments retain their established
+accounting effects; an explicit independent supported upper bound still proves a
+shortfall even when weekly-rest applicability is unresolved. Focused production R4
+and V3 fixtures confirm conservation, determinism, bounded search, and no R5/R6
+candidate execution. This correction changes no public diagnostic schema, routing,
+persistence, prescription, selection authority, reconciliation, acceptance, or
+deployment behavior.
+
 ## Ownership boundaries
 
 F.5c.E owns independent recovery feasibility; F.5d owns upstream prescription

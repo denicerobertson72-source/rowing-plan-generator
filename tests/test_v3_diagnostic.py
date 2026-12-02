@@ -167,6 +167,35 @@ def test_recovery_placement_is_bounded_conserved_and_never_materializes_candidat
     assert placement["rest_capacity_proof"]
 
 
+def test_v3_keeps_partial_allocation_period_rest_obligation_unresolved_without_reserving_capacity():
+    """Calendar-week applicability is distinct from complete daily-context coverage."""
+    profile = synthetic_profile()
+    profile["season"] = {"start_date": "2026-12-02", "end_date": "2026-12-15"}
+    profile["recurring_activities"] = [{
+        "activity_id": "rest", "activity_type": "rest", "sessions_per_week": 1,
+        "scheduling_status": "flexible", "fixed_days": [], "preferred_days": [],
+        "allowed_days": [], "prohibited_days": [], "planner_may_choose_day": True,
+    }]
+
+    report = generate_v3_diagnostic_report(profile, planning_date=date(2026, 12, 2))
+    placement = report["recovery_placement"]
+    accounting = placement["complete_rest_accounting"]["periods"]
+    partial = [item for item in accounting if item["calendar_week_coverage"] == "partial_calendar_week"]
+    complete = next(item for item in accounting if item["calendar_week_coverage"] == "contains_complete_calendar_week")
+
+    assert partial and all(item["period_coverage"] == "complete" for item in partial)
+    assert all(item["additional_flexible_rest_requested"] is None for item in partial)
+    assert all(item["flexible_rest_applicability"] == "unresolved_partial_calendar_week_remaining_obligation" for item in partial)
+    assert complete["additional_flexible_rest_requested"] == 1
+    assert complete["flexible_rest_applicability"] == "applicable_complete_calendar_week"
+    assert report["conservation"]["pass"] is True
+    assert placement["search"]["r5_r6_called"] is False
+
+    public = public_v3_diagnostic_payload(report)
+    assert public["recovery_placement_result"] == placement["recovery_placement_result"]
+    assert "complete_rest_accounting" not in json.dumps(jsonable_encoder(public), sort_keys=True)
+
+
 def test_public_diagnostic_serializes_compact_recovery_result_without_raw_candidate_state():
     profile = synthetic_profile()
     profile["season"] = {"start_date": "2026-11-16", "end_date": "2026-11-22"}
@@ -204,7 +233,7 @@ def test_public_diagnostic_serializes_compact_recovery_result_without_raw_candid
 
 def test_public_diagnostic_keeps_compact_recovery_proof_when_structure_fails():
     """The public adapter does not suppress a separate bounded rest proof on R4 failure."""
-    start = date(2026, 1, 5)
+    start = date(2026, 1, 4)
     first = TrainingAllocationSegment(
         start, start, 1, 0, 0, 1, 0, 0, 0, 0, 0, 45, rationale_codes=("fixture",),
     )
@@ -217,7 +246,10 @@ def test_public_diagnostic_keeps_compact_recovery_proof_when_structure_fails():
         rationale_codes=("fixture",), confidence="high",
     )
     capacity = tuple(
-        DailyTrainingCapacity(start + timedelta(days=index), 90 if index in {5, 6} else 70)
+        DailyTrainingCapacity(
+            start + timedelta(days=index),
+            90 if (start + timedelta(days=index)).weekday() in {5, 6} else 70,
+        )
         for index in range(8)
     )
     r4 = generate_training_days_v3(

@@ -206,3 +206,21 @@ and 50,709 for handoff records. The focused structural adapter fixture added 16,
 bytes (324 to 16,356) while retaining failed structural and infeasible/null final
 acceptance fields. Neither measurement is API latency. Exact persisted production
 inputs remain unavailable; corrected hosted behavior still requires owner verification.
+
+### D.C.4f partial-calendar-week rest-proof applicability
+
+`test_complete_rest_proof_distinguishes_calendar_week_applicability_from_daily_context_coverage`
+uses the production R4 path for five-day Wednesday–Sunday (372-minute) and four-day
+Monday–Thursday (265-minute) allocation segments. In both cases daily-context
+`period_coverage` is complete, but `calendar_week_coverage` is partial and the
+remaining flexible weekly-rest obligation is unresolved; the proof does not reserve
+a day or report a flexible-rest-derived unconditional shortfall. The same test
+retains full-week 502/460/42 proven-shortfall behavior, fixed-rest satisfaction,
+incomplete-daily-context uncertainty, and the independent 320-minute supported bound
+exception. `test_v3_keeps_partial_allocation_period_rest_obligation_unresolved_without_reserving_capacity`
+exercises the actual V3 report and compact public projection across partial/full/
+partial allocation segments. Existing strength-selection and planned-rest comparison
+fixtures confirm that the corrected partial-week uncertainty does not suppress an
+independently supported placement decision or convert a generic weekly preference
+into a supported improvement. This is evidence/accounting traceability only; it
+does not establish recovery feasibility or acceptance.
