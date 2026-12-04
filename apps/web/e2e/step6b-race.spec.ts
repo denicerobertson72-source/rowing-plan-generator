@@ -1,17 +1,38 @@
-import { test, expect, Page, Route } from "@playwright/test";
+import { test, expect, Page, Route, TestInfo } from "@playwright/test";
 
-async function traceGeneration(page:Page, trigger:()=>Promise<void>, label:string) {
-  const started=Date.now(); let requestAt:number|undefined; const consoleErrors:string[]=[];
+async function traceGeneration(page:Page, trigger:()=>Promise<void>, label:string, testInfo:TestInfo) {
+  const started=Date.now(), responseObservationLimitMs=30_000;
+  let requestAt:number|undefined, responseAt:number|undefined, requestFailureAt:number|undefined, phase="registering_observers", observedRequest:any, observedResponse:any, observerError:string|undefined;
+  const consoleErrors:string[]=[];
   const onConsole=(message:any)=>{if(message.type()==="error")consoleErrors.push(message.text().slice(0,300));};
   const onPageError=(error:Error)=>consoleErrors.push(error.message.slice(0,300));
-  page.on("console",onConsole); page.on("pageerror",onPageError);
-  const request=page.waitForRequest(value=>value.method()==="POST"&&/\/athletes\/[^/]+\/plans\/generate$/.test(new URL(value.url()).pathname),{timeout:5000}).then(value=>{requestAt=Date.now();return value;}).catch(()=>null);
-  const response=page.waitForResponse(value=>value.request().method()==="POST"&&/\/athletes\/[^/]+\/plans\/generate$/.test(new URL(value.url()).pathname),{timeout:30000}).catch(()=>null);
-  await trigger(); const [sent,received]=await Promise.all([request,response]);
-  let result:Record<string,unknown>={label,request_sent:Boolean(sent),request_ms:requestAt?requestAt-started:null,response_received:Boolean(received),duration_ms:Date.now()-started,console_errors:consoleErrors};
-  if(received){const body=await received.text(); let json:any={};try{json=JSON.parse(body)}catch{}; const plan=json.plan;
-    result={...result,status:received.status(),error_code:json.detail?.error_code??null,error_id:json.detail?.error_id??null,reason:json.detail?.planning_conflicts?.[0]??json.detail?.constraint_errors?.[0]??null,plan_id:json.plan_id??null,plan_start:Array.isArray(plan?.sessions)&&plan.sessions.length?plan.sessions.map((item:any)=>item.date).sort()[0]:null,plan_end:Array.isArray(plan?.sessions)&&plan.sessions.length?plan.sessions.map((item:any)=>item.date).sort().at(-1):null};}
-  page.off("console",onConsole);page.off("pageerror",onPageError); return result;
+  const isGeneration=(value:any)=>value.request ? value.request().method()==="POST"&&/\/athletes\/[^/]+\/plans\/generate$/.test(new URL(value.url()).pathname) : value.method()==="POST"&&/\/athletes\/[^/]+\/plans\/generate$/.test(new URL(value.url()).pathname);
+  const onRequest=(value:any)=>{if(isGeneration(value)){requestAt??=Date.now();observedRequest=value;}};
+  const onResponse=(value:any)=>{if(isGeneration(value)){responseAt??=Date.now();observedResponse=value;}};
+  const onRequestFailed=(value:any)=>{if(isGeneration(value)){requestFailureAt??=Date.now();observedRequest=value;}};
+  page.on("console",onConsole); page.on("pageerror",onPageError); page.on("request",onRequest); page.on("response",onResponse); page.on("requestfailed",onRequestFailed);
+  const request=page.waitForRequest(isGeneration,{timeout:5000}).then(value=>{requestAt??=Date.now();observedRequest=value;return value;}).catch(()=>null);
+  const response=page.waitForResponse(isGeneration,{timeout:responseObservationLimitMs}).then(value=>{responseAt??=Date.now();observedResponse=value;return value;}).catch(()=>null);
+  let sent:any=null, received:any=null;
+  try {
+    phase="triggering_generation"; await trigger();
+    phase="observing_generation_response"; [sent,received]=await Promise.all([request,response]);
+    phase="response_observation_complete";
+  } catch (error) {
+    observerError=error instanceof Error ? error.message : String(error);
+    phase=/Test timeout/i.test(observerError) ? "test_timeout_interrupted_observation" : "generation_observation_error";
+    throw error;
+  } finally {
+    const activeRequest=sent??observedRequest;
+    const activeResponse=received??observedResponse;
+    const failure=activeRequest?.failure?.();
+    const result:Record<string,unknown>={label,phase,request_sent:Boolean(activeRequest),request_ms:requestAt?requestAt-started:null,response_received:Boolean(activeResponse),response_ms:responseAt?responseAt-started:null,response_observation_limit_ms:responseObservationLimitMs,response_observation_elapsed_ms:Date.now()-started,request_failed:Boolean(requestFailureAt),request_failure_ms:requestFailureAt?requestFailureAt-started:null,request_failure_error:failure?.errorText??null,test_timeout_limit_ms:testInfo.timeout,test_timeout_interrupted_observation:phase==="test_timeout_interrupted_observation",observer_error:observerError??null,duration_ms:Date.now()-started,console_errors:consoleErrors};
+    if(activeResponse){const body=await activeResponse.text(); let json:any={};try{json=JSON.parse(body)}catch{}; const plan=json.plan;
+      Object.assign(result,{status:activeResponse.status(),error_code:json.detail?.error_code??null,error_id:json.detail?.error_id??null,reason:json.detail?.planning_conflicts?.[0]??json.detail?.constraint_errors?.[0]??null,plan_id:json.plan_id??null,plan_start:Array.isArray(plan?.sessions)&&plan.sessions.length?plan.sessions.map((item:any)=>item.date).sort()[0]:null,plan_end:Array.isArray(plan?.sessions)&&plan.sessions.length?plan.sessions.map((item:any)=>item.date).sort().at(-1):null});}
+    await testInfo.attach("generation-trace.json",{body:JSON.stringify(result,null,2),contentType:"application/json"});
+    page.off("console",onConsole);page.off("pageerror",onPageError);page.off("request",onRequest);page.off("response",onResponse);page.off("requestfailed",onRequestFailed);
+  }
+  return {label,request_sent:Boolean(sent),status:received?.status(),response_received:Boolean(received)};
 }
 
 const developerDiagnostic={
@@ -183,8 +204,7 @@ test("Profile accepts an empty preferred long-session day through save and gener
   // The success toast is set before React's finally block releases `saving`.
   // Wait for the actual generation control rather than racing that state edge.
   await expect(page.getByRole("button",{name:"Update plan with these choices"})).toBeEnabled();
-  const generation=await traceGeneration(page,()=>page.getByRole("button",{name:"Update plan with these choices"}).click(),"empty-preferred-long-day");
-  await testInfo.attach("generation-trace.json",{body:JSON.stringify(generation,null,2),contentType:"application/json"});
+  const generation=await traceGeneration(page,()=>page.getByRole("button",{name:"Update plan with these choices"}).click(),"empty-preferred-long-day",testInfo);
   expect(generation.request_sent,"generation request was not initiated").toBeTruthy();
   expect(generation.status,"generation response was not successful").toBe(200);
   await expect(page.getByRole("status")).toContainText("Plan updated");
@@ -395,8 +415,7 @@ test("Week presents semantic cards without internal role labels or narrow-screen
   await page.goto("/profile");
   await expect(page.getByText("Synthetic Step 6B Rower")).toBeVisible();
   await expect(page.getByRole("button",{name:"Update plan with these choices"})).toBeEnabled();
-  const generation=await traceGeneration(page,()=>page.getByRole("button",{name:"Update plan with these choices"}).click(),"semantic-cards");
-  await testInfo.attach("generation-trace.json",{body:JSON.stringify(generation,null,2),contentType:"application/json"});
+  const generation=await traceGeneration(page,()=>page.getByRole("button",{name:"Update plan with these choices"}).click(),"semantic-cards",testInfo);
   expect(generation.request_sent,"generation request was not initiated").toBeTruthy();
   expect(generation.status,"generation response was not successful").toBe(200);
   await expect(page.getByRole("status")).toContainText("Plan updated");
