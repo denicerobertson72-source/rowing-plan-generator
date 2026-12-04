@@ -1,4 +1,5 @@
 import json
+from dataclasses import replace
 from datetime import date, timedelta
 from types import MappingProxyType
 
@@ -104,6 +105,189 @@ def test_recovery_demand_context_is_additive_and_leaves_r2_through_acceptance_de
     assert public["recovery_demand_context"] == context
     assert public["recovery_intent"] == first["recovery_intent"]
     assert public["protection_requirements"] == first["protection_requirements"]
+
+
+def test_internal_recovery_feasibility_reuses_final_selected_evidence_without_changing_v3_or_public_output(monkeypatch):
+    profile = synthetic_profile()
+    profile["season"] = {"start_date": "2026-11-16", "end_date": "2026-11-22"}
+    captured = []
+    captured_prescriptions = []
+    acceptance_handoffs = []
+    original = diagnostic_v3.evaluate_selected_candidate_recovery_feasibility
+    original_fingerprint = diagnostic_v3._authorized_prescription_fingerprint
+    original_acceptance = diagnostic_v3.build_prescription_acceptance_decision
+
+    def capture(source):
+        captured.append(source)
+        return original(source)
+
+    def capture_fingerprint(*, r2, r3):
+        captured_prescriptions.append((r2, r3))
+        return original_fingerprint(r2=r2, r3=r3)
+
+    def capture_acceptance(**kwargs):
+        # E must have completed first, and acceptance may receive only the
+        # canonicalized E/D.B handoff rather than a second decision system.
+        assert len(captured) == len(acceptance_handoffs) + 1
+        acceptance_handoffs.append(kwargs["recovery_reconciliation_handoff"])
+        return original_acceptance(**kwargs)
+
+    monkeypatch.setattr(diagnostic_v3, "evaluate_selected_candidate_recovery_feasibility", capture)
+    monkeypatch.setattr(diagnostic_v3, "_authorized_prescription_fingerprint", capture_fingerprint)
+    monkeypatch.setattr(diagnostic_v3, "build_prescription_acceptance_decision", capture_acceptance)
+    timings = {}
+    first = generate_v3_diagnostic_report(profile, planning_date=date(2026, 11, 16), diagnostic_timings_ms=timings)
+    second = generate_v3_diagnostic_report(profile, planning_date=date(2026, 11, 16))
+    source = captured[0]
+    r2, r3 = captured_prescriptions[0]
+    internal = first["recovery_feasibility"]
+
+    assert source.authorized_prescription is r3
+    assert source.selected_calendar is first["r4"] and source.materialization is first["r5"]
+    assert source.selected_candidate_id == first["recovery_placement"]["selected_candidate_id"]
+    assert source.r6_results and len(source.r6_results) == len(first["r6_results"])
+    assert source.exposure_ledger["version"] == first["training_exposure_ledger"]["version"]
+    assert tuple(item["exposure_id"] for item in source.exposure_ledger["exposures"]) == tuple(
+        item["exposure_id"] for item in first["training_exposure_ledger"]["exposures"]
+    )
+    assert source.recovery_demand["evaluation_stage"] == "post_materialization_candidate"
+    assert tuple(item["exposure_id"] for item in source.recovery_demand["exposure_characteristics"]) == tuple(
+        item["exposure_id"] for item in first["recovery_demand_context"]["post_materialization"]["exposure_characteristics"]
+    )
+    assert source.protection_requirements["evaluation_stage"] == "post_materialization_candidate"
+    assert tuple(item["finding_id"] for item in source.protection_requirements["interaction_findings"]) == tuple(
+        item["finding_id"] for item in first["protection_requirements"]["post_materialization"]["interaction_findings"]
+    )
+    try:
+        source.exposure_ledger["version"] = "changed"
+    except TypeError:
+        pass
+    else:
+        raise AssertionError("E input evidence must remain immutable")
+    assert source.reconciliation_handoff == first["recovery_placement"]["recovery_reconciliation_handoff"]
+    assert internal.aggregate.disposition == "material_unresolved_feasibility"
+    assert internal.to_dict() == second["recovery_feasibility"].to_dict()
+    assert "e_recovery_feasibility" in timings
+
+    first_acceptance_handoff = acceptance_handoffs[0]
+    original_handoff = first["recovery_reconciliation_handoff"]
+    assert len(captured) == len(acceptance_handoffs) == 2
+    assert len({record["problem_id"] for record in first_acceptance_handoff["records"]}) == len(
+        first_acceptance_handoff["records"]
+    )
+    original_by_problem = {record["problem_id"]: record for record in original_handoff}
+    acceptance_by_problem = {record["problem_id"]: record for record in first_acceptance_handoff["records"]}
+    for problem_id, original_record in original_by_problem.items():
+        assert acceptance_by_problem[problem_id]["classification"] == original_record["classification"]
+        assert acceptance_by_problem[problem_id]["materiality"] == original_record["materiality"]
+        assert acceptance_by_problem[problem_id]["applicability"] == original_record["applicability"]
+        assert acceptance_by_problem[problem_id]["provenance"] == original_record["provenance"]
+    governed = [record for record in first_acceptance_handoff["records"]
+                if record.get("acceptance_requirement")]
+    assert [(record["acceptance_requirement"], record["problem_id"]) for record in governed] == [
+        ("required_demanding_double_authorization",
+         "recovery_reconciliation:material:recovery-feasibility:contextual:demanding-double-authorization"),
+    ]
+    assert first["prescription_acceptance"]["material_unresolved_requirements"].count(
+        "recovery_reconciliation_review:required_demanding_double_authorization"
+    ) == 1
+
+    fingerprint = source.authorized_prescription_fingerprint
+    assert fingerprint == original_fingerprint(r2=r2, r3=r3)
+    placement_only_source = replace(
+        source,
+        selected_calendar=replace(source.selected_calendar, preference_context={"recovery_placement": {"selected_candidate_id": "placement-only"}}),
+    )
+    assert placement_only_source.authorized_prescription_fingerprint == fingerprint
+    segment = source.authorized_prescription.segments[0]
+    assert segment.rowing_specific_minutes > segment.rowing_specific_floor_minutes
+    changed_segment = replace(
+        segment,
+        rowing_specific_minutes=segment.rowing_specific_minutes - 1,
+        general_aerobic_minutes=segment.general_aerobic_minutes + 1,
+    )
+    changed_r3 = replace(
+        source.authorized_prescription,
+        segments=(changed_segment, *source.authorized_prescription.segments[1:]),
+        rowing_specific_minutes=source.authorized_prescription.rowing_specific_minutes - 1,
+        general_aerobic_minutes=source.authorized_prescription.general_aerobic_minutes + 1,
+    )
+    assert original_fingerprint(r2=r2, r3=changed_r3) != fingerprint
+
+    for key in ("r2", "r3", "r4_status", "r5", "r6_results", "calendar", "workouts", "conservation",
+                "structural_validation", "prescription_acceptance", "controlled_prescription_integration",
+                "recovery_reconciliation_handoff"):
+        assert first[key] == second[key]
+    public = public_v3_diagnostic_payload(first)
+    assert public["recovery_feasibility"]["authorized_prescription_fingerprint"] == fingerprint
+    assert {key: value for key, value in public.items() if key != "diagnostic_timing_ms"} == public_v3_diagnostic_payload(second)
+
+
+def test_public_recovery_feasibility_projection_is_bounded_deterministic_and_preserves_existing_handoff():
+    profile = synthetic_profile()
+    profile["season"] = {"start_date": "2026-11-16", "end_date": "2026-11-22"}
+    report = generate_v3_diagnostic_report(profile, planning_date=date(2026, 11, 16))
+    second = generate_v3_diagnostic_report(profile, planning_date=date(2026, 11, 16))
+    internal = report["recovery_feasibility"]
+    public = public_v3_diagnostic_payload(report)
+    public_e = public["recovery_feasibility"]
+    internal_dict = internal.to_dict()
+
+    assert public_e["version"] == internal_dict["version"]
+    assert public_e["selected_candidate_id"] == internal_dict["selected_candidate_id"]
+    assert public_e["authorized_prescription_fingerprint"] == internal_dict["prescription_fingerprint"]
+    assert public_e["coverage"] == internal_dict["coverage"]
+    assert public_e["aggregate"] == internal_dict["aggregate"]
+    assert public_e["findings"] == internal_dict["findings"]
+    assert {item["requirement_authority"] for item in public_e["findings"]} >= {
+        "required", "advisory", "preference",
+    }
+    assert any(item["acceptance_requirement"] == "required_demanding_double_authorization"
+               for item in public_e["findings"])
+    assert internal.aggregate.disposition == "material_unresolved_feasibility"
+    assert public_e["aggregate"]["disposition"] == "material_unresolved_feasibility"
+    assert public_e["diagnostic_only"] is True
+    assert public_e["acceptance_decision_created"] is False
+
+    expected_associations = []
+    for record in internal.reconciliation_handoff.to_dict()["records"]:
+        if not record.get("recovery_feasibility_finding_ids"):
+            continue
+        expected_associations.append({
+            key: record.get(key)
+            for key in (
+                "problem_id", "classification", "materiality", "applicability",
+                "allocation_period_id", "downstream_owner", "acceptance_requirement",
+                "required_review_scope", "authority_status",
+                "recovery_feasibility_finding_ids",
+                "recovery_feasibility_dispositions",
+                "recovery_feasibility_evidence_references",
+            )
+        })
+    assert public_e["reconciliation_associations"] == expected_associations
+    assert public["recovery_reconciliation_handoff"] == report["recovery_reconciliation_handoff"]
+    assert all("finding_ids" not in item for item in public_e["reconciliation_associations"])
+
+    without_internal = dict(report)
+    without_internal.pop("recovery_feasibility")
+    without_e_public = public_v3_diagnostic_payload(without_internal)
+    assert "recovery_feasibility" not in without_e_public
+    assert {key: value for key, value in public.items() if key != "recovery_feasibility"} == without_e_public
+    assert public["prescription_acceptance"] == report["prescription_acceptance"]
+    assert public["controlled_prescription_integration"] == report["controlled_prescription_integration"]
+
+    encoded = json.dumps(jsonable_encoder(public_e), sort_keys=True, separators=(",", ":"))
+    assert encoded == json.dumps(
+        jsonable_encoder(public_v3_diagnostic_payload(second)["recovery_feasibility"]),
+        sort_keys=True, separators=(",", ":"),
+    )
+    for private_key in (
+        "candidate_projection_summaries", "candidate_contextual_findings",
+        "daily_placement_context_by_candidate", "complete_rest_accounting_by_candidate",
+        "complete_rest_capacity_proof_by_candidate", "measurement", "selected_calendar",
+        "materialization_evidence", "r6_evidence", "conservation_evidence",
+    ):
+        assert private_key not in encoded
 
 
 def test_preplacement_recovery_bundle_is_constructed_before_r4_and_core_plan_is_equivalent_without_flexible_rest(monkeypatch):

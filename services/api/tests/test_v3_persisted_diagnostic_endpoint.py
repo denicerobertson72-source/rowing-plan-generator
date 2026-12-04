@@ -2,10 +2,13 @@ from datetime import date
 from contextlib import contextmanager
 
 import pytest
+from fastapi.encoders import jsonable_encoder
 from fastapi.testclient import TestClient
 
+from rowing_plan.diagnostic_v3 import generate_v3_diagnostic_report, public_v3_diagnostic_payload
 from services.api.app import main
 from services.api.app.main import app
+from services.api.tests.disposable_browser_fixture import synthetic_profile
 
 
 PRODUCTION_PWA_ORIGIN = "https://rowing-plan-pwa.vercel.app"
@@ -404,6 +407,39 @@ def test_persisted_v3_diagnostic_exposes_only_compact_recovery_summaries(monkeyp
     assert "recovery_placement" not in payload
     assert "candidate_projection_summaries" not in response.text
     assert "daily_placement_context_by_candidate" not in response.text
+
+
+def test_persisted_v3_diagnostic_serializes_actual_bounded_recovery_feasibility(monkeypatch):
+    """The authenticated route uses the same bounded E projection as pure V3."""
+    _ReadOnlyDiagnosticRepository.instances.clear()
+    profile = synthetic_profile()
+    profile["season"] = {"start_date": "2026-11-16", "end_date": "2026-11-22"}
+    report = generate_v3_diagnostic_report(profile, planning_date=date(2026, 11, 16))
+    expected = jsonable_encoder(public_v3_diagnostic_payload(report))
+    monkeypatch.setenv("SUPABASE_DB_URL", "postgresql://configured")
+    monkeypatch.setenv("REPLACEMENT_PLANNER_LIVE_ATHLETE_IDS", "athlete-1")
+    monkeypatch.setattr(main, "DiagnosticPostgresReadRepository", _ReadOnlyDiagnosticRepository)
+    monkeypatch.setattr(main, "generate_persisted_v3_diagnostic_report", lambda *args, **kwargs: report)
+
+    response = TestClient(app).get("/api/v1/athletes/athlete-1/diagnostics/v3-persisted")
+    repeated_response = TestClient(app).get("/api/v1/athletes/athlete-1/diagnostics/v3-persisted")
+
+    assert response.status_code == 200
+    assert repeated_response.status_code == 200
+    assert "no-store" in response.headers["cache-control"]
+    payload = response.json()
+    assert payload == repeated_response.json()
+    assert payload["recovery_feasibility"] == expected["recovery_feasibility"]
+    assert payload["recovery_feasibility"]["selected_candidate_id"] == report["recovery_feasibility"].selected_candidate_id
+    assert payload["recovery_reconciliation_handoff"] == expected["recovery_reconciliation_handoff"]
+    assert payload["prescription_acceptance"] == expected["prescription_acceptance"]
+    assert payload["controlled_prescription_integration"] == expected["controlled_prescription_integration"]
+    assert "recovery_placement" not in payload
+    assert "candidate_projection_summaries" not in response.text
+    assert "daily_placement_context_by_candidate" not in response.text
+    repository = _ReadOnlyDiagnosticRepository.instances[-1]
+    assert repository.calls == [("get", "athlete-1"), ("athlete_owner", "athlete-1")]
+    assert repository.transaction_count == 1
 
 
 def test_persisted_v3_diagnostic_serialization_failure_is_sanitized(monkeypatch, caplog):

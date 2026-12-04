@@ -174,6 +174,13 @@ def build_recovery_demand_context(
             "active_demand_eligible": not historical_uncompleted,
             "physical_category": exposure.get("physical_category"), "modality": exposure.get("modality"),
             "purpose": exposure.get("purpose"), "physiological_band": exposure.get("physiological_band"),
+            # Preserve competition evidence for downstream diagnostic adapters.
+            # It is intentionally descriptive: protection/sequence owners
+            # retain all taper and post-event enforcement authority.
+            "race_exposure": exposure.get("race_exposure") is True,
+            "race_demand": exposure.get("race_demand"),
+            "episode_id": exposure.get("episode_id"),
+            "priority": exposure.get("priority"),
             "physical_duration_minutes": exposure.get("physical_duration_minutes"),
             "known_work_duration_minutes": exposure.get("known_work_duration_minutes"),
             "assessment": None if assessment is None else {

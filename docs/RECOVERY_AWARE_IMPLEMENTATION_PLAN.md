@@ -248,6 +248,42 @@ The complete requirement-to-test matrix, D.A audit mapping, D.B A–AD invariant
 
 Potential implementation/test files, subject to each task audit: `training_exposure_ledger.py`, `training_demand_characterization.py`, `training_baseline_evidence.py`, `dated_constraints.py`, `training_days.py`, `sequence_constraints.py`, `materialization_v3.py`, `diagnostic_v3.py`, `prescription_acceptance.py`, `controlled_prescription_integration.py`, `training_policy.py`, and focused `tests/` modules. No planner routing, API production behavior, browser fixture, profile serialization, data migration, or live-plan change belongs here.
 
+### F.5c.E.A independent recovery-feasibility contracts
+
+E.A adds only the immutable typed evidence layer in `recovery_feasibility.py`:
+relationship-level `RecoveryFeasibilityFinding`, explicitly declared `RecoveryFeasibilityCoverage`, deterministic `RecoveryFeasibilityAggregate`, and the diagnostic-only `RecoveryFeasibility` container. The seven dispositions distinguish supported scoped opportunity, established applicable infeasibility, material unresolved feasibility, nonessential uncertainty, supported nonapplicability, not evaluated, and structural-prevented aggregate evaluation. Findings preserve candidate/prescription identity, stable semantic identity, scope, relationship/requirement authority, dates and exposure/component/period references, provenance, evidence references, limitations, uncertainty, downstream owner, and only an already-established acceptance requirement reference.
+
+The owner-approved E.D01–E.D05 boundaries are enforced: a positive finding needs established applicability and sufficient relevant evidence; aggregate positivity needs complete declared coverage plus affirmative evidence for every applicable required relationship; unrelated nonessential uncertainty does not cancel a scoped conclusion; a preference/advisory limitation does not become a required-feasibility failure; unknown applicability cannot become supported nonapplicability; and acceptance references cannot create authority. Structural failure prevents a meaningful aggregate but preserves independently supported local findings. Complete-rest/capacity proof and bounded-search records can be represented as evidence without rerunning arithmetic, reclassifying partial periods, claiming dose action, or treating bounded search as infeasibility.
+
+E.A does not evaluate a selected candidate, invoke R4/R5/R6, alter R6, modify the V3/public diagnostic, create an acceptance decision, alter prescription/calendar/search behavior, add recurring external-workout contracts, or begin F.5d. E.B will populate these contracts only after an owner-approved selected-candidate evaluator design.
+
+### F.5c.E.B selected-candidate evaluation foundation
+
+E.B now supplies the first pure, post-selection population of E.A's immutable
+contract. It consumes existing selected R3/R4/R5/R6 and recovery artifacts as typed
+source inputs and evaluates identity, existing structural/conservation checks, R5
+completeness, controlled dated hard constraints, and the existing R6
+quality-composition envelope. Existing complete-rest proof/accounting,
+reconciliation and bounded-search evidence are preserved without rerunning capacity
+arithmetic, converting preference limits to hard failures, or making dose
+recommendations. Canonical authority lineage is preserved; ambiguous
+authoritative/prospective overlap remains unresolved.
+
+The evaluator is intentionally standalone: it does not invoke R4/R5/R6, alter their
+results, execute search, call acceptance, alter V3/public serialization, or
+integrate with orchestration. Contextual/multidimensional recovery relationships are
+explicitly declared `not_evaluated` for E.C, so E.B cannot claim comprehensive
+recovery feasibility, physiological suitability, recovery clearance, or final
+prescription acceptance. F.5d remains the sole future owner of upstream
+prescription reconsideration.
+
+**E.B.1 verification:** actual R3/R4/R5 partial/full/partial controls now verify
+per-period proof identity, partial-week uncertainty, and deterministic E.B output.
+The complete-week case reproduces the existing 502/530/460/42 proof. Known
+authoritative duration remains lineage-preserved; unknown duration is an explicit
+duration-dependent unresolved limitation. These controls neither promote flexible
+rest to hard eligibility nor complete the E.C contextual relationship inventory.
+
 ### Externally coached training — recorded cross-milestone requirements
 
 This is a future integration record, not authorization to add profile fields,
@@ -311,3 +347,231 @@ and downstream ownership are consolidated in
 integration only: it does not establish independent recovery feasibility or authorize
 upstream workload revision. No runtime, policy, API, deployment, or acceptance change
 is part of this closeout.
+
+## F.5c.E.C.1 documentation and traceability closeout
+
+E.C.1 is the bounded, independent selected-candidate contextual-evidence layer in
+`recovery_feasibility.py`; it is not a new placement, demand, recovery-clearance,
+acceptance, or orchestration authority. It inventories relevant same-day and
+adjacent-day rowing/strength relationships independently of emitted protection
+findings, including cross-allocation-period relationships. Matching uses normalized
+component/exposure identities. Consequently missing protection evidence stays as an
+applicable `not_evaluated` relationship, and a builder-produced supported concern
+does not become positive feasibility.
+
+The completed controls cover F.6.0 attachment-to-ledger-to-demand-to-protection-to-E
+propagation; conditional compatibility with familiarity qualification; relocation
+nonapplicability; authorized/prohibited/unknown demanding-double states; completed
+versus uncompleted history; known/unknown-duration authority; distinct versus
+shared authoritative/generated lineage; primary easy-aerobic protection; actual R4
+comparison independence; and deterministic source preservation. The integrated
+partial/full/partial production reference preserves 372/502/265 minutes (1139
+total), its 530/460/42 capacity proof, F.5d-owned flexible-rest preference
+limitation, and unresolved partial-week applicability.
+
+The detailed E01–E20 source-and-test traceability is maintained in
+`RECOVERY_FEASIBILITY_IMPLEMENTATION_DESIGN.md`. It records actual completed test
+evidence only. E.C.2 remains responsible for complete-rest opportunity, active
+recovery suitability, cumulative demand, and continuous recovery relationships;
+E.C.3 for cycles, consolidation, competition, assessments, interruptions, and
+special episodes; and E.D for aggregate feasibility/reconciliation semantics. An
+obligation to evaluate a contextual relationship is not automatically a
+physiological requirement, and protecting a primary developmental stimulus does not
+itself establish a conflicting demand. No E.C.1 result establishes final recovery
+feasibility, acceptance, or an upstream prescription action.
+
+## F.5c.E.C.2 documentation and traceability closeout
+
+E.C.2 completes bounded independent evidence for complete-rest opportunities, documented active recovery, continuous cumulative demand, and contextual recovery sequences. It reuses the canonical ledger, demand/protection/intent evidence, daily placement context, and existing rest accounting/proof; it does not modify R2/R3/R4/R5/R6, acceptance, orchestration, or public diagnostics.
+
+Supported planned complete rest remains an opportunity rather than demonstrated physiological recovery. Empty/unavailable dates, unknown physical occurrence/duration, fixed-rest conflicts, flexible preference proofs, and unresolved partial-period obligations retain their existing meanings. Active recovery is physical training; explicit recovery purpose is not low intensity, and documented recovery-oriented activity is not established contextual suitability. Ordinary easy-aerobic work remains developmental. No complete-rest or active-recovery reset, cumulative-demand threshold, persistence/decay model, recovery interval, score, or clearance is inferred; missing activity does not establish rest and missing physiology is not established infeasibility.
+
+Completed historical, authoritative, and prospective exposure remain continuous across allocation boundaries. Adjacent-day and one-intervening-date sequence limits are computational/evidence scope boundaries, not physiological persistence limits. Advisory unresolved cumulative/sequence evidence is not a mandatory prescription requirement. No new acceptance or prescription-modification authority is introduced.
+
+The integrated 1139-minute partial/full/partial reference retains three allocation periods, E.C.1 developmental protection, exact exposure identity, the 530/460/42 flexible-rest proof with F5d ownership, and two unresolved partial periods. Its aggregate remains materially unresolved; repeat evaluation is deterministic and input-preserving. Detailed E21–E32 traceability and exact runtime controls are in `RECOVERY_FEASIBILITY_IMPLEMENTATION_DESIGN.md`.
+
+E.C.3 remains responsible for developmental cycles, consolidation, competition, assessments, interruptions, and special episodes. E.D remains deferred for aggregate-feasibility/reconciliation semantics and must not convert E.C.2 advisory evidence into acceptance or upstream revision authority.
+
+## F.5c.E.C.3 documentation and traceability closeout
+
+E.C.3 completes the pure selected-candidate contextual-evidence adapters for
+developmental cycle/consolidation, competition/connected episodes, performance
+assessment, and interruption/restoration.  It uses existing recovery intent,
+canonical ledger, demand, protection, dated/sequence, and allocation evidence only.
+It does not run or alter R2/R3/R4/R5/R6, search, acceptance, orchestration, or
+public serialization.
+
+Cycle position and developmental accumulation remain intent/context, not readiness.
+Consolidation and restoration can preserve a supported *relative* physical-duration
+comparison only against an established comparable reference; missing reference
+evidence remains unresolved, and a duration reduction does not prove physiological
+demand reduction, recovery, or readiness.  Documented interruption is distinct from
+sparse history; health-return context retains the existing restriction pathway;
+planned-uncompleted work remains audit evidence without completed-demand or catch-up
+obligation.
+
+The accepted race metadata propagation correction preserves `race_exposure`,
+`race_demand`, `episode_id`, and `priority` from the canonical ledger through
+`RecoveryDemandContext`.  OP-18 stays advisory/shadow context and OP-19 stays
+connected-event identity context: priority remains separate from physical demand,
+known/unknown duration remains explicit, no event workload is duplicated, and taper
+or restriction expiry establishes neither readiness nor clearance.  Existing applied
+post-race guards remain hard when supplied by existing validation evidence.
+
+Assessment protocol and maximal/submaximal/unspecified effort remain scoped
+protection evidence.  Measurement duration is not total physical-session duration;
+shared lineage remains unresolved rather than duplicate workload; planned-uncompleted
+assessments remain audit-only.  No assessment policy, target, recovery interval, or
+acceptance requirement is introduced.
+
+The integrated partial/full/partial R3/R4/R5 reference preserves 372/502/265
+physical minutes (1139 total), three allocation identities, a 1200-minute comparable
+reference (61-minute relative duration difference), E.C.1 protection, E.C.2
+opportunity/continuous-demand evidence, the 530/460/42 flexible-rest proof with
+F5d ownership, and two unresolved partial periods.  Its aggregate remains materially
+unresolved.  Repeated evaluation is deterministic and input-preserving.
+
+Detailed E33–E46 implementation/test traceability and E.D interpretation deferrals
+are recorded in `RECOVERY_FEASIBILITY_IMPLEMENTATION_DESIGN.md`.  E.D remains the
+future owner of aggregate/reconciliation interpretation: coverage is not a
+physiological requirement; primary-stimulus/assessment protection is not a proven
+conflict; non-rest is not an independent rest obligation; active-recovery opportunity
+is not suitability; advisory cumulative uncertainty is not mandatory feasibility;
+relative duration/intents are not readiness; and materiality does not create
+prescription-reconsideration authority.
+
+## F.5c.E.D documentation and traceability closeout
+
+E.D is complete as a pure aggregate/reconciliation evidence layer.  It verifies
+complete declared required coverage, rejects undeclared hard/required findings, and
+derives coverage from concrete contextual requirements after removing the obsolete
+unconditional E.B contextual sentinel.  The actual aggregate controls establish:
+complete required support remains scoped positive alongside advisory uncertainty or
+a flexible-rest preference limitation; unresolved mandatory evidence remains
+material; hard conflict takes precedence; developmental protection is not conflict;
+missing coverage and empty scope are not positive; and supported nonapplicability is
+distinct from no evaluation.  None of those outcomes establishes comprehensive
+recovery, physiological readiness, a prescription change, or final acceptance.
+
+The E-to-D.B adapter preserves existing semantic problem identity, provenance,
+ownership, and the existing demanding-double acceptance mapping.  It associates E
+evidence with existing problems, creates diagnostic-only records only for declared
+coverage gaps, and does not create actionable records from advisory suitability
+uncertainty, supported opportunities, developmental concerns, or an already visible
+hard conflict.  Bounded search remains non-global-optimum evidence rather than
+global infeasibility.
+
+The integrated reference still conserves 372/502/265 physical minutes (1139 total)
+across three allocation periods.  It retains the 530 gross/460 protected-rest bound,
+the 42-minute flexible-rest preference shortfall and its F5d owner, two unresolved
+unprorated partial periods, the 1200-minute comparable reference, and the 61-minute
+relative duration reduction.  Its aggregate remains
+`material_unresolved_feasibility` because concrete partial-period mandatory
+relationships remain unresolved.  The preference shortfall is not promoted to a
+hard violation; its one existing reconciliation record receives E evidence without
+creating an acceptance requirement.  Repeated evaluation is deterministic and does
+not mutate upstream artifacts.
+
+The source/test matrix E47–E54 is in
+`RECOVERY_FEASIBILITY_IMPLEMENTATION_DESIGN.md`.  E.E must only integrate bounded
+pure evidence into the existing V3 diagnostic pathway.  E.F must integrate only
+explicitly authorized existing acceptance requirements through the sole existing
+acceptance authority; it must not promote advisory, preference, diagnostic-only, or
+unresolved partial-period evidence into acceptance.  F5d retains authorized
+problem-specific upstream reconsideration: neither a mathematical shortfall nor
+advisory uncertainty authorizes automatic workload subtraction.  No R2/R3/R4/R5/R6,
+acceptance, orchestration, routing, persistence, or public serialization behavior
+changes in this closeout.
+
+## F.5c.E.E V3 diagnostic integration closeout
+
+E.E is complete as bounded diagnostic integration only.  V3 constructs the immutable
+selected-candidate `RecoveryFeasibility` after existing R6 execution, prescription
+acceptance, and controlled prescription integration.  It reuses the finalized R3/R4/
+R5/R6 and recovery artifacts, the existing D.B handoff, and a deterministic
+`r2-r3:sha256` prescription fingerprint.  The fingerprint identifies prescription
+content; selected placement remains a distinct candidate identity.  E neither reruns
+nor modifies R2–R6 and is not supplied to acceptance or controlled integration.
+
+The bounded public `recovery_feasibility` field includes the evaluator version,
+fingerprint, selected candidate, coverage, aggregate, all scoped findings, authority,
+applicability, disposition, provenance, limitations, uncertainty, established
+acceptance references, and compact reconciliation associations.  The existing public
+D.B handoff is preserved unchanged.  Raw candidate projections, candidate-local
+contexts, private search state, duplicate full handoffs, and full upstream artifacts
+remain excluded.  The authenticated developer route remains read-only, no-store, and
+deterministic; no live V2, routing, persistence, planner, policy, or acceptance
+behavior changed.
+
+The accepted November 16–December 13, 2026 representative reference has four
+allocation periods and conserves 1,200 physical minutes across R2/R3/R4/R5.  It is
+structurally `PASS`, conserves exactly, and has four successful R6 results.  E
+records `material_unresolved_feasibility` despite 66/66 required relationships being
+evaluated: complete declared coverage is not affirmative required-scope feasibility.
+It contains 106 findings (57 material unresolved, 13 supported opportunity, 28
+supported not applicable, eight not evaluated), with 92 advisory, nine required,
+four preference, and one hard finding; it has five compact reconciliation
+associations.  Existing acceptance remains `review_required` and controlled
+integration remains `unresolved_candidate_pending_reconciliation`.
+
+Matched compact local JSON measured 604,552 bytes without E and 776,876 with E
+(+172,324 bytes, 28.504%); E is 172,300 bytes.  Findings account for 144,128 bytes,
+aggregate 15,364, coverage 8,093, and associations 4,390.  The actual constructed
+JSONResponse body was 776,821 bytes.  The measured E evaluator was 67.044 ms,
+adapter increment 0.2245 ms, FastAPI normalization 33.207 ms, response construction
+3.755 ms, complete diagnostic 14,035.754 ms, R3 2,783.721 ms, R4 11,023.606 ms,
+and R5 122.472 ms.  These are local synthetic direct-construction observations, not
+matched pre-E full-runtime, hosted, persistence-snapshot, network, memory, or
+concurrency measurements; no optimization or search/payload change is authorized.
+
+E55–E62 traceability in `RECOVERY_FEASIBILITY_IMPLEMENTATION_DESIGN.md` links the
+V3 insertion, fingerprint, bounded public adapter, handoff association boundary,
+authenticated endpoint, representative measurement, isolation, and deterministic
+absent-internal compatibility controls.  E.F remains deferred to owner review of
+actual acceptance dependencies.  It must retain the sole existing acceptance
+authority, the existing demanding-double and hard-conflict mappings, immutable R6,
+original reconciliation identities, and F5d ownership.  It must not promote advisory
+uncertainty, developmental protection, preference limits, missing evaluation coverage,
+or unresolved partial-period rest applicability into acceptance.  The representative
+eight `not_evaluated` findings are distinct from missing declared required coverage;
+the one hard finding and five reconciliation associations are diagnostic questions,
+not new mandatory actions.
+
+## F.5c.E.F acceptance integration closeout
+
+E.F is complete.  E now executes once after finalized selected R4/R5/R6 evidence
+and validation inputs but before the sole `build_prescription_acceptance_decision`
+call.  It reuses immutable R6 results and the deterministic R2/R3 prescription
+fingerprint, does not rerun R2--R6, and does not modify prescription or placement.
+Its reconciliation adapter creates an acceptance-facing canonical view keyed by the
+existing D.B `problem_id`; original D.B records remain separately preserved, retain
+their source evidence and informational status, and receive E associations without
+duplicate actionable records.  Controlled integration remains unchanged.
+
+Only the existing `required_demanding_double_authorization` reference is allowed
+from E into the current acceptance checks.  Unknown selected demanding-double
+authorization contributes exactly one existing review reason; authorized evidence
+does not create that requirement and does not claim compatibility or readiness.
+No E aggregate, required-coverage, advisory, developmental-protection, local
+opportunity, preference, partial-period, bounded-search, or diagnostic-only record
+creates acceptance authority.  Dated hard constraints, structural/conservation, and
+R6 retain their independent existing pathways, while flexible-rest/capacity evidence
+retains F5d ownership.
+
+The accepted Nov. 16--Dec. 13 representative preserves four periods, 1,200 conserved
+minutes, structural `PASS`, four successful R6 outcomes, 106 E findings, 66/66
+required evaluations, the original four acceptance review reasons, and exactly one
+additional authorized demanding-double reason.  Its acceptance remains
+`review_required`; controlled integration remains
+`unresolved_candidate_pending_reconciliation`.  The public original D.B handoff and
+bounded deterministic E serialization are unchanged.  The E.F.2 conflict fixture
+preserves contradictory D.B classification/materiality/applicability/provenance,
+attaches E evidence, and introduces no affirmative conclusion or review requirement.
+
+Traceability E63--E70 is recorded in
+`RECOVERY_FEASIBILITY_IMPLEMENTATION_DESIGN.md`.  E.G is limited to owner-authorized
+full regression, selective staging/deployment, hosted identity and persisted-athlete
+diagnostic verification, and performance/authority review.  F5d alone may later
+perform authorized problem-specific upstream reconsideration; it must not subtract
+workload automatically for capacity shortfall or advisory uncertainty, and it retains
+the existing sole acceptance authority.

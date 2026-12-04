@@ -3,6 +3,8 @@ from __future__ import annotations
 
 from dataclasses import asdict, dataclass
 from datetime import date, timedelta
+from hashlib import sha256
+import json
 from time import perf_counter
 from types import MappingProxyType
 from typing import Any, Callable, Mapping
@@ -34,6 +36,11 @@ from .training_demand_characterization import characterize_training_demand
 from .recovery_demand import build_recovery_demand_context
 from .recovery_intent import build_recovery_intent, evaluate_recovery_intent_compatibility
 from .protection_requirements import build_protection_requirements
+from .recovery_feasibility import (
+    RecoveryFeasibility,
+    SelectedCandidateEvaluationInput,
+    evaluate_selected_candidate_recovery_feasibility,
+)
 from .planning_domain import (
     HistoricalFactType, PhysicalCategory, RowingQualityInfeasibility,
     RowingQualityPlanResult, TrainingComponentPurpose, TrainingModality,
@@ -53,6 +60,80 @@ def _immutable_recovery_evidence(value: Any) -> Any:
     if isinstance(value, (list, tuple)):
         return tuple(_immutable_recovery_evidence(item) for item in value)
     return value
+
+
+def _authorized_prescription_fingerprint(*, r2, r3) -> str:
+    """Stable identity for the existing R2 dose and R3 allocation only.
+
+    This diagnostic adapter deliberately excludes candidate dates, R4 search
+    observations, R5 materialization, runtime measurements, and object identity.
+    It supplies E's typed source identity without creating a second prescription.
+    """
+    def r2_segment(item: Any) -> dict[str, Any]:
+        return {
+            "start_date": item.start_date.isoformat(), "end_date": item.end_date.isoformat(),
+            "recommended_physical_minutes": item.recommended_physical_minutes,
+            "minimum_acceptable_physical_minutes": item.minimum_acceptable_physical_minutes,
+            "maximum_reasonable_physical_minutes": item.maximum_reasonable_physical_minutes,
+            "available_capacity_minutes": item.available_capacity_minutes,
+            "committed_physical_minutes": item.committed_physical_minutes,
+            "rationale_codes": list(item.rationale_codes),
+        }
+
+    def r3_segment(item: Any) -> dict[str, Any]:
+        return {
+            "start_date": item.start_date.isoformat(), "end_date": item.end_date.isoformat(),
+            "recommended_physical_minutes": item.recommended_physical_minutes,
+            "rowing_specific_minutes": item.rowing_specific_minutes,
+            "strength_minutes": item.strength_minutes,
+            "general_aerobic_minutes": item.general_aerobic_minutes,
+            "other_physical_minutes": item.other_physical_minutes,
+            "rowing_specific_floor_minutes": item.rowing_specific_floor_minutes,
+            "recommended_strength_exposures": item.recommended_strength_exposures,
+            "minimum_strength_exposures": item.minimum_strength_exposures,
+            "maximum_strength_exposures": item.maximum_strength_exposures,
+            "expected_strength_duration_minutes": item.expected_strength_duration_minutes,
+            "rationale_codes": list(item.rationale_codes), "constraints": list(item.constraints),
+            "other_provenance": list(item.other_provenance),
+            "general_aerobic_capabilities": [
+                {"modality": value.modality.value, "familiarity": value.familiarity,
+                 "preference": value.preference, "provenance": list(value.provenance)}
+                for value in item.general_aerobic_capabilities
+            ],
+            "category_reconciliation_minutes": item.category_reconciliation_minutes,
+            "category_reconciliation_reason": item.category_reconciliation_reason,
+            "deliberate_general_aerobic_minutes": item.deliberate_general_aerobic_minutes,
+            "general_aerobic_policy_provenance": list(item.general_aerobic_policy_provenance),
+            "general_aerobic_supplemental_max_minutes": item.general_aerobic_supplemental_max_minutes,
+            "general_aerobic_supplemental_only": item.general_aerobic_supplemental_only,
+        }
+
+    payload = {
+        "r2": {
+            "planning_start": r2.planning_start.isoformat(), "planning_end": r2.planning_end.isoformat(),
+            "recommended_physical_minutes": r2.recommended_physical_minutes,
+            "minimum_acceptable_physical_minutes": r2.minimum_acceptable_physical_minutes,
+            "maximum_reasonable_physical_minutes": r2.maximum_reasonable_physical_minutes,
+            "available_capacity_minutes": r2.available_capacity_minutes,
+            "committed_physical_minutes": r2.committed_physical_minutes,
+            "recommendation_status": r2.recommendation_status, "progression_state": r2.progression_state,
+            "confidence": r2.confidence, "rationale_codes": list(r2.rationale_codes),
+            "evidence_sources": list(r2.evidence_sources), "constraints": list(r2.constraints),
+            "policy_version": r2.policy_version, "segments": [r2_segment(item) for item in r2.segments],
+        },
+        "r3": {
+            "planning_start": r3.planning_start.isoformat(), "planning_end": r3.planning_end.isoformat(),
+            "recommended_physical_minutes": r3.recommended_physical_minutes,
+            "rowing_specific_minutes": r3.rowing_specific_minutes, "strength_minutes": r3.strength_minutes,
+            "general_aerobic_minutes": r3.general_aerobic_minutes, "other_physical_minutes": r3.other_physical_minutes,
+            "recommended_strength_exposures": r3.recommended_strength_exposures,
+            "rationale_codes": list(r3.rationale_codes), "evidence_sources": list(r3.evidence_sources),
+            "constraints": list(r3.constraints), "confidence": r3.confidence,
+            "policy_version": r3.policy_version, "segments": [r3_segment(item) for item in r3.segments],
+        },
+    }
+    encoded = json.dumps(payload, sort_keys=True, separators=(",", ":"), ensure_ascii=True)
+    return f"r2-r3:sha256:{sha256(encoded.encode('utf-8')).hexdigest()}"
 
 
 @dataclass(frozen=True)
@@ -850,6 +931,52 @@ def generate_v3_diagnostic_report(
         "prescription_unchanged": True,
     }
     cadence_known = [segment.category_feasibility_final for segment in r3.segments if segment.category_feasibility_final is not None]
+    r3_feasible = all(cadence_known) if cadence_known else None
+    r6_feasible = all(result.success for result in quality_results) if quality_results else None
+    r6_nonapplicable_requirement_count = sum(
+        1 for result in quality_results
+        if result.success and (result.plan is None or not result.plan.requirements)
+    )
+    conservation = {"r2": r2_total, "r3": r3_total, "r4": r4_total, "r5": r5_total,
+                    "pass": r2_total == r3_total == r4_total == r5_total}
+    structural_validation = "PASS" if r4.success and r5.success and conservation["pass"] else "FAIL"
+    # E evaluates the already-finalized selected candidate exactly once.  Its
+    # immutable R4--R6 source evidence is available here; acceptance and the
+    # subsequent controlled integration have no inputs E needs.
+    recovery_feasibility_started = perf_counter()
+    recovery_feasibility = evaluate_selected_candidate_recovery_feasibility(
+        SelectedCandidateEvaluationInput(
+            authorized_prescription=r3,
+            authorized_prescription_fingerprint=_authorized_prescription_fingerprint(r2=r2, r3=r3),
+            selected_candidate_id=str(recovery_placement.get("selected_candidate_id") or "original"),
+            selected_calendar=r4,
+            materialization=r5,
+            r6_results=quality_results,
+            structural_validation={
+                "passed": structural_validation == "PASS",
+                "source": "existing_r4_r5_structural_validation",
+                "value": structural_validation,
+            },
+            conservation_validation={
+                "passed": conservation["pass"], "source": "existing_r2_r5_conservation", "values": conservation,
+            },
+            dated_constraint_validation=constraint_validation,
+            exposure_ledger=exposure_ledger,
+            recovery_demand=recovery_demand_post_materialization,
+            recovery_intent=recovery_intent,
+            protection_requirements=protection_requirements_post,
+            dated_constraints=dated_constraints,
+            complete_rest_accounting=recovery_placement.get("complete_rest_accounting"),
+            complete_rest_capacity_proof=recovery_placement.get("complete_rest_capacity_proof"),
+            reconciliation_handoff=recovery_placement.get("recovery_reconciliation_handoff"),
+            search_evidence=recovery_placement,
+        )
+    )
+    record_timing("e_recovery_feasibility", recovery_feasibility_started)
+    # The E adapter copies D.B records by stable problem_id and only appends
+    # E finding evidence.  The original handoff remains the separate report
+    # artifact; this canonicalized copy is acceptance-facing evidence only.
+    acceptance_reconciliation_handoff = recovery_feasibility.reconciliation_handoff.to_dict()
     prescription_acceptance = build_prescription_acceptance_decision(
         sustainable_dose=sustainable_dose_decision.to_dict(), category_progression=category_progression,
         demand=demand_characterization,
@@ -863,17 +990,8 @@ def generate_v3_diagnostic_report(
             "known_feasible": r5.success,
             "scope": "r5_materialization_not_final_controlled_prescription_acceptance",
         },
-        recovery_reconciliation_handoff=recovery_placement.get("recovery_reconciliation_handoff"),
+        recovery_reconciliation_handoff=acceptance_reconciliation_handoff,
     ).to_dict()
-    r3_feasible = all(cadence_known) if cadence_known else None
-    r6_feasible = all(result.success for result in quality_results) if quality_results else None
-    r6_nonapplicable_requirement_count = sum(
-        1 for result in quality_results
-        if result.success and (result.plan is None or not result.plan.requirements)
-    )
-    conservation = {"r2": r2_total, "r3": r3_total, "r4": r4_total, "r5": r5_total,
-                    "pass": r2_total == r3_total == r4_total == r5_total}
-    structural_validation = "PASS" if r4.success and r5.success and conservation["pass"] else "FAIL"
     controlled_prescription_integration = build_controlled_prescription_integration(
         prescription_acceptance=prescription_acceptance,
         developmental_recommendation=development_recommendation.to_dict(),
@@ -969,6 +1087,9 @@ def generate_v3_diagnostic_report(
         "recovery_intent_compatibility": recovery_intent_compatibility,
             "protection_requirements": protection_requirements,
             "recovery_placement": recovery_placement,
+            # The immutable object remains internal to the pure report; the
+            # public adapter exposes only its bounded E.E.2 projection.
+            "recovery_feasibility": recovery_feasibility,
             "recovery_reconciliation_handoff": list(
                 (recovery_placement.get("recovery_reconciliation_handoff") or {}).get("records", ())
             ),
@@ -1071,6 +1192,44 @@ _PUBLIC_DIAGNOSTIC_KEYS = (
 )
 
 
+def _public_recovery_feasibility_payload(value: RecoveryFeasibility) -> dict[str, Any]:
+    """Bound the E result to its public evidence contract.
+
+    The selected-candidate evaluator retains immutable source artifacts and an
+    E-specific reconciliation handoff internally.  The API needs the evaluated
+    coverage and relationship evidence, but neither those private source
+    artifacts nor a second copy of D.B's full handoff.  This projection keeps
+    every scoped finding and exposes only the E-to-problem associations.
+    """
+    associations = []
+    if value.reconciliation_handoff is not None:
+        for record in value.reconciliation_handoff.records:
+            if not isinstance(record, Mapping) or not record.get("recovery_feasibility_finding_ids"):
+                continue
+            associations.append({
+                key: record.get(key)
+                for key in (
+                    "problem_id", "classification", "materiality", "applicability",
+                    "allocation_period_id", "downstream_owner", "acceptance_requirement",
+                    "required_review_scope", "authority_status",
+                    "recovery_feasibility_finding_ids",
+                    "recovery_feasibility_dispositions",
+                    "recovery_feasibility_evidence_references",
+                )
+            })
+    return {
+        "version": value.version,
+        "selected_candidate_id": value.selected_candidate_id,
+        "authorized_prescription_fingerprint": value.prescription_fingerprint,
+        "coverage": value.coverage.to_dict(),
+        "aggregate": value.aggregate.to_dict(),
+        "findings": [item.to_dict() for item in value.findings],
+        "reconciliation_associations": associations,
+        "diagnostic_only": value.diagnostic_only,
+        "acceptance_decision_created": False,
+    }
+
+
 def public_v3_diagnostic_payload(report: Mapping[str, Any]) -> dict[str, Any]:
     """Return the R9A API payload without leaking internal R4/R5 result objects.
 
@@ -1093,6 +1252,9 @@ def public_v3_diagnostic_payload(report: Mapping[str, Any]) -> dict[str, Any]:
                 payload[key] = recovery_placement[key]
     if "recovery_reconciliation_handoff" in report:
         payload["recovery_reconciliation_handoff"] = report["recovery_reconciliation_handoff"]
+    recovery_feasibility = report.get("recovery_feasibility")
+    if isinstance(recovery_feasibility, RecoveryFeasibility):
+        payload["recovery_feasibility"] = _public_recovery_feasibility_payload(recovery_feasibility)
     return payload
 
 
